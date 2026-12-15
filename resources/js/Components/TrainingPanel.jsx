@@ -4,10 +4,10 @@ import axios from 'axios';
 import { Plus, Pencil, X, Loader2, Save, BookOpen, Trash2, TriangleAlert } from 'lucide-react';
 
 const STATUS_CONFIG = {
-  expired:  { label:'Expired',      bg:'rgba(224,69,69,.12)',   color:'#E04545' },
-  warning:  { label:'< 30 Hari',    bg:'rgba(232,160,32,.12)',  color:'var(--accent)' },
-  valid:    { label:'Valid',         bg:'rgba(34,201,122,.12)',  color:'#22C97A' },
-  lifetime: { label:'Seumur Hidup', bg:'rgba(58,143,224,.12)',  color:'var(--blue)' },
+  expired:  { label:'Expired',      bg:'rgba(220,38,38,.12)',   color:'#DC2626' },
+  warning:  { label:'< 30 Hari',    bg:'rgba(217,119,6,.12)',  color:'var(--accent)' },
+  valid:    { label:'Valid',         bg:'rgba(22,163,74,.12)',  color:'#16A34A' },
+  lifetime: { label:'Seumur Hidup', bg:'rgba(37,99,235,.12)',  color:'var(--blue)' },
   no_date:  { label:'Tgl Kosong',   bg:'rgba(128,128,128,.12)', color:'var(--muted2)' },
 };
 
@@ -29,7 +29,7 @@ function TrainingModal({ mode, training, types, employeeId, onClose, onSaved }) 
   const inp = {
     background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
     borderRadius:8, padding:'7px 10px', fontSize:12.5,
-    fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
+    fontFamily:"'Inter',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
   };
 
   function submit(e) {
@@ -49,10 +49,10 @@ function TrainingModal({ mode, training, types, employeeId, onClose, onSaved }) 
   }
 
   return (
-    <div style={{position:'fixed', inset:0, zIndex:400, background:'rgba(0,0,0,.65)', display:'flex', alignItems:'center', justifyContent:'center'}}>
-      <div style={{ background:'var(--bg2)', border:'1px solid var(--border2)', borderRadius:16, width:'min(480px,calc(100vw - 24px))', maxHeight:'90vh', overflow:'auto', boxShadow:'0 24px 80px rgba(0,0,0,.5)' }}>
+    <div style={{position:'fixed', inset:0, zIndex:400, background:'rgba(15,23,42,.5)', display:'flex', alignItems:'center', justifyContent:'center'}}>
+      <div style={{ background:'var(--bg2)', border:'1px solid var(--border2)', borderRadius:12, width:'min(480px,calc(100vw - 24px))', maxHeight:'90vh', overflow:'auto', boxShadow:'0 24px 80px rgba(15,23,42,.18)' }}>
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'14px 18px', borderBottom:'1px solid var(--border)', position:'sticky', top:0, background:'var(--bg2)', zIndex:1 }}>
-          <div style={{ fontFamily:'Syne,sans-serif', fontSize:14, fontWeight:700 }}>
+          <div style={{ fontFamily:'Inter,sans-serif', fontSize:14, fontWeight:700 }}>
             {mode==='add' ? <span style={{display:'inline-flex',alignItems:'center',gap:8}}><Plus size={15}/>Tambah Training</span> : <span style={{display:'inline-flex',alignItems:'center',gap:8}}><Pencil size={15}/>Edit Training</span>}
           </div>
           <div onClick={onClose} style={{ cursor:'pointer', color:'var(--muted)', display:'flex' }}><X size={17}/></div>
@@ -60,7 +60,7 @@ function TrainingModal({ mode, training, types, employeeId, onClose, onSaved }) 
 
         <form onSubmit={submit}>
           <div style={{ padding:'16px 18px', display:'flex', flexDirection:'column', gap:12 }}>
-            {error && <div style={{ background:'rgba(224,69,69,.1)', border:'1px solid rgba(224,69,69,.2)', borderRadius:8, padding:'8px 12px', fontSize:12, color:'#E04545', display:'flex', alignItems:'center', gap:6 }}><TriangleAlert size={13}/> {error}</div>}
+            {error && <div style={{ background:'rgba(220,38,38,.1)', border:'1px solid rgba(220,38,38,.2)', borderRadius:8, padding:'8px 12px', fontSize:12, color:'#DC2626', display:'flex', alignItems:'center', gap:6 }}><TriangleAlert size={13}/> {error}</div>}
 
             {/* Jenis Training */}
             <div>
@@ -135,11 +135,11 @@ function TrainingModal({ mode, training, types, employeeId, onClose, onSaved }) 
 
           <div style={{ display:'flex', gap:10, justifyContent:'flex-end', padding:'12px 18px', borderTop:'1px solid var(--border)' }}>
             <button type="button" onClick={onClose}
-              style={{ padding:'8px 16px', borderRadius:8, border:'1px solid var(--border)', background:'var(--bg3)', color:'var(--muted2)', fontSize:12, cursor:'pointer', fontFamily:"'Outfit',sans-serif" }}>
+              style={{ padding:'8px 16px', borderRadius:8, border:'1px solid var(--border)', background:'var(--bg3)', color:'var(--muted2)', fontSize:12, cursor:'pointer', fontFamily:"'Inter',sans-serif" }}>
               Batal
             </button>
             <button type="submit" disabled={loading}
-              style={{ padding:'8px 20px', borderRadius:8, border:'none', background:'linear-gradient(135deg,#E8A020,#A06010)', color:'#0C0F14', fontSize:12, fontWeight:700, cursor:loading?'not-allowed':'pointer', fontFamily:"'Outfit',sans-serif", opacity:loading?.7:1 }}>
+              style={{ padding:'8px 20px', borderRadius:8, border:'none', background:'#B45309', color:'#FFFFFF', fontSize:12, fontWeight:700, cursor:loading?'not-allowed':'pointer', fontFamily:"'Inter',sans-serif", opacity:loading?.7:1 }}>
               {loading ? <Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/> : mode==='add' ? <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Plus size={14}/>Tambah</span> : <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Save size={14}/>Simpan</span>}
             </button>
           </div>
@@ -192,7 +192,7 @@ export default function TrainingPanel({ employeeId, readOnly = false }) {
             <BookOpen size={13} style={{verticalAlign:-2}}/> Training Karyawan
           </div>
           {!readOnly && <button type="button" onClick={()=>setModal({mode:'add'})}
-            style={{ padding:'6px 14px', borderRadius:7, border:'none', background:'linear-gradient(135deg,#E8A020,#A06010)', color:'#0C0F14', fontSize:11.5, fontWeight:700, cursor:'pointer', fontFamily:"'Outfit',sans-serif" }}>
+            style={{ padding:'6px 14px', borderRadius:7, border:'none', background:'#B45309', color:'#FFFFFF', fontSize:11.5, fontWeight:700, cursor:'pointer', fontFamily:"'Inter',sans-serif" }}>
             <Plus size={12} style={{verticalAlign:-2}}/> Tambah Training
           </button>}
         </div>
@@ -224,11 +224,11 @@ export default function TrainingPanel({ employeeId, readOnly = false }) {
                     {t.nilai && (
                       <div style={{ fontSize:10.5, marginTop:2 }}>
                         Nilai: <b style={{ color:'var(--blue)' }}>{t.nilai}</b>
-                        {t.status && <span style={{ marginLeft:6, color:t.status==='PASS'?'#22C97A':'#E04545', fontWeight:600 }}>{t.status}</span>}
+                        {t.status && <span style={{ marginLeft:6, color:t.status==='PASS'?'#16A34A':'#DC2626', fontWeight:600 }}>{t.status}</span>}
                       </div>
                     )}
                     {!t.nilai && t.status && (
-                      <div style={{ fontSize:10.5, marginTop:2, color:t.status==='PASS'?'#22C97A':'#E04545', fontWeight:600 }}>{t.status}</div>
+                      <div style={{ fontSize:10.5, marginTop:2, color:t.status==='PASS'?'#16A34A':'#DC2626', fontWeight:600 }}>{t.status}</div>
                     )}
                   </div>
 
@@ -263,11 +263,11 @@ export default function TrainingPanel({ employeeId, readOnly = false }) {
                   {/* Actions */}
                   {!readOnly && <div style={{ display:'flex', gap:5, flexShrink:0 }}>
                     <button type="button" onClick={()=>setModal({mode:'edit', training:t})}
-                      style={{ padding:'3px 8px', borderRadius:6, fontSize:11, fontWeight:600, background:'rgba(232,160,32,.12)', color:'var(--accent)', border:'1px solid rgba(232,160,32,.25)', cursor:'pointer', fontFamily:"'Outfit',sans-serif" }}>
+                      style={{ padding:'3px 8px', borderRadius:6, fontSize:11, fontWeight:600, background:'rgba(217,119,6,.12)', color:'var(--accent)', border:'1px solid rgba(217,119,6,.25)', cursor:'pointer', fontFamily:"'Inter',sans-serif" }}>
                       <Pencil size={12}/>
                     </button>
                     <button type="button" onClick={()=>handleDelete(t)}
-                      style={{ padding:'3px 8px', borderRadius:6, fontSize:11, fontWeight:600, background:'rgba(224,69,69,.1)', color:'#E04545', border:'1px solid rgba(224,69,69,.2)', cursor:'pointer', fontFamily:"'Outfit',sans-serif" }}>
+                      style={{ padding:'3px 8px', borderRadius:6, fontSize:11, fontWeight:600, background:'rgba(220,38,38,.1)', color:'#DC2626', border:'1px solid rgba(220,38,38,.2)', cursor:'pointer', fontFamily:"'Inter',sans-serif" }}>
                       <Trash2 size={12}/>
                     </button>
                   </div>}

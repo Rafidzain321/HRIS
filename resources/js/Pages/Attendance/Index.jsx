@@ -14,7 +14,7 @@ const card = { background: 'var(--card)', border: '1px solid var(--border)', bor
 const inp = {
   background: 'var(--bg3)', border: '1px solid var(--border)', color: 'var(--text)',
   borderRadius: 8, padding: '8px 11px', fontSize: 12.5,
-  fontFamily: "'Outfit',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
+  fontFamily: "'Inter',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
 };
 const numInp = { ...inp, width: 56, textAlign: 'center', padding: '6px 4px' };
 
@@ -53,7 +53,7 @@ function AttendanceRow({ row, tahun, bulan, daysInMonth, canEdit, onSaved }) {
   }
 
   return (
-    <tr style={{ borderTop: '1px solid var(--border)', background: over ? 'rgba(224,69,69,.04)' : 'transparent' }}>
+    <tr style={{ borderTop: '1px solid var(--border)', background: over ? 'rgba(220,38,38,.04)' : 'transparent' }}>
       <td style={{ padding: '9px 14px', fontWeight: 600 }}>{row.nama_lengkap}</td>
       <td style={{ padding: '9px 14px', color: 'var(--muted2)', fontSize: 12 }}>{row.jabatan}</td>
       {['hadir', 'dinas_luar', 'izin', 'sakit', 'alpha'].map(k => (
@@ -63,13 +63,13 @@ function AttendanceRow({ row, tahun, bulan, daysInMonth, canEdit, onSaved }) {
         </td>
       ))}
       <td style={{ padding: '9px 14px', textAlign: 'center', color: 'var(--muted)' }}>{row.cuti}</td>
-      <td style={{ padding: '9px 14px', textAlign: 'center', fontWeight: 700, color: over ? '#E04545' : 'var(--text)' }}>
+      <td style={{ padding: '9px 14px', textAlign: 'center', fontWeight: 700, color: over ? '#DC2626' : 'var(--text)' }}>
         {total}<span style={{ color: 'var(--muted)', fontWeight: 400 }}>/{daysInMonth}</span>
       </td>
       <td style={{ padding: '9px 14px', textAlign: 'center', width: 40 }}>
         {saving ? <Loader2 size={13} style={{ animation: 'spin .8s linear infinite', color: 'var(--muted)' }} />
-          : dirty && canEdit ? <button onClick={save} title="Simpan" style={{ padding: 4, borderRadius: 6, border: '1px solid rgba(58,143,224,.3)', background: 'rgba(58,143,224,.1)', color: 'var(--blue)', cursor: 'pointer', display: 'inline-flex' }}><Save size={12} /></button> : null}
-        {error && <div title={error} style={{ display: 'inline-flex', color: '#E04545', marginLeft: 4 }}><TriangleAlert size={13} /></div>}
+          : dirty && canEdit ? <button onClick={save} title="Simpan" style={{ padding: 4, borderRadius: 6, border: '1px solid rgba(37,99,235,.3)', background: 'rgba(37,99,235,.1)', color: 'var(--blue)', cursor: 'pointer', display: 'inline-flex' }}><Save size={12} /></button> : null}
+        {error && <div title={error} style={{ display: 'inline-flex', color: '#DC2626', marginLeft: 4 }}><TriangleAlert size={13} /></div>}
       </td>
     </tr>
   );
@@ -124,7 +124,7 @@ function TabSemester({ tahun }) {
               <tbody>
                 {filtered.length === 0 && <tr><td colSpan={9} style={{ padding: 24, textAlign: 'center', color: 'var(--muted)' }}>Tidak ada data.</td></tr>}
                 {filtered.map(r => {
-                  const color = r.persentase === null ? 'var(--muted)' : r.persentase >= 95 ? '#22C97A' : r.persentase >= 85 ? '#E8A020' : '#E04545';
+                  const color = r.persentase === null ? 'var(--muted)' : r.persentase >= 95 ? '#16A34A' : r.persentase >= 85 ? '#D97706' : '#DC2626';
                   return (
                     <tr key={r.employee_id} style={{ borderTop: '1px solid var(--border)' }}>
                       <td style={{ padding: '9px 14px', fontWeight: 600 }}>{r.nama_lengkap}</td>
@@ -153,9 +153,9 @@ function TabSemester({ tahun }) {
 
 // ── ABSENSI MESIN (import fingerprint → rekap bulanan per karyawan) ──
 const TTD_DEFAULT = { hr: 'M.Ali Nst', gm: 'Nedriyanto', direktur: 'Rahmat Sjukri' };
-const btn = (color, bg) => ({ padding: '8px 14px', borderRadius: 8, border: `1px solid ${color}40`, background: bg, color, fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", display: 'flex', alignItems: 'center', gap: 6, textDecoration: 'none' });
-const modalWrap = { position: 'fixed', inset: 0, zIndex: 400, background: 'rgba(0,0,0,.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 12 };
-const modalBox = { background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius: 14, boxShadow: '0 24px 80px rgba(0,0,0,.5)', display: 'flex', flexDirection: 'column', maxHeight: '92vh' };
+const btn = (color, bg) => ({ padding: '8px 14px', borderRadius: 8, border: `1px solid ${color}40`, background: bg, color, fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter',sans-serif", display: 'flex', alignItems: 'center', gap: 6, textDecoration: 'none' });
+const modalWrap = { position: 'fixed', inset: 0, zIndex: 400, background: 'rgba(15,23,42,.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 12 };
+const modalBox = { background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius: 14, boxShadow: '0 24px 80px rgba(15,23,42,.18)', display: 'flex', flexDirection: 'column', maxHeight: '92vh' };
 
 function ImportMesinModal({ onClose, onDone }) {
   const [file, setFile] = useState(null);
@@ -187,14 +187,14 @@ function ImportMesinModal({ onClose, onDone }) {
         <div style={{ padding: 18, overflowY: 'auto' }}>
           {result ? (
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#22C97A', fontWeight: 700, marginBottom: 10 }}><CheckCircle2 size={18} /> Import berhasil</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#16A34A', fontWeight: 700, marginBottom: 10 }}><CheckCircle2 size={18} /> Import berhasil</div>
               <div style={{ fontSize: 12.5, lineHeight: 1.8 }}>
                 {result.lokasi && <>Lokasi (dari nama file): <b>{result.lokasi}</b><br /></>}
                 Baris data: <b>{result.baris}</b>{result.dilewati > 0 && <> (dilewati {result.dilewati})</>} · Periode: <b>{result.periode.join(', ') || '-'}</b><br />
-                Karyawan di mesin: <b>{result.karyawan}</b> · otomatis tersinkron dengan data karyawan: <b style={{ color: '#22C97A' }}>{result.tersinkron}</b>
+                Karyawan di mesin: <b>{result.karyawan}</b> · otomatis tersinkron dengan data karyawan: <b style={{ color: '#16A34A' }}>{result.tersinkron}</b>
               </div>
               {result.belum_cocok.length > 0 && (
-                <div style={{ fontSize: 11.5, marginTop: 10, padding: '8px 12px', borderRadius: 8, background: 'rgba(232,160,32,.08)', border: '1px solid rgba(232,160,32,.3)' }}>
+                <div style={{ fontSize: 11.5, marginTop: 10, padding: '8px 12px', borderRadius: 8, background: 'rgba(217,119,6,.08)', border: '1px solid rgba(217,119,6,.3)' }}>
                   <b>{result.belum_cocok.length} nama belum cocok</b> (tidak ada / ada lebih dari 1 karyawan yang mirip): {result.belum_cocok.join(', ')}.
                   <div style={{ color: 'var(--muted)', marginTop: 4 }}>Pilih manual di kolom "Data Karyawan" supaya jabatan, atasan & cuti ikut terbaca.</div>
                 </div>
@@ -207,16 +207,16 @@ function ImportMesinModal({ onClose, onDone }) {
               </div>
               <label style={{ fontSize: 11, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>File export mesin *</label>
               <input type="file" accept=".xls,.xlsx" onChange={e => setFile(e.target.files[0] || null)} style={{ ...inp, padding: 7 }} />
-              {error && <div style={{ display: 'flex', gap: 5, alignItems: 'center', color: '#E04545', fontSize: 11.5, marginTop: 10 }}><TriangleAlert size={13} />{error}</div>}
+              {error && <div style={{ display: 'flex', gap: 5, alignItems: 'center', color: '#DC2626', fontSize: 11.5, marginTop: 10 }}><TriangleAlert size={13} />{error}</div>}
             </>
           )}
         </div>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: '12px 18px', borderTop: '1px solid var(--border)' }}>
           {result
-            ? <button onClick={() => onDone(result)} style={btn('#0C0F14', 'linear-gradient(135deg,#E8A020,#A06010)')}>Selesai</button>
+            ? <button onClick={() => onDone(result)} style={btn('#FFFFFF', '#B45309')}>Selesai</button>
             : <>
                 <button onClick={onClose} style={btn('var(--muted2)', 'var(--bg3)')}>Batal</button>
-                <button onClick={submit} disabled={loading} style={{ ...btn('#0C0F14', 'linear-gradient(135deg,#E8A020,#A06010)'), opacity: loading ? .7 : 1 }}>
+                <button onClick={submit} disabled={loading} style={{ ...btn('#FFFFFF', '#B45309'), opacity: loading ? .7 : 1 }}>
                   {loading ? <Loader2 size={14} style={{ animation: 'spin .8s linear infinite' }} /> : <Upload size={14} />} Import
                 </button>
               </>}
@@ -251,11 +251,11 @@ function DetailMesinModal({ user, tahun, bulan, kategoriList, canEdit, onClose }
         <td style={td} title={diedit ? `Diedit manual — jam mesin: ${mesin || 'kosong'}` : 'Sabtu: jam bisa diedit'}>
           <input type="time" defaultValue={val || ''} key={`${d.tanggal}-${key}-${val}`} disabled={saving === d.tanggal}
             onBlur={e => key === 'masuk' ? saveJam(d, e.target.value, d.pulang) : saveJam(d, d.masuk, e.target.value)}
-            style={{ ...inp, padding: '4px 6px', fontSize: 11.5, width: 92, borderColor: diedit ? '#3A8FE0' : undefined, color: diedit ? '#3A8FE0' : undefined }} />
+            style={{ ...inp, padding: '4px 6px', fontSize: 11.5, width: 92, borderColor: diedit ? '#2563EB' : undefined, color: diedit ? '#2563EB' : undefined }} />
         </td>
       );
     }
-    return <td style={{ ...td, color: !val && d.tidak_lengkap ? '#E04545' : diedit ? '#3A8FE0' : undefined }} title={diedit ? `Diedit manual — jam mesin: ${mesin || 'kosong'}` : undefined}>{val || '—'}</td>;
+    return <td style={{ ...td, color: !val && d.tidak_lengkap ? '#DC2626' : diedit ? '#2563EB' : undefined }} title={diedit ? `Diedit manual — jam mesin: ${mesin || 'kosong'}` : undefined}>{val || '—'}</td>;
   }
 
   async function save(d, kategori, keterangan) {
@@ -273,7 +273,7 @@ function DetailMesinModal({ user, tahun, bulan, kategoriList, canEdit, onClose }
           <div>
             <div style={{ fontWeight: 700 }}>{user.employee_nama || user.nama_mesin} <span style={{ fontWeight: 400, color: 'var(--muted)', fontSize: 12 }}>· {MONTH_NAMES[bulan - 1]} {tahun}</span></div>
             {!user.employee_nama
-              ? <div style={{ fontSize: 11, color: '#E8A020' }}>Belum dicocokkan dengan data karyawan</div>
+              ? <div style={{ fontSize: 11, color: '#D97706' }}>Belum dicocokkan dengan data karyawan</div>
               : user.employee_nama.toLowerCase() !== user.nama_mesin.toLowerCase() && <div style={{ fontSize: 11, color: 'var(--muted)' }}>Nama di mesin: {user.nama_mesin}</div>}
           </div>
           <span onClick={onClose} style={{ cursor: 'pointer', color: 'var(--muted)', display: 'flex' }}><X size={18} /></span>
@@ -288,14 +288,14 @@ function DetailMesinModal({ user, tahun, bulan, kategoriList, canEdit, onClose }
               </tr></thead>
               <tbody>
                 {days.map(d => (
-                  <tr key={d.tanggal} style={{ background: d.pink ? 'rgba(218,150,148,.18)' : d.tidak_lengkap ? 'rgba(224,69,69,.05)' : undefined }}>
+                  <tr key={d.tanggal} style={{ background: d.pink ? 'rgba(218,150,148,.18)' : d.tidak_lengkap ? 'rgba(220,38,38,.05)' : undefined }}>
                     <td style={td}>{d.tgl}</td>
                     <td style={{ ...td, textAlign: 'left' }}>{d.hari}</td>
                     {jamCell(d, 'masuk')}
                     {jamCell(d, 'pulang')}
                     <td style={td}>{d.jumlah ?? '—'}</td>
-                    <td style={{ ...td, color: d.kurang && d.kurang !== '00:00' ? '#E04545' : undefined }}>{d.kurang ?? '—'}</td>
-                    <td style={{ ...td, color: d.lebih && d.lebih !== '00:00' ? '#22C97A' : undefined }}>{d.lebih ?? '—'}</td>
+                    <td style={{ ...td, color: d.kurang && d.kurang !== '00:00' ? '#DC2626' : undefined }}>{d.kurang ?? '—'}</td>
+                    <td style={{ ...td, color: d.lebih && d.lebih !== '00:00' ? '#16A34A' : undefined }}>{d.lebih ?? '—'}</td>
                     <td style={{ ...td, textAlign: 'left' }}>
                       {canEdit ? (
                         <select value={d.kategori_manual || ''} disabled={saving === d.tanggal}
@@ -380,9 +380,9 @@ function TabMesin({ tahunAwal, bulanAwal, canEdit, yearOptions }) {
           </select>
         )}
         <div style={{ flex: 1 }} />
-        {canEdit && <button onClick={() => setShowImport(true)} style={btn('var(--green)', 'rgba(34,201,122,.08)')}><Upload size={14} /> Import Data Mesin</button>}
+        {canEdit && <button onClick={() => setShowImport(true)} style={btn('var(--green)', 'rgba(22,163,74,.08)')}><Upload size={14} /> Import Data Mesin</button>}
         {users.length > 0
-          ? <a href={exportUrl} style={btn('var(--blue)', 'rgba(58,143,224,.08)')}><Download size={14} /> Download Rekap Absensi Excel</a>
+          ? <a href={exportUrl} style={btn('var(--blue)', 'rgba(37,99,235,.08)')}><Download size={14} /> Download Rekap Absensi Excel</a>
           : <span style={{ ...btn('var(--muted)', 'var(--bg3)'), cursor: 'not-allowed', opacity: .6 }}><Download size={14} /> Download Rekap Absensi Excel</span>}
       </div>
 
@@ -418,18 +418,18 @@ function TabMesin({ tahunAwal, bulanAwal, canEdit, yearOptions }) {
                   <td style={{ padding: '8px 12px' }}>
                     {canEdit ? (
                       <select value={u.employee_id || ''} onChange={e => mapEmployee(u, e.target.value)}
-                        style={{ ...inp, padding: '5px 8px', width: 220, borderColor: u.employee_id ? 'var(--border)' : '#E8A020' }}>
+                        style={{ ...inp, padding: '5px 8px', width: 220, borderColor: u.employee_id ? 'var(--border)' : '#D97706' }}>
                         <option value="">— Belum dicocokkan —</option>
                         {data.employees.map(e => <option key={e.id} value={e.id}>{e.nama_lengkap}</option>)}
                       </select>
                     ) : (u.employee_nama || <span style={{ color: 'var(--muted)' }}>Belum dicocokkan</span>)}
                   </td>
                   <td style={{ padding: '8px 12px', textAlign: 'center' }}>{u.lengkap}</td>
-                  <td style={{ padding: '8px 12px', textAlign: 'center', color: u.tidak_lengkap ? '#E04545' : undefined, fontWeight: u.tidak_lengkap ? 700 : 400 }}>{u.tidak_lengkap}</td>
-                  <td style={{ padding: '8px 12px', textAlign: 'center', color: u.alfa ? '#E04545' : undefined, fontWeight: u.alfa ? 700 : 400 }}>{u.alfa}</td>
+                  <td style={{ padding: '8px 12px', textAlign: 'center', color: u.tidak_lengkap ? '#DC2626' : undefined, fontWeight: u.tidak_lengkap ? 700 : 400 }}>{u.tidak_lengkap}</td>
+                  <td style={{ padding: '8px 12px', textAlign: 'center', color: u.alfa ? '#DC2626' : undefined, fontWeight: u.alfa ? 700 : 400 }}>{u.alfa}</td>
                   <td style={{ padding: '8px 12px', textAlign: 'center' }}>{u.keterangan}</td>
                   <td style={{ padding: '8px 12px', textAlign: 'right' }}>
-                    <button onClick={() => setDetail(u)} style={{ ...btn('var(--accent)', 'rgba(232,160,32,.1)'), padding: '5px 10px', fontSize: 11.5, display: 'inline-flex' }}><Eye size={12} /> {canEdit ? 'Detail / Keterangan' : 'Detail'}</button>
+                    <button onClick={() => setDetail(u)} style={{ ...btn('var(--accent)', 'rgba(217,119,6,.1)'), padding: '5px 10px', fontSize: 11.5, display: 'inline-flex' }}><Eye size={12} /> {canEdit ? 'Detail / Keterangan' : 'Detail'}</button>
                   </td>
                 </tr>
               ))}
@@ -487,8 +487,8 @@ export default function AttendanceIndex({ employees = [], tahun, bulan, days_in_
           {tabs.map(t => (
             <div key={t.key} onClick={() => setActiveTab(t.key)} style={{
               padding: '9px 18px', borderRadius: 9, cursor: 'pointer', fontSize: 13, fontWeight: 600,
-              background: activeTab === t.key ? 'linear-gradient(135deg,#E8A020,#A06010)' : 'var(--card)',
-              color: activeTab === t.key ? '#0C0F14' : 'var(--muted)',
+              background: activeTab === t.key ? '#B45309' : 'var(--card)',
+              color: activeTab === t.key ? '#FFFFFF' : 'var(--muted)',
               border: `1px solid ${activeTab === t.key ? 'transparent' : 'var(--border)'}`,
               display: 'flex', alignItems: 'center', gap: 8,
             }}>
@@ -498,7 +498,7 @@ export default function AttendanceIndex({ employees = [], tahun, bulan, days_in_
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <span style={{ fontSize: 11.5, color: 'var(--muted)' }}>{employees.length} karyawan HO</span>
-          <a href={`/cuti/export?tahun=${tahun}`} style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid rgba(58,143,224,.3)', background: 'rgba(58,143,224,.08)', color: 'var(--blue)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", display: 'flex', alignItems: 'center', gap: 6, textDecoration: 'none' }}><Download size={14} /> Export Excel</a>
+          <a href={`/cuti/export?tahun=${tahun}`} style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid rgba(37,99,235,.3)', background: 'rgba(37,99,235,.08)', color: 'var(--blue)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter',sans-serif", display: 'flex', alignItems: 'center', gap: 6, textDecoration: 'none' }}><Download size={14} /> Export Excel</a>
         </div>
       </div>
 

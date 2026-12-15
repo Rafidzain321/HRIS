@@ -1,6 +1,7 @@
 // resources>js>Pages>Auth>Login.jsx
 import React, { useState } from 'react';
 import { useForm } from '@inertiajs/react';
+import { Eye, EyeOff, Loader2, ShieldCheck, Users, CalendarDays, FileCheck2 } from 'lucide-react';
 
 export default function Login() {
   const { data, setData, post, processing, errors } = useForm({
@@ -15,195 +16,166 @@ export default function Login() {
     post('/login');
   }
 
+  const fitur = [
+    [Users, 'Data karyawan seluruh kantor & project dalam satu tempat'],
+    [FileCheck2, 'Pemantauan SIM, MCU, Badge, dan dokumen compliance'],
+    [CalendarDays, 'Timesheet, cuti, kehadiran, dan penggajian'],
+  ];
+
   return (
-    <div style={{
-      minHeight: '100vh',
-      background: '#2A3147',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontFamily: "'Outfit', sans-serif",
-    }}>
+    <div className="login-root">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap');
         * { margin:0; padding:0; box-sizing:border-box; }
-        @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
-        .login-card { animation: fadeUp .35s both; }
+        body { -webkit-font-smoothing:antialiased; }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .login-root { min-height:100vh; display:flex; font-family:'Inter',sans-serif; background:#F5F7FA; color:#0F172A; }
+        /* Panel kiri: foto lapangan (armada & tim) + overlay gelap supaya teks putih tetap terbaca.
+           Teks ditaruh di atas, bagian bawah foto (tim) dibiarkan terlihat. */
+        .login-brand {
+          flex:1.2; position:relative; overflow:hidden; color:#fff; padding:44px 56px;
+          display:flex; flex-direction:column; justify-content:space-between;
+          background:#0B1324 url('/images/login-bg.jpg') center 60% / cover no-repeat;
+        }
+        .login-brand::before {
+          content:''; position:absolute; inset:0; pointer-events:none;
+          background:
+            linear-gradient(180deg, rgba(8,15,32,.92) 0%, rgba(8,15,32,.78) 38%, rgba(8,15,32,.25) 68%, rgba(8,15,32,.70) 100%),
+            linear-gradient(90deg, rgba(8,15,32,.55) 0%, transparent 70%);
+        }
+        .login-brand::after {
+          /* garis aksen warna logo (biru–merah) di tepi kanan panel */
+          content:''; position:absolute; top:0; right:0; bottom:0; width:4px;
+          background:linear-gradient(180deg, #0B8FD8 0%, #0B8FD8 55%, #E01E37 55%, #E01E37 100%);
+        }
+        .brand-chip {
+          display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:99px;
+          background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(6px);
+          font-size:12px; font-weight:500; color:rgba(255,255,255,.9);
+        }
+        .login-form-wrap { flex:1; display:flex; align-items:center; justify-content:center; padding:40px 24px; }
+        .login-card { width:min(400px,100%); animation:fadeUp .35s both; }
+        .login-label { font-size:13px; font-weight:500; color:#334155; margin-bottom:6px; display:block; }
         .login-input {
-          width: 100%;
-          background: rgba(255,255,255,0.07);
-          border: 1.5px solid rgba(255,255,255,0.15);
-          color: #E8ECF5;
-          border-radius: 9px;
-          padding: 12px 16px;
-          font-size: 13.5px;
-          font-family: 'Outfit', sans-serif;
-          outline: none;
-          transition: border .18s, background .18s;
+          width:100%; background:#fff; border:1px solid #CDD5E0; color:#0F172A; border-radius:8px;
+          padding:11px 14px; font-size:14px; font-family:'Inter',sans-serif; outline:none;
+          transition:border-color .15s, box-shadow .15s;
         }
-        .login-input:focus {
-          border-color: rgba(232,160,32,0.7);
-          background: rgba(232,160,32,0.05);
-        }
-        .login-input::placeholder { color: rgba(255,255,255,0.3); }
-
-        /* Sembunyikan icon mata bawaan browser */
-        input[type="password"]::-ms-reveal { display: none !important; }
-        input[type="password"]::-ms-clear { display: none !important; }
-        input::-webkit-credentials-auto-fill-button { display: none !important; }
-        input[type="password"]::-webkit-textfield-decoration-container { display: none !important; }
-
+        .login-input:focus { border-color:#D97706; box-shadow:0 0 0 3px rgba(217,119,6,.15); }
+        .login-input.err { border-color:#DC2626; }
+        .login-input::placeholder { color:#94A3B8; }
+        input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display:none !important; }
+        input::-webkit-credentials-auto-fill-button { display:none !important; }
         .login-btn {
-          width: 100%;
-          padding: 13px;
-          border: none;
-          border-radius: 9px;
-          background: linear-gradient(135deg, #E8A020, #C07010);
-          color: #fff;
-          font-size: 14px;
-          font-weight: 700;
-          font-family: 'Outfit', sans-serif;
-          cursor: pointer;
-          transition: opacity .18s;
-          letter-spacing: .02em;
+          width:100%; padding:12px; border:none; border-radius:8px; background:#B45309; color:#fff;
+          font-size:14px; font-weight:600; font-family:'Inter',sans-serif; cursor:pointer;
+          display:flex; align-items:center; justify-content:center; gap:8px; transition:background .15s;
+          box-shadow:0 1px 2px rgba(15,23,42,.08);
         }
-        .login-btn:hover:not(:disabled) { opacity: .88; }
-        .login-btn:disabled { opacity: .55; cursor: not-allowed; }
+        .login-btn:hover:not(:disabled) { background:#92400E; }
+        .login-btn:disabled { opacity:.65; cursor:not-allowed; }
+        /* HP/tablet: panel foto jadi header pendek di atas form, cukup logo saja. */
+        @media (max-width: 900px) {
+          .login-root { flex-direction:column; }
+          .login-brand { flex:none; height:190px; padding:24px; justify-content:flex-end; background-position:center 70%; }
+          .login-brand::after { top:auto; left:0; width:auto; height:4px; background:linear-gradient(90deg, #0B8FD8 55%, #E01E37 55%); }
+          .brand-copy, .brand-foot { display:none !important; }
+          .login-form-wrap { align-items:flex-start; padding-top:32px; }
+        }
       `}</style>
 
-      <div className="login-card" style={{
-        background: '#1E2436',
-        border: '1px solid rgba(255,255,255,0.1)',
-        borderRadius: 18,
-        padding: '44px 40px',
-        width: 'min(420px, calc(100vw - 32px))',
-        boxShadow: '0 24px 64px rgba(0,0,0,0.5)',
-      }}>
+      {/* Panel identitas */}
+      <div className="login-brand">
+        <div style={{ position:'relative', zIndex:1 }}>
+          <img src="/images/logo-akm-white.png" alt="PT. Andalas Karya Mulia" style={{ height:40, width:'auto', maxWidth:'100%', objectFit:'contain', display:'block' }} />
 
-        {/* Logo */}
-        <div style={{textAlign:'center', marginBottom:28}}>
-          <img
-            src="/images/logo-akm.png"
-            alt="PT. Andalas Karya Mulia"
-            style={{
-              height: 90,
-              width: 'auto',
-              objectFit: 'contain',
-              marginBottom: 18,
-              filter: 'brightness(1.3) contrast(1.1)',
-            }}
-          />
-          <div style={{
-            fontFamily: 'Syne, sans-serif',
-            fontSize: 25,
-            fontWeight: 700,
-            color: '#EAEEF8',
-            marginBottom: 4,
-          }}>HRIS</div>
-          <div style={{
-            fontSize: 15.5,
-            color: 'rgba(255,255,255,0.45)',
-          }}>
-            PT. Andalas Karya Mulia
+          <div className="brand-copy" style={{ maxWidth:480, marginTop:56 }}>
+            <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:16 }}>
+              <span style={{ width:28, height:3, borderRadius:2, background:'#0B8FD8' }} />
+              <span style={{ fontSize:12, fontWeight:600, letterSpacing:'.14em', textTransform:'uppercase', color:'#7CC8F2' }}>HRIS · Human Resource Information System</span>
+            </div>
+            <h1 style={{ fontSize:36, lineHeight:1.18, fontWeight:700, letterSpacing:'-.02em', marginBottom:16 }}>
+              Satu sistem untuk seluruh tim di lapangan dan kantor.
+            </h1>
+            <p style={{ fontSize:15, lineHeight:1.65, color:'rgba(255,255,255,.75)', marginBottom:28 }}>
+              Kelola data karyawan, compliance, dan operasional SDM seluruh kantor secara terpusat.
+            </p>
+            <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
+              {fitur.map(([Icon, teks]) => (
+                <div key={teks} style={{ display:'flex', alignItems:'center', gap:12, fontSize:14, color:'rgba(255,255,255,.9)' }}>
+                  <span style={{ width:32, height:32, borderRadius:8, background:'rgba(11,143,216,.18)', border:'1px solid rgba(124,200,242,.30)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+                    <Icon size={16} color="#7CC8F2" />
+                  </span>
+                  {teks}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Divider */}
-        <div style={{height:1, background:'rgba(255,255,255,0.1)', marginBottom:28}}/>
+        <div className="brand-foot" style={{ position:'relative', zIndex:1, display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexWrap:'wrap' }}>
+          <span style={{ fontSize:12, color:'rgba(255,255,255,.6)' }}>© {new Date().getFullYear()} PT. Andalas Karya Mulia</span>
+        </div>
+      </div>
 
-        {/* Form */}
-        <form onSubmit={submit} style={{display:'flex', flexDirection:'column', gap:18}}>
+      {/* Form */}
+      <div className="login-form-wrap">
+        <div className="login-card">
+          <h2 style={{ fontSize:24, fontWeight:700, letterSpacing:'-.02em', marginBottom:6 }}>Masuk ke akun Anda</h2>
+          <p style={{ fontSize:14, color:'#64748B', marginBottom:28 }}>Gunakan email dan password yang terdaftar.</p>
 
-          {/* Email */}
-          <div>
-            <label style={{
-              fontSize: 11, color: 'rgba(255,255,255,0.5)',
-              marginBottom: 7, display: 'block',
-              fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase',
-            }}>Email</label>
-            <input
-              type="email"
-              className="login-input"
-              value={data.email}
-              onChange={e => setData('email', e.target.value)}
-              placeholder="email@akm.com"
-              autoComplete="email"
-              autoFocus
-            />
-            {errors.email && (
-              <div style={{fontSize:11.5, color:'#E88080', marginTop:5}}>{errors.email}</div>
-            )}
-          </div>
-
-          {/* Password */}
-          <div>
-            <label style={{
-              fontSize: 11, color: 'rgba(255,255,255,0.5)',
-              marginBottom: 7, display: 'block',
-              fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase',
-            }}>Password</label>
-            <div style={{position:'relative'}}>
+          <form onSubmit={submit} style={{ display:'flex', flexDirection:'column', gap:18 }}>
+            <div>
+              <label className="login-label" htmlFor="email">Email</label>
               <input
-                type={showPass ? 'text' : 'password'}
-                className="login-input"
-                value={data.password}
-                onChange={e => setData('password', e.target.value)}
-                placeholder="••••••••"
-                autoComplete="current-password"
-                style={{paddingRight: 46}}
+                id="email"
+                type="email"
+                className={`login-input ${errors.email ? 'err' : ''}`}
+                value={data.email}
+                onChange={e => setData('email', e.target.value)}
+                placeholder="nama@akm.com"
+                autoComplete="email"
+                autoFocus
               />
-              {/* Toggle — satu-satunya icon mata */}
-              <div
-                onClick={() => setShowPass(!showPass)}
-                style={{
-                  position:'absolute', right:14, top:'50%',
-                  transform:'translateY(-50%)',
-                  cursor:'pointer',
-                  color: showPass ? 'rgba(232,160,32,0.9)' : 'rgba(255,255,255,0.35)',
-                  display:'flex', alignItems:'center',
-                  transition:'color .15s',
-                  userSelect:'none',
-                }}
-                onMouseEnter={e=>e.currentTarget.style.color='rgba(232,160,32,0.8)'}
-                onMouseLeave={e=>e.currentTarget.style.color=showPass?'rgba(232,160,32,0.9)':'rgba(255,255,255,0.35)'}
-              >
-                {showPass ? (
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-                    <line x1="1" y1="1" x2="23" y2="23"/>
-                  </svg>
-                ) : (
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                    <circle cx="12" cy="12" r="3"/>
-                  </svg>
-                )}
-              </div>
+              {errors.email && <div style={{ fontSize:12.5, color:'#DC2626', marginTop:6 }}>{errors.email}</div>}
             </div>
-            {errors.password && (
-              <div style={{fontSize:11.5, color:'#E88080', marginTop:5}}>{errors.password}</div>
-            )}
+
+            <div>
+              <label className="login-label" htmlFor="password">Password</label>
+              <div style={{ position:'relative' }}>
+                <input
+                  id="password"
+                  type={showPass ? 'text' : 'password'}
+                  className={`login-input ${errors.password ? 'err' : ''}`}
+                  value={data.password}
+                  onChange={e => setData('password', e.target.value)}
+                  placeholder="Masukkan password"
+                  autoComplete="current-password"
+                  style={{ paddingRight:44 }}
+                />
+                <button type="button" onClick={() => setShowPass(!showPass)} title={showPass ? 'Sembunyikan password' : 'Tampilkan password'}
+                  style={{ position:'absolute', right:8, top:'50%', transform:'translateY(-50%)', border:'none', background:'transparent', cursor:'pointer', color:'#64748B', padding:6, display:'flex', borderRadius:6 }}>
+                  {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+              {errors.password && <div style={{ fontSize:12.5, color:'#DC2626', marginTop:6 }}>{errors.password}</div>}
+            </div>
+
+            {/* Sesi biasa habis 12 jam; centang supaya tetap login di perangkat ini. */}
+            <label style={{ display:'flex', alignItems:'center', gap:8, fontSize:13.5, color:'#334155', cursor:'pointer', userSelect:'none' }}>
+              <input type="checkbox" checked={data.remember} onChange={e => setData('remember', e.target.checked)} style={{ accentColor:'#D97706', width:16, height:16, cursor:'pointer' }} />
+              Ingat saya di perangkat ini
+            </label>
+
+            <button type="submit" className="login-btn" disabled={processing} style={{ marginTop:4 }}>
+              {processing ? <><Loader2 size={16} style={{ animation:'spin .8s linear infinite' }} /> Memproses...</> : 'Masuk'}
+            </button>
+          </form>
+
+          <div style={{ marginTop:32, paddingTop:20, borderTop:'1px solid #E4E9F0', display:'flex', alignItems:'center', gap:8, fontSize:12.5, color:'#64748B' }}>
+            <ShieldCheck size={15} color="#15803D" />
+            Lupa password? Hubungi Administrator.
           </div>
-
-          {/* Sesi biasa habis 12 jam; centang supaya tetap login di perangkat ini. */}
-          <label style={{display:'flex', alignItems:'center', gap:8, marginBottom:18, fontSize:12.5, color:'rgba(255,255,255,0.6)', cursor:'pointer', userSelect:'none'}}>
-            <input type="checkbox" checked={data.remember} onChange={e => setData('remember', e.target.checked)} style={{accentColor:'#E8A020', width:14, height:14, cursor:'pointer'}} />
-            Ingatkan saya
-          </label>
-
-          <button type="submit" className="login-btn" disabled={processing} style={{marginTop:4}}>
-            {processing ? 'Loading...' : 'Login'}
-          </button>
-
-        </form>
-
-        <div style={{
-          marginTop:28, textAlign:'center',
-          fontSize: 10.5, color: 'rgba(255,255,255,0.2)',
-          letterSpacing: '.02em',
-        }}>
-          HRIS AKM v1.0 · PT. Andalas Karya Mulia
         </div>
       </div>
     </div>

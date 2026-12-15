@@ -10,17 +10,17 @@ const card = { background: 'var(--card)', border: '1px solid var(--border)', bor
 const inp = {
   background: 'var(--bg3)', border: '1px solid var(--border)', color: 'var(--text)',
   borderRadius: 8, padding: '8px 11px', fontSize: 12.5,
-  fontFamily: "'Outfit',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
+  fontFamily: "'Inter',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
 };
 const lbl = { fontSize: 10.5, color: 'var(--muted)', marginBottom: 4, display: 'block' };
 const th  = { textAlign: 'left', padding: '10px 14px', fontSize: 11, color: 'var(--muted)', whiteSpace: 'nowrap' };
 const td  = { padding: '10px 14px', verticalAlign: 'top' };
 
 const STATUS_META = {
-  diajukan:  { label: 'Diajukan',  color: '#E8A020', bg: 'rgba(232,160,32,.12)' },
-  disetujui: { label: 'Disetujui', color: 'var(--blue)', bg: 'rgba(58,143,224,.12)' },
-  ditolak:   { label: 'Ditolak',   color: '#E04545', bg: 'rgba(224,69,69,.12)' },
-  selesai:   { label: 'Selesai',   color: '#22C97A', bg: 'rgba(34,201,122,.12)' },
+  diajukan:  { label: 'Diajukan',  color: '#D97706', bg: 'rgba(217,119,6,.12)' },
+  disetujui: { label: 'Disetujui', color: 'var(--blue)', bg: 'rgba(37,99,235,.12)' },
+  ditolak:   { label: 'Ditolak',   color: '#DC2626', bg: 'rgba(220,38,38,.12)' },
+  selesai:   { label: 'Selesai',   color: '#16A34A', bg: 'rgba(22,163,74,.12)' },
 };
 
 const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -34,7 +34,7 @@ const fmtRp = v => (v || v === 0) ? 'Rp ' + Number(v).toLocaleString('id-ID') : 
 
 function ErrorText({ children }) {
   if (!children) return null;
-  return <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 10.5, color: '#E04545', marginTop: 4 }}><TriangleAlert size={12} />{children}</div>;
+  return <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 10.5, color: '#DC2626', marginTop: 4 }}><TriangleAlert size={12} />{children}</div>;
 }
 
 function StatusBadge({ status }) {
@@ -44,12 +44,12 @@ function StatusBadge({ status }) {
 
 function Modal({ title, icon, width = 520, onClose, children, footer }) {
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 400, background: 'rgba(0,0,0,.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
+    <div style={{ position: 'fixed', inset: 0, zIndex: 400, background: 'rgba(15,23,42,.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
       onMouseDown={e => { e.currentTarget.dataset.downOutside = e.target === e.currentTarget; }}
       onClick={e => { e.target === e.currentTarget && e.currentTarget.dataset.downOutside === 'true' && onClose(); }}>
-      <div style={{ background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius: 16, width: `min(${width}px,100%)`, maxHeight: '90vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 80px rgba(0,0,0,.5)' }}>
+      <div style={{ background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius:12, width: `min(${width}px,100%)`, maxHeight: '90vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 80px rgba(15,23,42,.18)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', borderBottom: '1px solid var(--border)' }}>
-          <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 15, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>{icon} {title}</div>
+          <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 15, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>{icon} {title}</div>
           <div onClick={onClose} style={{ cursor: 'pointer', color: 'var(--muted)', display: 'flex' }}><X size={18} /></div>
         </div>
         <div style={{ overflowY: 'auto', flex: 1 }}>{children}</div>
@@ -59,9 +59,9 @@ function Modal({ title, icon, width = 520, onClose, children, footer }) {
   );
 }
 
-const btnBatal = { padding: '9px 18px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg3)', color: 'var(--muted2)', fontSize: 12.5, cursor: 'pointer', fontFamily: "'Outfit',sans-serif" };
-const btnUtama = (bg = 'linear-gradient(135deg,#E8A020,#A06010)', color = '#0C0F14') => ({ padding: '9px 22px', borderRadius: 8, border: 'none', background: bg, color, fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", display: 'inline-flex', alignItems: 'center', gap: 6 });
-const btnKecil = (color, bg, border) => ({ padding: '4px 9px', borderRadius: 6, fontSize: 11, fontWeight: 600, background: bg, color, border: `1px solid ${border}`, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", display: 'inline-flex', alignItems: 'center', gap: 4, whiteSpace: 'nowrap' });
+const btnBatal = { padding: '9px 18px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg3)', color: 'var(--muted2)', fontSize: 12.5, cursor: 'pointer', fontFamily: "'Inter',sans-serif" };
+const btnUtama = (bg = '#B45309', color = '#FFFFFF') => ({ padding: '9px 22px', borderRadius: 8, border: 'none', background: bg, color, fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter',sans-serif", display: 'inline-flex', alignItems: 'center', gap: 6 });
+const btnKecil = (color, bg, border) => ({ padding: '4px 9px', borderRadius: 6, fontSize: 11, fontWeight: 600, background: bg, color, border: `1px solid ${border}`, cursor: 'pointer', fontFamily: "'Inter',sans-serif", display: 'inline-flex', alignItems: 'center', gap: 4, whiteSpace: 'nowrap' });
 
 // ── PILIH PESERTA (multi-select karyawan HO) ──
 function PesertaPicker({ employees, divisionId, value, onChange }) {
@@ -79,7 +79,7 @@ function PesertaPicker({ employees, divisionId, value, onChange }) {
       {dipilih.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 6 }}>
           {dipilih.map(e => (
-            <span key={e.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11.5, fontWeight: 600, padding: '3px 6px 3px 9px', borderRadius: 99, background: 'rgba(232,160,32,.14)', color: 'var(--accent)', border: '1px solid rgba(232,160,32,.35)' }}>
+            <span key={e.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11.5, fontWeight: 600, padding: '3px 6px 3px 9px', borderRadius: 99, background: 'rgba(217,119,6,.14)', color: 'var(--accent)', border: '1px solid rgba(217,119,6,.35)' }}>
               {e.nama}<span onClick={() => toggle(e.id)} style={{ cursor: 'pointer', display: 'flex' }}><X size={12} /></span>
             </span>
           ))}
@@ -92,7 +92,7 @@ function PesertaPicker({ employees, divisionId, value, onChange }) {
         </div>
         {divisionId && adaDiDivisi && (
           <label style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: 'var(--muted2)', whiteSpace: 'nowrap', cursor: 'pointer' }}>
-            <input type="checkbox" checked={semua} onChange={e => setSemua(e.target.checked)} style={{ accentColor: '#E8A020' }} /> Semua HO
+            <input type="checkbox" checked={semua} onChange={e => setSemua(e.target.checked)} style={{ accentColor: '#D97706' }} /> Semua HO
           </label>
         )}
       </div>
@@ -100,9 +100,9 @@ function PesertaPicker({ employees, divisionId, value, onChange }) {
         {list.map(e => {
           const on = value.includes(e.id);
           return (
-            <div key={e.id} onClick={() => toggle(e.id)} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 8px', borderRadius: 6, cursor: 'pointer', fontSize: 12.5, background: on ? 'rgba(232,160,32,.1)' : 'transparent' }}>
+            <div key={e.id} onClick={() => toggle(e.id)} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 8px', borderRadius: 6, cursor: 'pointer', fontSize: 12.5, background: on ? 'rgba(217,119,6,.1)' : 'transparent' }}>
               <span style={{ width: 15, height: 15, borderRadius: 4, border: `1.5px solid ${on ? 'var(--accent)' : 'var(--border2)'}`, background: on ? 'var(--accent)' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                {on && <Check size={11} color="#0C0F14" />}
+                {on && <Check size={11} color="#FFFFFF" />}
               </span>
               <span style={{ fontWeight: on ? 600 : 400 }}>{e.nama}</span>
               <span style={{ marginLeft: 'auto', fontSize: 10.5, color: 'var(--muted)', textAlign: 'right' }}>{e.jabatan}</span>
@@ -158,12 +158,12 @@ function FormModal({ data, divisions, employees, maks, onClose }) {
       <form id="form-pengajuan" onSubmit={submit} style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div>
           <label style={lbl}>Departemen *</label>
-          <select style={{ ...inp, borderColor: errors.ho_division_id ? '#E04545' : 'var(--border)' }} value={form.ho_division_id} onChange={e => set('ho_division_id', e.target.value ? Number(e.target.value) : '')}>
+          <select style={{ ...inp, borderColor: errors.ho_division_id ? '#DC2626' : 'var(--border)' }} value={form.ho_division_id} onChange={e => set('ho_division_id', e.target.value ? Number(e.target.value) : '')}>
             <option value="">— Pilih Departemen —</option>
             {divAktif.map(d => <option key={d.id} value={d.id}>{d.nama}</option>)}
           </select>
           {divDipilih && !errors.ho_division_id && (
-            <div style={{ fontSize: 10.5, marginTop: 4, color: sisa > 0 ? 'var(--muted)' : '#E04545' }}>
+            <div style={{ fontSize: 10.5, marginTop: 4, color: sisa > 0 ? 'var(--muted)' : '#DC2626' }}>
               Kuota departemen ini: {divDipilih.terpakai}/{maks} terpakai{sisa <= 0 ? ' — sudah penuh untuk tahun ini' : ` (sisa ${sisa})`}
             </div>
           )}
@@ -171,7 +171,7 @@ function FormModal({ data, divisions, employees, maks, onClose }) {
         </div>
         <div>
           <label style={lbl}>Nama / Jenis Training *</label>
-          <input style={{ ...inp, borderColor: errors.nama_training ? '#E04545' : 'var(--border)' }} value={form.nama_training} maxLength={200} onChange={e => set('nama_training', e.target.value)} placeholder="cth: Brevet Pajak A & B" />
+          <input style={{ ...inp, borderColor: errors.nama_training ? '#DC2626' : 'var(--border)' }} value={form.nama_training} maxLength={200} onChange={e => set('nama_training', e.target.value)} placeholder="cth: Brevet Pajak A & B" />
           <ErrorText>{errors.nama_training}</ErrorText>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 12 }}>
@@ -181,13 +181,13 @@ function FormModal({ data, divisions, employees, maks, onClose }) {
           </div>
           <div>
             <label style={lbl}>Tanggal Rencana *</label>
-            <input type="date" style={{ ...inp, borderColor: errors.tanggal_rencana ? '#E04545' : 'var(--border)' }} value={form.tanggal_rencana} onChange={e => set('tanggal_rencana', e.target.value)} />
+            <input type="date" style={{ ...inp, borderColor: errors.tanggal_rencana ? '#DC2626' : 'var(--border)' }} value={form.tanggal_rencana} onChange={e => set('tanggal_rencana', e.target.value)} />
             <ErrorText>{errors.tanggal_rencana}</ErrorText>
           </div>
         </div>
         <div>
           <label style={lbl}>Estimasi Biaya (Rp)</label>
-          <input style={{ ...inp, borderColor: errors.estimasi_biaya ? '#E04545' : 'var(--border)' }} inputMode="numeric"
+          <input style={{ ...inp, borderColor: errors.estimasi_biaya ? '#DC2626' : 'var(--border)' }} inputMode="numeric"
             value={form.estimasi_biaya === '' ? '' : Number(form.estimasi_biaya).toLocaleString('id-ID')}
             onChange={e => { const v = e.target.value.replace(/\D/g, ''); set('estimasi_biaya', v === '' ? '' : Number(v)); }} placeholder="cth: 2.500.000" />
           <ErrorText>{errors.estimasi_biaya}</ErrorText>
@@ -199,7 +199,7 @@ function FormModal({ data, divisions, employees, maks, onClose }) {
         </div>
         <div>
           <label style={lbl}>Alasan / Kebutuhan Pekerjaan *</label>
-          <textarea style={{ ...inp, minHeight: 72, resize: 'vertical', borderColor: errors.alasan ? '#E04545' : 'var(--border)' }} value={form.alasan} maxLength={2000} onChange={e => set('alasan', e.target.value)} placeholder="Kenapa training ini dibutuhkan untuk pekerjaan divisi..." />
+          <textarea style={{ ...inp, minHeight: 72, resize: 'vertical', borderColor: errors.alasan ? '#DC2626' : 'var(--border)' }} value={form.alasan} maxLength={2000} onChange={e => set('alasan', e.target.value)} placeholder="Kenapa training ini dibutuhkan untuk pekerjaan divisi..." />
           <ErrorText>{errors.alasan}</ErrorText>
         </div>
       </form>
@@ -224,7 +224,7 @@ function ProsesModal({ data, keputusan, onClose }) {
     <Modal title={setuju ? 'Setujui Pengajuan' : 'Tolak Pengajuan'} icon={setuju ? <Check size={15} /> : <Ban size={15} />} width={440} onClose={onClose}
       footer={<>
         <button type="button" onClick={onClose} style={btnBatal}>Batal</button>
-        <button type="button" onClick={submit} disabled={loading} style={{ ...btnUtama(setuju ? 'linear-gradient(135deg,#22C97A,#14915A)' : 'linear-gradient(135deg,#E04545,#A03030)', '#fff'), opacity: loading ? .7 : 1 }}>
+        <button type="button" onClick={submit} disabled={loading} style={{ ...btnUtama(setuju ? '#16A34A' : '#DC2626', '#fff'), opacity: loading ? .7 : 1 }}>
           {loading ? <Loader2 size={14} style={{ animation: 'spin .8s linear infinite' }} /> : setuju ? <Check size={14} /> : <Ban size={14} />} {setuju ? 'Ya, Setujui' : 'Ya, Tolak'}
         </button>
       </>}>
@@ -234,7 +234,7 @@ function ProsesModal({ data, keputusan, onClose }) {
         </div>
         <div>
           <label style={lbl}>{setuju ? 'Catatan HR (opsional)' : 'Alasan Penolakan *'}</label>
-          <textarea style={{ ...inp, minHeight: 70, resize: 'vertical', borderColor: error ? '#E04545' : 'var(--border)' }} value={catatan} maxLength={1000}
+          <textarea style={{ ...inp, minHeight: 70, resize: 'vertical', borderColor: error ? '#DC2626' : 'var(--border)' }} value={catatan} maxLength={1000}
             onChange={e => { setCatatan(e.target.value); setError(''); }} placeholder={setuju ? 'cth: Disetujui, koordinasi jadwal dengan HR' : 'cth: Kuota/biaya belum memungkinkan, ajukan ulang semester depan'} />
           <ErrorText>{error}</ErrorText>
         </div>
@@ -276,7 +276,7 @@ function DetailModal({ data, onClose }) {
           <div style={{ fontSize: 12.5, lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{data.alasan}</div>
         </div>
         {data.catatan_hr && (
-          <div style={{ padding: '10px 12px', borderRadius: 8, background: data.status === 'ditolak' ? 'rgba(224,69,69,.08)' : 'var(--bg3)' }}>
+          <div style={{ padding: '10px 12px', borderRadius: 8, background: data.status === 'ditolak' ? 'rgba(220,38,38,.08)' : 'var(--bg3)' }}>
             <div style={lbl}>Catatan HR</div>
             <div style={{ fontSize: 12.5, lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{data.catatan_hr}</div>
           </div>
@@ -313,7 +313,7 @@ export default function PengajuanTrainingIndex({ tahun, requests = [], divisions
       <ConfirmModal open={!!hapus} onCancel={() => setHapus(null)}
         onConfirm={() => router.delete(`/pengajuan-training/${hapus.id}`, { preserveScroll: true, onFinish: () => setHapus(null) })}
         title="Batalkan Pengajuan" message={hapus ? <>Pengajuan <b style={{ color: 'var(--text)' }}>{hapus.nama_training}</b> akan dibatalkan & dihapus.</> : ''} confirmLabel="Ya, Batalkan" />
-      <ConfirmModal open={!!selesai} onCancel={() => setSelesai(null)} type="warning" icon={<CheckCircle2 size={28} color="#22C97A" />}
+      <ConfirmModal open={!!selesai} onCancel={() => setSelesai(null)} type="warning" icon={<CheckCircle2 size={28} color="#16A34A" />}
         onConfirm={() => router.put(`/pengajuan-training/${selesai.id}/selesai`, {}, { preserveScroll: true, onFinish: () => setSelesai(null) })}
         title="Tandai Selesai" message={selesai ? <>Training <b style={{ color: 'var(--text)' }}>{selesai.nama_training}</b> sudah dilaksanakan?</> : ''} confirmLabel="Ya, Selesai" />
 
@@ -339,13 +339,13 @@ export default function PengajuanTrainingIndex({ tahun, requests = [], divisions
             const penuh = d.terpakai >= maks;
             return (
               <div key={d.id} onClick={() => setDivisi(divisi === String(d.id) ? '' : String(d.id))} title="Klik untuk filter"
-                style={{ padding: '8px 10px', borderRadius: 8, cursor: 'pointer', border: `1px solid ${divisi === String(d.id) ? 'var(--accent)' : 'var(--border)'}`, background: divisi === String(d.id) ? 'rgba(232,160,32,.08)' : 'var(--bg3)' }}>
+                style={{ padding: '8px 10px', borderRadius: 8, cursor: 'pointer', border: `1px solid ${divisi === String(d.id) ? 'var(--accent)' : 'var(--border)'}`, background: divisi === String(d.id) ? 'rgba(217,119,6,.08)' : 'var(--bg3)' }}>
                 <div style={{ fontSize: 11.5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{d.nama}</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 5 }}>
                   <div style={{ flex: 1, height: 5, borderRadius: 99, background: 'var(--border)', overflow: 'hidden' }}>
-                    <div style={{ width: `${Math.min(100, d.terpakai / maks * 100)}%`, height: '100%', background: penuh ? '#E04545' : 'var(--accent)' }} />
+                    <div style={{ width: `${Math.min(100, d.terpakai / maks * 100)}%`, height: '100%', background: penuh ? '#DC2626' : 'var(--accent)' }} />
                   </div>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: penuh ? '#E04545' : 'var(--muted2)' }}>{d.terpakai}/{maks}</span>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: penuh ? '#DC2626' : 'var(--muted2)' }}>{d.terpakai}/{maks}</span>
                 </div>
               </div>
             );
@@ -362,7 +362,7 @@ export default function PengajuanTrainingIndex({ tahun, requests = [], divisions
           {[['', 'Semua', requests.length], ...Object.entries(STATUS_META).map(([k, m]) => [k, m.label, hitung(k)])].map(([k, label, n]) => (
             <div key={k || 'all'} onClick={() => setStatus(k)}
               style={{ padding: '6px 11px', borderRadius: 8, cursor: 'pointer', fontSize: 11.5, fontWeight: 600, whiteSpace: 'nowrap',
-                border: `1px solid ${status === k ? 'var(--accent)' : 'var(--border)'}`, background: status === k ? 'rgba(232,160,32,.12)' : 'transparent', color: status === k ? 'var(--accent)' : 'var(--muted)' }}>
+                border: `1px solid ${status === k ? 'var(--accent)' : 'var(--border)'}`, background: status === k ? 'rgba(217,119,6,.12)' : 'transparent', color: status === k ? 'var(--accent)' : 'var(--muted)' }}>
               {label} <span style={{ opacity: .7 }}>({n})</span>
             </div>
           ))}
@@ -408,15 +408,15 @@ export default function PengajuanTrainingIndex({ tahun, requests = [], divisions
                     <div style={{ display: 'flex', gap: 5, justifyContent: 'center', flexWrap: 'wrap' }}>
                       <button onClick={() => setDetail(r)} title="Detail" style={btnKecil('var(--muted2)', 'var(--bg3)', 'var(--border)')}><Eye size={12} /></button>
                       {can_approve && r.status === 'diajukan' && <>
-                        <button onClick={() => setProses({ data: r, keputusan: 'disetujui' })} style={btnKecil('#22C97A', 'rgba(34,201,122,.1)', 'rgba(34,201,122,.3)')}><Check size={12} /> Setujui</button>
-                        <button onClick={() => setProses({ data: r, keputusan: 'ditolak' })} style={btnKecil('#E04545', 'rgba(224,69,69,.08)', 'rgba(224,69,69,.25)')}><Ban size={12} /> Tolak</button>
+                        <button onClick={() => setProses({ data: r, keputusan: 'disetujui' })} style={btnKecil('#16A34A', 'rgba(22,163,74,.1)', 'rgba(22,163,74,.3)')}><Check size={12} /> Setujui</button>
+                        <button onClick={() => setProses({ data: r, keputusan: 'ditolak' })} style={btnKecil('#DC2626', 'rgba(220,38,38,.08)', 'rgba(220,38,38,.25)')}><Ban size={12} /> Tolak</button>
                       </>}
                       {can_approve && r.status === 'disetujui' && (
-                        <button onClick={() => setSelesai(r)} style={btnKecil('#22C97A', 'rgba(34,201,122,.1)', 'rgba(34,201,122,.3)')}><CheckCircle2 size={12} /> Selesai</button>
+                        <button onClick={() => setSelesai(r)} style={btnKecil('#16A34A', 'rgba(22,163,74,.1)', 'rgba(22,163,74,.3)')}><CheckCircle2 size={12} /> Selesai</button>
                       )}
                       {can_edit && r.bisa_ubah && <>
-                        <button onClick={() => setForm({ data: r })} title="Ubah" style={btnKecil('var(--accent)', 'rgba(232,160,32,.12)', 'rgba(232,160,32,.25)')}><Pencil size={12} /></button>
-                        <button onClick={() => setHapus(r)} title="Batalkan" style={btnKecil('#E04545', 'rgba(224,69,69,.1)', 'rgba(224,69,69,.2)')}><Trash2 size={12} /></button>
+                        <button onClick={() => setForm({ data: r })} title="Ubah" style={btnKecil('var(--accent)', 'rgba(217,119,6,.12)', 'rgba(217,119,6,.25)')}><Pencil size={12} /></button>
+                        <button onClick={() => setHapus(r)} title="Batalkan" style={btnKecil('#DC2626', 'rgba(220,38,38,.1)', 'rgba(220,38,38,.2)')}><Trash2 size={12} /></button>
                       </>}
                     </div>
                   </td>

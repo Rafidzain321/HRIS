@@ -17,21 +17,21 @@ const card = { background: 'var(--card)', border: '1px solid var(--border)', bor
 const inp = {
   background: 'var(--bg3)', border: '1px solid var(--border)', color: 'var(--text)',
   borderRadius: 8, padding: '8px 11px', fontSize: 12.5,
-  fontFamily: "'Outfit',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
+  fontFamily: "'Inter',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
 };
 
 const STATUS_META = {
   belum_dinilai: { label: 'Belum Dinilai', color: '#8A8F98', bg: 'rgba(138,143,152,.12)' },
-  draft:         { label: 'Draft',         color: '#E8A020', bg: 'rgba(232,160,32,.12)' },
-  submitted:     { label: 'Final',         color: '#22C97A', bg: 'rgba(34,201,122,.12)' },
+  draft:         { label: 'Draft',         color: '#D97706', bg: 'rgba(217,119,6,.12)' },
+  submitted:     { label: 'Final',         color: '#16A34A', bg: 'rgba(22,163,74,.12)' },
 };
 
 const PREDIKAT_META = {
-  K:  { label: 'Kurang',        color: '#E04545' },
-  C:  { label: 'Cukup',         color: '#E8A020' },
-  B:  { label: 'Baik',          color: '#22C97A' },
-  BS: { label: 'Baik Sekali',   color: '#3A8FE0' },
-  A:  { label: 'Memuaskan',     color: '#9B59B6' },
+  K:  { label: 'Kurang',        color: '#DC2626' },
+  C:  { label: 'Cukup',         color: '#D97706' },
+  B:  { label: 'Baik',          color: '#16A34A' },
+  BS: { label: 'Baik Sekali',   color: '#2563EB' },
+  A:  { label: 'Memuaskan',     color: '#7C3AED' },
 };
 
 const MONTH_SEMESTER_HINT = (semester) => (semester === 1 ? 'Jan – Jun' : 'Jul – Des');
@@ -50,7 +50,7 @@ function DonutChart({ counts, colorMap, size = 130 }) {
   return (
     <div style={{ position: 'relative', width: size, height: size, borderRadius: '50%', background: gradient, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
       <div style={{ width: size * 0.62, height: size * 0.62, borderRadius: '50%', background: 'var(--card)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
-        <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 20, fontWeight: 700 }}>{total}</div>
+        <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 20, fontWeight: 700 }}>{total}</div>
         <div style={{ fontSize: 9.5, color: 'var(--muted)' }}>karyawan</div>
       </div>
     </div>
@@ -78,7 +78,7 @@ function IconBtn({ icon, title, onClick, color = 'var(--muted2)', borderColor, h
 function StatTile({ label, value }) {
   return (
     <div style={{ padding: '8px 0', borderBottom: '1px solid var(--border)' }}>
-      <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 22, fontWeight: 700 }}>{value}</div>
+      <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 22, fontWeight: 700 }}>{value}</div>
       <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>{label}</div>
     </div>
   );
@@ -88,7 +88,7 @@ function StatTile({ label, value }) {
 function ExportButton({ tahun, semester }) {
   return (
     <a href={`/kpi/export?tahun=${tahun}&semester=${semester}`}
-      style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid rgba(58,143,224,.3)', background: 'rgba(58,143,224,.08)', color: 'var(--blue)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", display: 'flex', alignItems: 'center', gap: 6, textDecoration: 'none' }}>
+      style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid rgba(37,99,235,.3)', background: 'rgba(37,99,235,.08)', color: 'var(--blue)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter',sans-serif", display: 'flex', alignItems: 'center', gap: 6, textDecoration: 'none' }}>
       <Download size={14} /> Export Excel
     </a>
   );
@@ -227,21 +227,21 @@ function AppraisalTable({ rows, tahun, semester, showActions, isViewer, canReope
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
                             <IconBtn
                               onClick={() => router.visit(`/kpi/appraisals/${r.employee_id}?tahun=${tahun}&semester=${semester}`)}
-                              color="var(--accent)" borderColor="rgba(232,160,32,.3)" hoverBg="rgba(232,160,32,.12)"
+                              color="var(--accent)" borderColor="rgba(217,119,6,.3)" hoverBg="rgba(217,119,6,.12)"
                               title={r.status === 'belum_dinilai' ? 'Isi Penilaian' : (r.status === 'submitted' ? 'Lihat' : 'Lanjutkan / Edit')}
                               icon={r.status === 'belum_dinilai' ? <FilePlus2 size={14} /> : r.status === 'submitted' ? <Eye size={14} /> : <Pencil size={14} />}
                             />
                             {r.status === 'draft' && (
                               <IconBtn
                                 onClick={() => setConfirmDiscard(r)}
-                                color="#E04545" borderColor="rgba(224,69,69,.3)" hoverBg="rgba(224,69,69,.12)"
+                                color="#DC2626" borderColor="rgba(220,38,38,.3)" hoverBg="rgba(220,38,38,.12)"
                                 title="Buang Draft" icon={<Trash2 size={13} />}
                               />
                             )}
                             {r.status === 'submitted' && canReopen && (
                               <IconBtn
                                 onClick={() => setConfirmReopen(r)}
-                                color="var(--blue)" borderColor="rgba(58,143,224,.3)" hoverBg="rgba(58,143,224,.12)"
+                                color="var(--blue)" borderColor="rgba(37,99,235,.3)" hoverBg="rgba(37,99,235,.12)"
                                 title="Buka Kembali" icon={<RotateCcw size={13} />}
                               />
                             )}
@@ -259,9 +259,9 @@ function AppraisalTable({ rows, tahun, semester, showActions, isViewer, canReope
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', padding: '10px 14px', borderTop: '1px solid var(--border)' }}>
             <span style={{ fontSize: 11.5, color: 'var(--muted)' }}>Menampilkan {rangeStart}–{rangeEnd} dari {totalRows} karyawan</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={pageSafe <= 1} style={{ padding: '5px 10px', borderRadius: 7, border: '1px solid var(--border)', background: 'var(--bg3)', color: pageSafe <= 1 ? 'var(--muted)' : 'var(--text)', fontSize: 11.5, cursor: pageSafe <= 1 ? 'not-allowed' : 'pointer', fontFamily: "'Outfit',sans-serif" }}><ChevronLeft size={13} /></button>
+              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={pageSafe <= 1} style={{ padding: '5px 10px', borderRadius: 7, border: '1px solid var(--border)', background: 'var(--bg3)', color: pageSafe <= 1 ? 'var(--muted)' : 'var(--text)', fontSize: 11.5, cursor: pageSafe <= 1 ? 'not-allowed' : 'pointer', fontFamily: "'Inter',sans-serif" }}><ChevronLeft size={13} /></button>
               <span style={{ fontSize: 11.5, color: 'var(--muted2)' }}>Halaman {pageSafe} / {totalPages}</span>
-              <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={pageSafe >= totalPages} style={{ padding: '5px 10px', borderRadius: 7, border: '1px solid var(--border)', background: 'var(--bg3)', color: pageSafe >= totalPages ? 'var(--muted)' : 'var(--text)', fontSize: 11.5, cursor: pageSafe >= totalPages ? 'not-allowed' : 'pointer', fontFamily: "'Outfit',sans-serif" }}><ChevronRight size={13} /></button>
+              <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={pageSafe >= totalPages} style={{ padding: '5px 10px', borderRadius: 7, border: '1px solid var(--border)', background: 'var(--bg3)', color: pageSafe >= totalPages ? 'var(--muted)' : 'var(--text)', fontSize: 11.5, cursor: pageSafe >= totalPages ? 'not-allowed' : 'pointer', fontFamily: "'Inter',sans-serif" }}><ChevronRight size={13} /></button>
             </div>
           </div>
         )}
@@ -306,7 +306,7 @@ function TabDashboard({ rows, tahun, semester }) {
       </div>
 
       <div style={{ ...card, padding: 16, display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
-        <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}><BarChart3 size={14} /> Ringkasan Semester</div>
+        <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}><BarChart3 size={14} /> Ringkasan Semester</div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <StatTile label="Total Karyawan" value={total} />
@@ -368,9 +368,9 @@ export default function KpiIndex({ rows = [], tahun, semester, is_self_only = fa
         if (row) {
           row.scrollIntoView({ behavior: 'smooth', block: 'center' });
           row.style.transition = 'background 0.3s';
-          row.style.background = 'rgba(232,160,32,.35)';
+          row.style.background = 'rgba(217,119,6,.35)';
           setTimeout(() => {
-            row.style.background = 'rgba(232,160,32,.15)';
+            row.style.background = 'rgba(217,119,6,.15)';
             setTimeout(() => { row.style.background = ''; }, 2500);
           }, 600);
         }
@@ -395,8 +395,8 @@ export default function KpiIndex({ rows = [], tahun, semester, is_self_only = fa
             <div key={t.key} onClick={() => setActiveTab(t.key)}
               style={{
                 padding: '9px 18px', borderRadius: 9, cursor: 'pointer', fontSize: 13, fontWeight: 600,
-                background: activeTab === t.key ? 'linear-gradient(135deg,#E8A020,#A06010)' : 'var(--card)',
-                color: activeTab === t.key ? '#0C0F14' : 'var(--muted)',
+                background: activeTab === t.key ? '#B45309' : 'var(--card)',
+                color: activeTab === t.key ? '#FFFFFF' : 'var(--muted)',
                 border: `1px solid ${activeTab === t.key ? 'transparent' : 'var(--border)'}`,
                 display: 'flex', alignItems: 'center', gap: 8,
               }}>
@@ -415,8 +415,8 @@ export default function KpiIndex({ rows = [], tahun, semester, is_self_only = fa
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
         {!isViewer && !is_self_only && (
           <>
-            <button onClick={() => router.visit('/pengaturan/struktur-organisasi')} style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--card)', color: 'var(--muted2)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}><Network size={14} /> Struktur Organisasi</button>
-            <button onClick={() => router.visit('/kpi/kriteria')} style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--card)', color: 'var(--muted2)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}><ClipboardList size={14} /> Kelola Kriteria</button>
+            <button onClick={() => router.visit('/pengaturan/struktur-organisasi')} style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--card)', color: 'var(--muted2)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter',sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}><Network size={14} /> Struktur Organisasi</button>
+            <button onClick={() => router.visit('/kpi/kriteria')} style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--card)', color: 'var(--muted2)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter',sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}><ClipboardList size={14} /> Kelola Kriteria</button>
           </>
         )}
         <ExportButton tahun={tahun} semester={semester} />

@@ -56,8 +56,8 @@ export default function PageLoader() {
       <div style={{ position: 'fixed', top: 0, left: 0, right: 0, height: 3, zIndex: 9999, background: 'rgba(0,0,0,.06)' }}>
         <div style={{
           height: '100%', width: `${progress}%`, position: 'relative', overflow: 'hidden',
-          background: 'linear-gradient(90deg, var(--accent, #E8A020), #F5C451)',
-          boxShadow: '0 0 10px var(--accent, #E8A020)', transition: 'width .25s ease',
+          background: 'linear-gradient(90deg, var(--accent, #D97706), #F5C451)',
+          boxShadow: '0 0 10px var(--accent, #D97706)', transition: 'width .25s ease',
         }}>
           <div style={{ position: 'absolute', inset: 0, width: '30%', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent)', animation: 'pl-shine 1.1s linear infinite' }} />
         </div>
@@ -66,14 +66,14 @@ export default function PageLoader() {
         position: 'fixed', top: 14, left: '50%', transform: 'translateX(-50%)', zIndex: 9999,
         display: 'flex', alignItems: 'center', gap: 8, padding: '6px 14px 6px 10px', borderRadius: 99,
         background: 'var(--card, #fff)', border: '1px solid var(--border, #E2E7F0)',
-        boxShadow: '0 6px 24px rgba(0,0,0,.15)', fontFamily: "'Outfit',sans-serif",
+        boxShadow: '0 6px 24px rgba(0,0,0,.15)', fontFamily: "'Inter',sans-serif",
         fontSize: 12, fontWeight: 600, color: 'var(--text, #1A1A2E)', pointerEvents: 'none',
       }}>
         <span style={{
           width: 14, height: 14, borderRadius: '50%', border: '2px solid var(--bg3, #E2E7F0)',
-          borderTopColor: 'var(--accent, #E8A020)', animation: 'pl-spin .7s linear infinite',
+          borderTopColor: 'var(--accent, #D97706)', animation: 'pl-spin .7s linear infinite',
         }} />
-        Memuat halaman… <span style={{ color: 'var(--accent, #E8A020)', minWidth: 32, textAlign: 'right' }}>{pct}%</span>
+        Memuat halaman… <span style={{ color: 'var(--accent, #D97706)', minWidth: 32, textAlign: 'right' }}>{pct}%</span>
       </div>
     </>
   );

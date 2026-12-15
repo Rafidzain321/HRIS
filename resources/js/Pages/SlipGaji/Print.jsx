@@ -9,7 +9,7 @@ const BULAN_NAMA = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
 
 export default function SlipGajiPrint({ slip, periode }) {
   if (!slip) {
-    return <div style={{ padding: 40, fontFamily: "'Outfit',sans-serif" }}>Data payroll tidak ditemukan.</div>;
+    return <div style={{ padding: 40, fontFamily: "'Inter',sans-serif" }}>Data payroll tidak ditemukan.</div>;
   }
 
   const bulanNama = BULAN_NAMA[periode?.bulan] || '';
@@ -29,7 +29,7 @@ export default function SlipGajiPrint({ slip, periode }) {
   }
 
   return (
-    <div style={{ fontFamily: "'Outfit', sans-serif" }}>
+    <div style={{ fontFamily: "'Inter', sans-serif" }}>
       <style>{`
         * { margin:0; padding:0; box-sizing:border-box; }
         body { background: #E5E7EB; }
@@ -47,19 +47,19 @@ export default function SlipGajiPrint({ slip, periode }) {
           .btn-ctrl { padding: 6px 12px; font-size: 11px; }
         }
         .control-bar .title {
-          color: #E8ECF8; font-family: 'Outfit', sans-serif;
+          color: #E8ECF8; font-family: 'Inter', sans-serif;
           font-size: 13px; font-weight: 600; flex: 1;
         }
         .btn-ctrl {
           padding: 7px 16px; border-radius: 7px; border: none;
           font-size: 12px; font-weight: 600; cursor: pointer;
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Inter', sans-serif;
           display: flex; align-items: center; gap: 6px;
           transition: opacity .15s;
         }
         .btn-ctrl:hover { opacity: .85; }
-        .btn-pdf   { background: linear-gradient(135deg,#E8A020,#C07010); color:#fff; }
-        .btn-excel { background: linear-gradient(135deg,#22C97A,#148050); color:#fff; }
+        .btn-pdf   { background: #D97706; color:#fff; }
+        .btn-excel { background: #16A34A; color:#fff; }
         .btn-back  { background: rgba(255,255,255,.1); color: #B0B8D0; border: 1px solid rgba(255,255,255,.12); }
 
         .paper-wrapper {

@@ -10,30 +10,30 @@ const card = { background: 'var(--card)', border: '1px solid var(--border)', bor
 const inp = {
   background: 'var(--bg3)', border: '1px solid var(--border)', color: 'var(--text)',
   borderRadius: 8, padding: '8px 11px', fontSize: 12.5,
-  fontFamily: "'Outfit',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
+  fontFamily: "'Inter',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
 };
 
 const KATEGORI_META = {
-  kinerja:  { label: 'Kinerja',  color: 'var(--blue)',  bg: 'rgba(58,143,224,.12)' },
-  disiplin: { label: 'Disiplin', color: '#E8A020',      bg: 'rgba(232,160,32,.12)' },
-  pribadi:  { label: 'Pribadi',  color: '#9B59B6',      bg: 'rgba(155,89,182,.12)' },
-  karir:    { label: 'Karir',    color: '#22C97A',      bg: 'rgba(34,201,122,.12)' },
+  kinerja:  { label: 'Kinerja',  color: 'var(--blue)',  bg: 'rgba(37,99,235,.12)' },
+  disiplin: { label: 'Disiplin', color: '#D97706',      bg: 'rgba(217,119,6,.12)' },
+  pribadi:  { label: 'Pribadi',  color: '#7C3AED',      bg: 'rgba(124,58,237,.12)' },
+  karir:    { label: 'Karir',    color: '#16A34A',      bg: 'rgba(22,163,74,.12)' },
   lainnya:  { label: 'Lainnya',  color: 'var(--muted2)', bg: 'var(--bg3)' },
 };
 
 const STATUS_META = {
-  selesai:             { label: 'Selesai',             color: '#22C97A', bg: 'rgba(34,201,122,.12)' },
-  perlu_tindak_lanjut: { label: 'Perlu Tindak Lanjut',  color: '#E04545', bg: 'rgba(224,69,69,.12)' },
+  selesai:             { label: 'Selesai',             color: '#16A34A', bg: 'rgba(22,163,74,.12)' },
+  perlu_tindak_lanjut: { label: 'Perlu Tindak Lanjut',  color: '#DC2626', bg: 'rgba(220,38,38,.12)' },
 };
 
 // Warna predikat KPI — dipakai sebagai acuan pertimbangan konseling (predikat rendah = sinyal
 // karyawan itu mungkin perlu dibina), sesuai poin 12 SOP.
 const PREDIKAT_META = {
-  K:  { label: 'Kurang',        color: '#E04545' },
-  C:  { label: 'Cukup',         color: '#E8A020' },
-  B:  { label: 'Baik',          color: '#22C97A' },
-  BS: { label: 'Baik Sekali',   color: '#3A8FE0' },
-  A:  { label: 'Memuaskan',     color: '#9B59B6' },
+  K:  { label: 'Kurang',        color: '#DC2626' },
+  C:  { label: 'Cukup',         color: '#D97706' },
+  B:  { label: 'Baik',          color: '#16A34A' },
+  BS: { label: 'Baik Sekali',   color: '#2563EB' },
+  A:  { label: 'Memuaskan',     color: '#7C3AED' },
 };
 const PREDIKAT_PERLU_PERHATIAN = ['K', 'C'];
 
@@ -79,7 +79,7 @@ function EmployeeCombobox({ employees, value, onChange }) {
       {open && (
         <>
           <div style={{ position: 'fixed', inset: 0, zIndex: 500 }} onClick={() => setOpen(false)} />
-          <div style={{ position: 'absolute', top: 'calc(100% + 4px)', left: 0, right: 0, zIndex: 510, background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius: 10, boxShadow: '0 12px 36px rgba(0,0,0,.35)', padding: 8 }}>
+          <div style={{ position: 'absolute', top: 'calc(100% + 4px)', left: 0, right: 0, zIndex: 510, background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius: 10, boxShadow: '0 12px 36px rgba(15,23,42,.12)', padding: 8 }}>
             <div style={{ position: 'relative', marginBottom: 6 }}>
               <span style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted)', display: 'flex' }}><Search size={13} /></span>
               <input autoFocus type="text" value={query} onChange={e => setQuery(e.target.value)} placeholder="Cari nama / jabatan..." style={{ ...inp, paddingLeft: 30 }} />
@@ -90,7 +90,7 @@ function EmployeeCombobox({ employees, value, onChange }) {
                 <div key={e.id} onClick={() => { onChange(e.id); setOpen(false); setQuery(''); }}
                   style={{
                     padding: '7px 9px', borderRadius: 7, cursor: 'pointer', fontSize: 12.5,
-                    background: e.id === value ? 'rgba(232,160,32,.12)' : 'transparent',
+                    background: e.id === value ? 'rgba(217,119,6,.12)' : 'transparent',
                     color: e.id === value ? 'var(--accent)' : 'var(--text)',
                   }}>
                   <div style={{ fontWeight: 600 }}>{e.nama_lengkap}</div>
@@ -155,12 +155,12 @@ function AddCounselingModal({ employees, defaultEmployeeId, onClose }) {
   const selectedEmployee = employees.find(e => e.id === Number(form.employee_id));
 
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 400, background: 'rgba(0,0,0,.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
+    <div style={{ position: 'fixed', inset: 0, zIndex: 400, background: 'rgba(15,23,42,.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
       onMouseDown={e => { e.currentTarget.dataset.downOutside = e.target === e.currentTarget; }}
       onClick={e => { e.target === e.currentTarget && e.currentTarget.dataset.downOutside === 'true' && onClose(); }}>
-      <div style={{ background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius: 16, width: 'min(460px,100%)', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 24px 80px rgba(0,0,0,.5)' }}>
+      <div style={{ background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius:12, width: 'min(460px,100%)', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 24px 80px rgba(15,23,42,.18)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', borderBottom: '1px solid var(--border)' }}>
-          <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 15, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}><HeartHandshake size={15} /> Catat Konseling</div>
+          <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 15, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}><HeartHandshake size={15} /> Catat Konseling</div>
           <div onClick={onClose} style={{ cursor: 'pointer', color: 'var(--muted)', display: 'flex' }}><X size={18} /></div>
         </div>
         <form onSubmit={submit}>
@@ -168,7 +168,7 @@ function AddCounselingModal({ employees, defaultEmployeeId, onClose }) {
             <div>
               <label style={{ fontSize: 10.5, color: 'var(--muted)', marginBottom: 4, display: 'block' }}>Karyawan</label>
               <EmployeeCombobox employees={employees} value={Number(form.employee_id)} onChange={id => setForm(p => ({ ...p, employee_id: id }))} />
-              {errors.employee_id && <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 10.5, color: '#E04545', marginTop: 4 }}><TriangleAlert size={12} />{errors.employee_id}</div>}
+              {errors.employee_id && <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 10.5, color: '#DC2626', marginTop: 4 }}><TriangleAlert size={12} />{errors.employee_id}</div>}
               {selectedEmployee && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 6, padding: '6px 9px', borderRadius: 7, background: 'var(--bg3)' }}>
                   <Target size={12} style={{ color: 'var(--muted)', flexShrink: 0 }} />
@@ -183,12 +183,12 @@ function AddCounselingModal({ employees, defaultEmployeeId, onClose }) {
             </div>
             <div>
               <label style={{ fontSize: 10.5, color: 'var(--muted)', marginBottom: 4, display: 'block' }}>Tanggal Konseling</label>
-              <input type="date" style={{ ...inp, borderColor: errors.tanggal_konseling ? '#E04545' : 'var(--border)' }} value={form.tanggal_konseling} onChange={e => setForm(p => ({ ...p, tanggal_konseling: e.target.value }))} />
+              <input type="date" style={{ ...inp, borderColor: errors.tanggal_konseling ? '#DC2626' : 'var(--border)' }} value={form.tanggal_konseling} onChange={e => setForm(p => ({ ...p, tanggal_konseling: e.target.value }))} />
             </div>
             <div>
               <label style={{ fontSize: 10.5, color: 'var(--muted)', marginBottom: 4, display: 'block' }}>Catatan Sesi</label>
               <textarea style={{ ...inp, minHeight: 80, resize: 'vertical' }} value={form.catatan} onChange={e => setForm(p => ({ ...p, catatan: e.target.value }))} placeholder="Ringkasan pembicaraan / hal yang dibahas..." />
-              {errors.catatan && <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 10.5, color: '#E04545', marginTop: 4 }}><TriangleAlert size={12} />{errors.catatan}</div>}
+              {errors.catatan && <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 10.5, color: '#DC2626', marginTop: 4 }}><TriangleAlert size={12} />{errors.catatan}</div>}
             </div>
             <div>
               <label style={{ fontSize: 10.5, color: 'var(--muted)', marginBottom: 4, display: 'block' }}>Rencana Tindak Lanjut (opsional)</label>
@@ -200,8 +200,8 @@ function AddCounselingModal({ employees, defaultEmployeeId, onClose }) {
             </div>
           </div>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', padding: '12px 20px', borderTop: '1px solid var(--border)' }}>
-            <button type="button" onClick={onClose} style={{ padding: '9px 18px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg3)', color: 'var(--muted2)', fontSize: 12.5, cursor: 'pointer', fontFamily: "'Outfit',sans-serif" }}>Batal</button>
-            <button type="submit" disabled={loading} style={{ padding: '9px 22px', borderRadius: 8, border: 'none', background: 'linear-gradient(135deg,#E8A020,#A06010)', color: '#0C0F14', fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", opacity: loading ? .7 : 1 }}>
+            <button type="button" onClick={onClose} style={{ padding: '9px 18px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg3)', color: 'var(--muted2)', fontSize: 12.5, cursor: 'pointer', fontFamily: "'Inter',sans-serif" }}>Batal</button>
+            <button type="submit" disabled={loading} style={{ padding: '9px 22px', borderRadius: 8, border: 'none', background: '#B45309', color: '#FFFFFF', fontSize: 12.5, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter',sans-serif", opacity: loading ? .7 : 1 }}>
               {loading ? <Loader2 size={14} style={{ animation: 'spin .8s linear infinite' }} /> : 'Simpan'}
             </button>
           </div>
@@ -256,7 +256,7 @@ export default function KonselingIndex({ employees = [], sessions = [], can_edit
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
         <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>Catatan pembinaan/percakapan suportif dengan karyawan — cuma bisa dilihat HR & atasan langsung yang bersangkutan.</div>
         {can_edit && (
-          <button onClick={() => setShowAdd(true)} style={{ padding: '8px 16px', borderRadius: 8, border: 'none', background: 'linear-gradient(135deg,#E8A020,#A06010)', color: '#0C0F14', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}><Plus size={14} /> Catat Konseling</button>
+          <button onClick={() => setShowAdd(true)} style={{ padding: '8px 16px', borderRadius: 8, border: 'none', background: '#B45309', color: '#FFFFFF', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter',sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}><Plus size={14} /> Catat Konseling</button>
         )}
       </div>
 
@@ -272,9 +272,9 @@ export default function KonselingIndex({ employees = [], sessions = [], can_edit
                 title="Tampilkan cuma karyawan dengan predikat KPI Kurang/Cukup — sinyal mungkin perlu dibina"
                 style={{
                   padding: '7px 12px', borderRadius: 8, cursor: 'pointer', fontSize: 11.5, fontWeight: 600, whiteSpace: 'nowrap',
-                  border: `1px solid ${onlyPerluPerhatian ? 'rgba(224,69,69,.35)' : 'var(--border)'}`,
-                  background: onlyPerluPerhatian ? 'rgba(224,69,69,.12)' : 'transparent',
-                  color: onlyPerluPerhatian ? '#E04545' : 'var(--muted)',
+                  border: `1px solid ${onlyPerluPerhatian ? 'rgba(220,38,38,.35)' : 'var(--border)'}`,
+                  background: onlyPerluPerhatian ? 'rgba(220,38,38,.12)' : 'transparent',
+                  color: onlyPerluPerhatian ? '#DC2626' : 'var(--muted)',
                 }}>
                 Perlu Perhatian (KPI)
               </div>
@@ -311,7 +311,7 @@ export default function KonselingIndex({ employees = [], sessions = [], can_edit
                   const pending = empSessions.some(s => s.status === 'perlu_tindak_lanjut');
                   const active = e.id === selected?.id;
                   return (
-                    <tr key={e.id} onClick={() => setSelectedId(e.id)} style={{ borderTop: '1px solid var(--border)', cursor: 'pointer', background: active ? 'rgba(232,160,32,.08)' : 'transparent' }}>
+                    <tr key={e.id} onClick={() => setSelectedId(e.id)} style={{ borderTop: '1px solid var(--border)', cursor: 'pointer', background: active ? 'rgba(217,119,6,.08)' : 'transparent' }}>
                       <td style={{ padding: '10px 14px', fontWeight: 600, color: active ? 'var(--accent)' : 'var(--text)' }}>{e.nama_lengkap}</td>
                       <td style={{ padding: '10px 14px', color: 'var(--muted2)' }}>{e.jabatan}</td>
                       <td style={{ padding: '10px 14px' }}><KpiBadge kpi={e.kpi_terakhir} size="small" /></td>
@@ -332,9 +332,9 @@ export default function KonselingIndex({ employees = [], sessions = [], can_edit
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', padding: '10px 14px', borderTop: '1px solid var(--border)' }}>
               <span style={{ fontSize: 11.5, color: 'var(--muted)' }}>Menampilkan {rangeStart}–{rangeEnd} dari {totalEmployees} karyawan</span>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={pageSafe <= 1} style={{ padding: '5px 10px', borderRadius: 7, border: '1px solid var(--border)', background: 'var(--bg3)', color: pageSafe <= 1 ? 'var(--muted)' : 'var(--text)', fontSize: 11.5, cursor: pageSafe <= 1 ? 'not-allowed' : 'pointer', fontFamily: "'Outfit',sans-serif" }}><ChevronLeft size={13} /></button>
+                <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={pageSafe <= 1} style={{ padding: '5px 10px', borderRadius: 7, border: '1px solid var(--border)', background: 'var(--bg3)', color: pageSafe <= 1 ? 'var(--muted)' : 'var(--text)', fontSize: 11.5, cursor: pageSafe <= 1 ? 'not-allowed' : 'pointer', fontFamily: "'Inter',sans-serif" }}><ChevronLeft size={13} /></button>
                 <span style={{ fontSize: 11.5, color: 'var(--muted2)' }}>Halaman {pageSafe} / {totalPages}</span>
-                <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={pageSafe >= totalPages} style={{ padding: '5px 10px', borderRadius: 7, border: '1px solid var(--border)', background: 'var(--bg3)', color: pageSafe >= totalPages ? 'var(--muted)' : 'var(--text)', fontSize: 11.5, cursor: pageSafe >= totalPages ? 'not-allowed' : 'pointer', fontFamily: "'Outfit',sans-serif" }}><ChevronRight size={13} /></button>
+                <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={pageSafe >= totalPages} style={{ padding: '5px 10px', borderRadius: 7, border: '1px solid var(--border)', background: 'var(--bg3)', color: pageSafe >= totalPages ? 'var(--muted)' : 'var(--text)', fontSize: 11.5, cursor: pageSafe >= totalPages ? 'not-allowed' : 'pointer', fontFamily: "'Inter',sans-serif" }}><ChevronRight size={13} /></button>
               </div>
             </div>
           )}
@@ -360,7 +360,7 @@ export default function KonselingIndex({ employees = [], sessions = [], can_edit
                       <span style={{ fontSize: 9.5, fontWeight: 700, padding: '2px 8px', borderRadius: 99, background: sm.bg, color: sm.color }}>{sm.label}</span>
                     </div>
                     {can_edit && (
-                      <button onClick={() => setConfirmDelete(s)} title="Hapus" style={{ padding: 4, borderRadius: 6, border: '1px solid rgba(224,69,69,.2)', background: 'rgba(224,69,69,.08)', color: '#E04545', cursor: 'pointer', display: 'flex', flexShrink: 0 }}><Trash2 size={11} /></button>
+                      <button onClick={() => setConfirmDelete(s)} title="Hapus" style={{ padding: 4, borderRadius: 6, border: '1px solid rgba(220,38,38,.2)', background: 'rgba(220,38,38,.08)', color: '#DC2626', cursor: 'pointer', display: 'flex', flexShrink: 0 }}><Trash2 size={11} /></button>
                     )}
                   </div>
                   <div style={{ fontSize: 11, color: 'var(--muted)', marginBottom: 4 }}>{fmtDate(s.tanggal_konseling)} · oleh {s.ditangani_oleh || '—'}</div>
@@ -372,7 +372,7 @@ export default function KonselingIndex({ employees = [], sessions = [], can_edit
                   )}
                   {s.status === 'perlu_tindak_lanjut' && can_edit && (
                     <button onClick={() => doMarkSelesai(s)}
-                      style={{ marginTop: 8, padding: '5px 10px', borderRadius: 7, border: '1px solid rgba(34,201,122,.3)', background: 'rgba(34,201,122,.1)', color: '#22C97A', fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      style={{ marginTop: 8, padding: '5px 10px', borderRadius: 7, border: '1px solid rgba(22,163,74,.3)', background: 'rgba(22,163,74,.1)', color: '#16A34A', fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter',sans-serif", display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                       <CheckCircle2 size={12} /> Tandai Selesai
                     </button>
                   )}

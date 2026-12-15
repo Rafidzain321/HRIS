@@ -9,15 +9,15 @@ import {
 } from 'lucide-react';
 
 // ── CONFIRM MODAL (ganti window.confirm) ────────────────────
-function ConfirmModal({ title, message, confirmLabel, confirmColor='#E04545', confirmBg='rgba(224,69,69,.12)', icon, onConfirm, onClose }) {
+function ConfirmModal({ title, message, confirmLabel, confirmColor='#DC2626', confirmBg='rgba(220,38,38,.12)', icon, onConfirm, onClose }) {
   return (
-    <div style={{position:'fixed',inset:0,zIndex:500,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:500,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(400px,calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)',overflow:'hidden'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(400px,calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)',overflow:'hidden'}}>
         {/* Header strip */}
         <div style={{height:4,background:`linear-gradient(90deg,${confirmColor},${confirmColor}88)`}}/>
         <div style={{padding:'20px 22px 16px'}}>
-          <div style={{display:'flex',alignItems:'center',gap:8,fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,marginBottom:8}}>
+          <div style={{display:'flex',alignItems:'center',gap:8,fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,marginBottom:8}}>
             {icon && <span style={{display:'flex',flexShrink:0}}>{icon}</span>}
             {title}
           </div>
@@ -27,12 +27,12 @@ function ConfirmModal({ title, message, confirmLabel, confirmColor='#E04545', co
           <button onClick={onClose} style={{
             padding:'8px 18px',borderRadius:8,border:'1px solid var(--border)',
             background:'var(--bg3)',color:'var(--muted2)',
-            fontSize:12.5,fontWeight:600,cursor:'pointer',fontFamily:"'Outfit',sans-serif",
+            fontSize:12.5,fontWeight:600,cursor:'pointer',fontFamily:"'Inter',sans-serif",
           }}>Batal</button>
           <button onClick={()=>{onConfirm();onClose();}} style={{
             padding:'8px 20px',borderRadius:8,border:`1px solid ${confirmColor}44`,
             background:confirmBg,color:confirmColor,
-            fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",
+            fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",
           }}>{confirmLabel}</button>
         </div>
       </div>
@@ -41,27 +41,27 @@ function ConfirmModal({ title, message, confirmLabel, confirmColor='#E04545', co
 }
 
 const ROLE_COLOR = {
-  'super-admin':  { bg:'rgba(224,69,69,.12)',   color:'#E04545' },
-  'hr-staff':     { bg:'rgba(232,160,32,.12)',  color:'var(--accent)' },
-  'manager':      { bg:'rgba(58,143,224,.12)',  color:'var(--blue)' },
-  'project-user': { bg:'rgba(34,201,122,.12)',  color:'#22C97A' },
+  'super-admin':  { bg:'rgba(220,38,38,.12)',   color:'#DC2626' },
+  'hr-staff':     { bg:'rgba(217,119,6,.12)',  color:'var(--accent)' },
+  'manager':      { bg:'rgba(37,99,235,.12)',  color:'var(--blue)' },
+  'project-user': { bg:'rgba(22,163,74,.12)',  color:'#16A34A' },
   'viewer':       { bg:'rgba(128,128,128,.12)', color:'var(--muted2)' },
 };
 const ACTION_COLOR = {
-  'login':    { bg:'rgba(34,201,122,.1)',  color:'#22C97A' },
+  'login':    { bg:'rgba(22,163,74,.1)',  color:'#16A34A' },
   'logout':   { bg:'rgba(128,128,128,.1)',color:'var(--muted2)' },
-  'create':   { bg:'rgba(58,143,224,.1)', color:'var(--blue)' },
-  'update':   { bg:'rgba(232,160,32,.1)', color:'var(--accent)' },
-  'delete':   { bg:'rgba(224,69,69,.1)',  color:'#E04545' },
-  'upload':   { bg:'rgba(155,89,182,.1)', color:'#9B59B6' },
-  'download': { bg:'rgba(34,201,122,.1)', color:'#22C97A' },
+  'create':   { bg:'rgba(37,99,235,.1)', color:'var(--blue)' },
+  'update':   { bg:'rgba(217,119,6,.1)', color:'var(--accent)' },
+  'delete':   { bg:'rgba(220,38,38,.1)',  color:'#DC2626' },
+  'upload':   { bg:'rgba(124,58,237,.1)', color:'#7C3AED' },
+  'download': { bg:'rgba(22,163,74,.1)', color:'#16A34A' },
   'export':   { bg:'rgba(0,180,200,.1)',  color:'#00A8BC' },
 };
 
 const INP = {
   background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
   borderRadius:8, padding:'8px 11px', fontSize:12.5,
-  fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
+  fontFamily:"'Inter',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
 };
 
 // ── INPUT PASSWORD DENGAN TOGGLE LIHAT/SEMBUNYIKAN ──────────
@@ -69,7 +69,7 @@ function PasswordInput({ value, onChange, placeholder, hasError }) {
   const [show, setShow] = useState(false);
   return (
     <div style={{position:'relative'}}>
-      <input type={show?'text':'password'} style={{...INP,paddingRight:32,borderColor:hasError?'#E04545':'var(--border)'}}
+      <input type={show?'text':'password'} style={{...INP,paddingRight:32,borderColor:hasError?'#DC2626':'var(--border)'}}
         value={value} placeholder={placeholder} onChange={onChange} />
       <button type="button" onClick={()=>setShow(s=>!s)} tabIndex={-1}
         style={{position:'absolute',right:8,top:'50%',transform:'translateY(-50%)',background:'none',border:'none',padding:2,color:'var(--muted)',cursor:'pointer',display:'flex'}}>
@@ -120,11 +120,11 @@ function UserModal({ mode, user, roles, projects, menus, onClose }) {
   }
 
   return (
-    <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(520px, calc(100vw - 24px))',maxHeight:'88vh',display:'flex',flexDirection:'column',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(520px, calc(100vw - 24px))',maxHeight:'88vh',display:'flex',flexDirection:'column',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)',flexShrink:0}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}>
             {mode==='add'?<><Plus size={15}/> Tambah User</>:<><Pencil size={15}/> Edit User</>}
           </div>
           <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
@@ -142,11 +142,11 @@ function UserModal({ mode, user, roles, projects, menus, onClose }) {
                   <PasswordInput value={form[f.key]} placeholder={f.ph} hasError={!!errors[f.key]}
                     onChange={e=>setForm(p=>({...p,[f.key]:e.target.value}))} />
                 ) : (
-                  <input type={f.type} style={{...INP,borderColor:errors[f.key]?'#E04545':'var(--border)'}}
+                  <input type={f.type} style={{...INP,borderColor:errors[f.key]?'#DC2626':'var(--border)'}}
                     value={form[f.key]} placeholder={f.ph}
                     onChange={e=>setForm(p=>({...p,[f.key]:e.target.value}))} />
                 )}
-                {errors[f.key]&&<div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#E04545',marginTop:3}}><TriangleAlert size={12}/>{errors[f.key]}</div>}
+                {errors[f.key]&&<div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#DC2626',marginTop:3}}><TriangleAlert size={12}/>{errors[f.key]}</div>}
               </div>
             ))}
             <div style={{display:'flex',gap:10}}>
@@ -191,7 +191,7 @@ function UserModal({ mode, user, roles, projects, menus, onClose }) {
                       }}
                         style={{padding:'5px 12px',borderRadius:99,cursor:'pointer',fontSize:11.5,fontWeight:600,
                           display:'flex',alignItems:'center',gap:5,
-                          background:isChecked?'rgba(58,143,224,.12)':'var(--bg3)',
+                          background:isChecked?'rgba(37,99,235,.12)':'var(--bg3)',
                           color:isChecked?'var(--blue)':'var(--muted2)',
                           border:`1px solid ${isChecked?'var(--blue)':'var(--border)'}`}}>
                         {isChecked && <Check size={11}/>} {p.nama}
@@ -224,9 +224,9 @@ function UserModal({ mode, user, roles, projects, menus, onClose }) {
                       }}
                         style={{padding:'5px 12px',borderRadius:99,cursor:'pointer',fontSize:11.5,fontWeight:600,
                           display:'flex',alignItems:'center',gap:5,
-                          background:isChecked?'rgba(34,201,122,.12)':'var(--bg3)',
-                          color:isChecked?'#22C97A':'var(--muted2)',
-                          border:`1px solid ${isChecked?'#22C97A':'var(--border)'}`}}>
+                          background:isChecked?'rgba(22,163,74,.12)':'var(--bg3)',
+                          color:isChecked?'#16A34A':'var(--muted2)',
+                          border:`1px solid ${isChecked?'#16A34A':'var(--border)'}`}}>
                         {isChecked && <Check size={11}/>} {p.nama}
                       </div>
                     );
@@ -262,13 +262,13 @@ function UserModal({ mode, user, roles, projects, menus, onClose }) {
                           <input type="checkbox" checked={viewOn} onChange={()=>{
                             toggle(viewKey);
                             if (viewOn && checked[editKey]) toggle(editKey); // matiin edit kalau view dimatiin
-                          }} style={{cursor:'pointer',accentColor:'#E8A020',width:15,height:15}}/>
+                          }} style={{cursor:'pointer',accentColor:'#D97706',width:15,height:15}}/>
                         </td>
                         <td style={{textAlign:'center'}}>
                           {m.edit ? (
                             <input type="checkbox" checked={!!checked[editKey]} disabled={!viewOn}
                               onChange={()=>toggle(editKey)}
-                              style={{cursor:viewOn?'pointer':'not-allowed',accentColor:'#3A8FE0',width:15,height:15,opacity:viewOn?1:.35}}/>
+                              style={{cursor:viewOn?'pointer':'not-allowed',accentColor:'#2563EB',width:15,height:15,opacity:viewOn?1:.35}}/>
                           ) : <span style={{color:'var(--muted)',fontSize:11}}>—</span>}
                         </td>
                       </tr>
@@ -280,8 +280,8 @@ function UserModal({ mode, user, roles, projects, menus, onClose }) {
           )}
 
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)',flexShrink:0}}>
-            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}>
+            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}>
               {loading?<Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/>:mode==='add'?<Plus size={14}/>:<Save size={14}/>}
               {loading?'...':mode==='add'?'Tambah':'Simpan'}
             </button>
@@ -308,16 +308,16 @@ function ResetPasswordModal({ user, onClose }) {
   }
 
   return (
-    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(420px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(420px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)'}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700}}><i className="fa-solid fa-key"/> Reset Password — {user.name}</div>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700}}><i className="fa-solid fa-key"/> Reset Password — {user.name}</div>
           <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
         </div>
         <form onSubmit={submit}>
           <div style={{padding:'18px 20px',display:'flex',flexDirection:'column',gap:13}}>
-            <div style={{display:'flex',alignItems:'center',gap:6,background:'rgba(232,160,32,.08)',border:'1px solid rgba(232,160,32,.2)',borderRadius:8,padding:'10px 12px',fontSize:12,color:'var(--accent)'}}>
+            <div style={{display:'flex',alignItems:'center',gap:6,background:'rgba(217,119,6,.08)',border:'1px solid rgba(217,119,6,.2)',borderRadius:8,padding:'10px 12px',fontSize:12,color:'var(--accent)'}}>
               <TriangleAlert size={14}/> Password baru akan langsung berlaku. Beritahu user password barunya.
             </div>
             {[
@@ -328,13 +328,13 @@ function ResetPasswordModal({ user, onClose }) {
                 <label style={{fontSize:10.5,color:'var(--muted)',marginBottom:4,display:'block'}}>{f.label}</label>
                 <PasswordInput value={form[f.key]} placeholder={f.ph} hasError={!!errors[f.key]}
                   onChange={e=>setForm(p=>({...p,[f.key]:e.target.value}))} />
-                {errors[f.key]&&<div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#E04545',marginTop:3}}><TriangleAlert size={12}/>{errors[f.key]}</div>}
+                {errors[f.key]&&<div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#DC2626',marginTop:3}}><TriangleAlert size={12}/>{errors[f.key]}</div>}
               </div>
             ))}
           </div>
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
-            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E04545,#A01010)',color:'#fff',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}>
+            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#DC2626',color:'#fff',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}>
               {loading?<Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/>:<Key size={14}/>}
               {loading?'...':'Reset Password'}
             </button>
@@ -362,11 +362,11 @@ function JabatanModal({ mode, position, onClose }) {
     });
   }
   return (
-    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(380px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(380px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)'}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}>
             {mode==='add'?<><Plus size={15}/> Tambah Jabatan</>:<><Pencil size={15}/> Edit Jabatan</>}
           </div>
           <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
@@ -374,13 +374,13 @@ function JabatanModal({ mode, position, onClose }) {
         <form onSubmit={submit}>
           <div style={{padding:'18px 20px'}}>
             <label style={{fontSize:10.5,color:'var(--muted)',marginBottom:4,display:'block'}}>Nama Jabatan *</label>
-            <input type="text" style={{...INP,borderColor:error?'#E04545':'var(--border)'}}
+            <input type="text" style={{...INP,borderColor:error?'#DC2626':'var(--border)'}}
               value={nama} onChange={e=>setNama(e.target.value)} placeholder="cth: Driver Dump Truck" autoFocus />
-            {error&&<div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#E04545',marginTop:4}}><TriangleAlert size={12}/>{error}</div>}
+            {error&&<div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#DC2626',marginTop:4}}><TriangleAlert size={12}/>{error}</div>}
           </div>
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
-            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}>
+            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}>
               {loading?<Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/>:mode==='add'?<Plus size={14}/>:<Save size={14}/>}
               {loading?'...':mode==='add'?'Tambah':'Simpan'}
             </button>
@@ -408,11 +408,11 @@ function DivisiModal({ mode, divisi, onClose }) {
     });
   }
   return (
-    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(380px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(380px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)'}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}>
             {mode==='add'?<><Plus size={15}/> Tambah Departemen</>:<><Pencil size={15}/> Edit Departemen</>}
           </div>
           <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
@@ -420,13 +420,13 @@ function DivisiModal({ mode, divisi, onClose }) {
         <form onSubmit={submit}>
           <div style={{padding:'18px 20px'}}>
             <label style={{fontSize:10.5,color:'var(--muted)',marginBottom:4,display:'block'}}>Nama Departemen *</label>
-            <input type="text" style={{...INP,borderColor:error?'#E04545':'var(--border)'}}
+            <input type="text" style={{...INP,borderColor:error?'#DC2626':'var(--border)'}}
               value={nama} onChange={e=>setNama(e.target.value)} placeholder="cth: Finance Department" autoFocus />
-            {error&&<div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#E04545',marginTop:4}}><TriangleAlert size={12}/>{error}</div>}
+            {error&&<div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#DC2626',marginTop:4}}><TriangleAlert size={12}/>{error}</div>}
           </div>
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
-            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}>
+            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}>
               {loading?<Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/>:mode==='add'?<Plus size={14}/>:<Save size={14}/>}
               {loading?'...':mode==='add'?'Tambah':'Simpan'}
             </button>
@@ -455,11 +455,11 @@ function KantorProjectModal({ kantor, clientProjects=[], onClose }) {
     });
   }
   return (
-    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(560px, calc(100vw - 24px))',maxHeight:'88vh',display:'flex',flexDirection:'column',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(560px, calc(100vw - 24px))',maxHeight:'88vh',display:'flex',flexDirection:'column',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)'}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Building2 size={15}/> Edit Kantor — Pilih Project</div>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Building2 size={15}/> Edit Kantor — Pilih Project</div>
           <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
         </div>
         <div style={{padding:'16px 20px',overflowY:'auto'}}>
@@ -469,7 +469,7 @@ function KantorProjectModal({ kantor, clientProjects=[], onClose }) {
           <div style={{border:'1px solid var(--border)',borderRadius:8,background:'var(--bg3)',padding:6}}>
             <div style={{display:'flex',flexWrap:'wrap',gap:5,marginBottom:selected.length?6:0}}>
               {clientProjects.filter(p=>selected.includes(p.id)).map(p=>(
-                <span key={p.id} style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:11.5,fontWeight:600,padding:'3px 6px 3px 9px',borderRadius:99,background:'rgba(232,160,32,.14)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.35)'}}>
+                <span key={p.id} style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:11.5,fontWeight:600,padding:'3px 6px 3px 9px',borderRadius:99,background:'rgba(217,119,6,.14)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.35)'}}>
                   {p.kode}<span onClick={()=>toggle(p.id)} style={{cursor:'pointer',display:'flex'}}><X size={12}/></span>
                 </span>
               ))}
@@ -486,9 +486,9 @@ function KantorProjectModal({ kantor, clientProjects=[], onClose }) {
                 return (
                   <div key={p.id} onClick={()=>toggle(p.id)}
                     style={{display:'flex',alignItems:'center',gap:8,padding:'7px 8px',borderRadius:6,cursor:'pointer',fontSize:12.5,
-                      background:on?'rgba(232,160,32,.1)':'transparent'}}>
+                      background:on?'rgba(217,119,6,.1)':'transparent'}}>
                     <span style={{width:15,height:15,borderRadius:4,border:`1.5px solid ${on?'var(--accent)':'var(--border2)'}`,background:on?'var(--accent)':'transparent',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
-                      {on && <Check size={11} color="#0C0F14"/>}
+                      {on && <Check size={11} color="#FFFFFF"/>}
                     </span>
                     <span style={{fontWeight:on?600:400,opacity:p.is_active?1:.55}}>{p.kode}</span>
                     {!p.is_active && <span style={{fontSize:10,color:'var(--muted)'}}>(nonaktif)</span>}
@@ -501,8 +501,8 @@ function KantorProjectModal({ kantor, clientProjects=[], onClose }) {
           </div>
         </div>
         <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
-          <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-          <button type="button" onClick={save} disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6}}>
+          <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+          <button type="button" onClick={save} disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6}}>
             {loading?<Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/>:<Save size={14}/>} Simpan
           </button>
         </div>
@@ -530,11 +530,11 @@ function ClientProjectModal({ mode, clientProject, kantorList=[], defaultKantor=
     });
   }
   return (
-    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(380px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(380px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)'}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}>
             {mode==='add'?<><Plus size={15}/> Tambah Project</>:<><Pencil size={15}/> Edit Project</>}
           </div>
           <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
@@ -542,7 +542,7 @@ function ClientProjectModal({ mode, clientProject, kantorList=[], defaultKantor=
         <form onSubmit={submit}>
           <div style={{padding:'18px 20px'}}>
             <label style={{fontSize:10.5,color:'var(--muted)',marginBottom:4,display:'block'}}>Kode Project *</label>
-            <input type="text" style={{...INP,borderColor:error?'#E04545':'var(--border)'}}
+            <input type="text" style={{...INP,borderColor:error?'#DC2626':'var(--border)'}}
               value={kode} onChange={e=>setKode(e.target.value)} placeholder="cth: AKM-PP" autoFocus />
             <label style={{fontSize:10.5,color:'var(--muted)',marginBottom:4,marginTop:12,display:'block'}}>Kantor * <span style={{opacity:.8}}>(bisa lebih dari satu)</span></label>
             <div style={{display:'flex',flexWrap:'wrap',gap:6}}>
@@ -551,17 +551,17 @@ function ClientProjectModal({ mode, clientProject, kantorList=[], defaultKantor=
                 return (
                   <span key={k.id} onClick={()=>toggleKantor(k.id)}
                     style={{display:'inline-flex',alignItems:'center',gap:5,fontSize:12,fontWeight:on?600:500,padding:'5px 10px',borderRadius:99,cursor:'pointer',userSelect:'none',
-                      border:`1px solid ${on?'rgba(232,160,32,.45)':'var(--border)'}`,background:on?'rgba(232,160,32,.12)':'var(--bg3)',color:on?'var(--accent)':'var(--muted2)'}}>
+                      border:`1px solid ${on?'rgba(217,119,6,.45)':'var(--border)'}`,background:on?'rgba(217,119,6,.12)':'var(--bg3)',color:on?'var(--accent)':'var(--muted2)'}}>
                     {on && <Check size={12}/>}{k.nama}
                   </span>
                 );
               })}
             </div>
-            {error&&<div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#E04545',marginTop:4}}><TriangleAlert size={12}/>{error}</div>}
+            {error&&<div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#DC2626',marginTop:4}}><TriangleAlert size={12}/>{error}</div>}
           </div>
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
-            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}>
+            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}>
               {loading?<Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/>:mode==='add'?<Plus size={14}/>:<Save size={14}/>}
               {loading?'...':mode==='add'?'Tambah':'Simpan'}
             </button>
@@ -580,7 +580,7 @@ function ProjectModal({ mode, project, onClose }) {
     lokasi:         project?.lokasi         || '',
     tipe_timesheet: project?.tipe_timesheet || '7jam',
     tipe_gaji:      project?.tipe_gaji      || 'giam',
-    warna:          project?.warna          || '#3A8FE0',
+    warna:          project?.warna          || '#2563EB',
   });
   const [loading, setLoading] = useState(false);
   const [errors,  setErrors]  = useState({});
@@ -597,11 +597,11 @@ function ProjectModal({ mode, project, onClose }) {
   }
 
   return (
-    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(440px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(440px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)'}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}>
             {mode==='add'?<><Plus size={15}/> Tambah Kantor</>:<><Pencil size={15}/> Edit Kantor</>}
           </div>
           <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
@@ -611,16 +611,16 @@ function ProjectModal({ mode, project, onClose }) {
             <div style={{display:'flex',gap:10}}>
               <div style={{flex:1}}>
                 <label style={{fontSize:10.5,color:'var(--muted)',marginBottom:4,display:'block'}}>Kode *</label>
-                <input type="text" style={{...INP,borderColor:errors.kode?'#E04545':'var(--border)'}}
+                <input type="text" style={{...INP,borderColor:errors.kode?'#DC2626':'var(--border)'}}
                   value={form.kode} onChange={e=>setForm(p=>({...p,kode:e.target.value}))} placeholder="cth: spr" autoFocus={mode==='add'} />
               </div>
               <div style={{flex:2}}>
                 <label style={{fontSize:10.5,color:'var(--muted)',marginBottom:4,display:'block'}}>Nama Kantor *</label>
-                <input type="text" style={{...INP,borderColor:errors.nama?'#E04545':'var(--border)'}}
+                <input type="text" style={{...INP,borderColor:errors.nama?'#DC2626':'var(--border)'}}
                   value={form.nama} onChange={e=>setForm(p=>({...p,nama:e.target.value}))} placeholder="cth: Central WUR Langgak" />
               </div>
             </div>
-            {(errors.kode||errors.nama) && <div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#E04545'}}><TriangleAlert size={12}/>{errors.kode||errors.nama}</div>}
+            {(errors.kode||errors.nama) && <div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#DC2626'}}><TriangleAlert size={12}/>{errors.kode||errors.nama}</div>}
 
             <div>
               <label style={{fontSize:10.5,color:'var(--muted)',marginBottom:4,display:'block'}}>Lokasi</label>
@@ -653,13 +653,13 @@ function ProjectModal({ mode, project, onClose }) {
               <div style={{display:'flex',gap:8,alignItems:'center'}}>
                 <input type="color" value={form.warna} onChange={e=>setForm(p=>({...p,warna:e.target.value}))}
                   style={{width:38,height:34,padding:2,borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',cursor:'pointer'}} />
-                <input type="text" style={{...INP,flex:1}} value={form.warna} onChange={e=>setForm(p=>({...p,warna:e.target.value}))} placeholder="#3A8FE0" />
+                <input type="text" style={{...INP,flex:1}} value={form.warna} onChange={e=>setForm(p=>({...p,warna:e.target.value}))} placeholder="#2563EB" />
               </div>
             </div>
           </div>
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
-            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}>
+            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}>
               {loading?<Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/>:mode==='add'?<Plus size={14}/>:<Save size={14}/>}
               {loading?'...':mode==='add'?'Tambah':'Simpan'}
             </button>
@@ -708,8 +708,8 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
       confirmLabel: user.is_active
         ? <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Ban size={14}/>Nonaktifkan</span>
         : <span style={{display:'inline-flex',alignItems:'center',gap:6}}><CheckCircle2 size={14}/>Aktifkan</span>,
-      confirmColor: user.is_active ? '#E04545' : '#22C97A',
-      confirmBg: user.is_active ? 'rgba(224,69,69,.12)' : 'rgba(34,201,122,.12)',
+      confirmColor: user.is_active ? '#DC2626' : '#16A34A',
+      confirmBg: user.is_active ? 'rgba(220,38,38,.12)' : 'rgba(22,163,74,.12)',
       onConfirm: () => router.post(`/pengaturan/users/${user.id}/toggle`, {}, {preserveScroll:true}),
     });
   }
@@ -767,8 +767,8 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
     padding:'8px 18px', borderRadius:8, cursor:'pointer',
     fontSize:13, fontWeight:600, transition:'all .15s',
     display:'flex', alignItems:'center', gap:8,
-    background: active?'linear-gradient(135deg,#E8A020,#A06010)':'var(--card)',
-    color:       active?'#0C0F14':'var(--muted)',
+    background: active?'#B45309':'var(--card)',
+    color:       active?'#FFFFFF':'var(--muted)',
     border:`1px solid ${active?'transparent':'var(--border)'}`,
   });
 
@@ -799,7 +799,7 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
       {/* Header */}
       <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:20,flexWrap:'wrap',gap:10}}>
         <div>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:16,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Settings size={16}/> Pengaturan Sistem</div>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:16,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Settings size={16}/> Pengaturan Sistem</div>
           <div style={{fontSize:12,color:'var(--muted)',marginTop:2}}>Manajemen user, jabatan, dan log aktivitas</div>
         </div>
       </div>
@@ -811,7 +811,7 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
             {t.label}
             <span style={{
               background:activeTab===t.key?'rgba(0,0,0,.2)':'var(--bg3)',
-              color:activeTab===t.key?'#0C0F14':'var(--muted2)',
+              color:activeTab===t.key?'#FFFFFF':'var(--muted2)',
               fontSize:10.5,fontWeight:700,padding:'1px 7px',borderRadius:99,
             }}>{t.count}</span>
           </div>
@@ -825,8 +825,8 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
             <div className="panel-title" style={{display:'flex',alignItems:'center',gap:6}}><User size={14}/> Daftar User</div>
             <button onClick={()=>setModal({mode:'add'})} style={{
               padding:'6px 14px',borderRadius:7,border:'none',
-              background:'linear-gradient(135deg,#E8A020,#A06010)',
-              color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",
+              background:'#B45309',
+              color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",
               display:'flex',alignItems:'center',gap:6,
             }}><Plus size={14}/> Tambah User</button>
           </div>
@@ -860,11 +860,11 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
                   const isSelf = auth?.user?.id===u.id;
                   return (
                     <tr key={i} style={!u.is_active?{opacity:.5}:{}}
-                      onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(232,160,32,.04)')}
+                      onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(217,119,6,.04)')}
                       onMouseLeave={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='')}>
                       <td style={{fontWeight:600}}>
                         {u.name}
-                        {isSelf&&<span style={{marginLeft:6,fontSize:9,background:'rgba(34,201,122,.15)',color:'#22C97A',padding:'1px 6px',borderRadius:99,fontWeight:700}}>KAMU</span>}
+                        {isSelf&&<span style={{marginLeft:6,fontSize:9,background:'rgba(22,163,74,.15)',color:'#16A34A',padding:'1px 6px',borderRadius:99,fontWeight:700}}>KAMU</span>}
                       </td>
                       <td style={{fontSize:12,color:'var(--muted2)'}}>{u.email}</td>
                       <td><span style={{background:rc.bg,color:rc.color,padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{u.role}</span></td>
@@ -873,30 +873,30 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
                       <td style={{fontSize:12,color:'var(--muted2)'}}>{u.last_login}</td>
                       <td>
                         <span style={{
-                          background:u.is_active?'rgba(34,201,122,.1)':'rgba(128,128,128,.1)',
-                          color:u.is_active?'#22C97A':'var(--muted2)',
+                          background:u.is_active?'rgba(22,163,74,.1)':'rgba(128,128,128,.1)',
+                          color:u.is_active?'#16A34A':'var(--muted2)',
                           padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600,
                         }}>{u.is_active?'Aktif':'Nonaktif'}</span>
                       </td>
                       <td>
                         <div style={{display:'flex',gap:4,justifyContent:'center',flexWrap:'wrap'}}>
                           <button onClick={()=>setModal({mode:'edit',user:u})}
-                            style={{padding:'3px 8px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(232,160,32,.12)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                            style={{padding:'3px 8px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(217,119,6,.12)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                             <i className="fa-solid fa-pen"/>
                           </button>
                           {!isSelf&&(
                             <button onClick={()=>setResetPwModal(u)}
-                              style={{padding:'3px 8px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(58,143,224,.12)',color:'var(--blue)',border:'1px solid rgba(58,143,224,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}>
+                              style={{padding:'3px 8px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(37,99,235,.12)',color:'var(--blue)',border:'1px solid rgba(37,99,235,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}>
                               <Key size={12}/>
                             </button>
                           )}
                           {!isSelf&&(
                             <button onClick={()=>toggleActive(u)}
                               style={{padding:'3px 8px',borderRadius:6,fontSize:11,fontWeight:600,
-                                background:u.is_active?'rgba(224,69,69,.1)':'rgba(34,201,122,.1)',
-                                color:u.is_active?'#E04545':'#22C97A',
-                                border:`1px solid ${u.is_active?'rgba(224,69,69,.2)':'rgba(34,201,122,.2)'}`,
-                                cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                                background:u.is_active?'rgba(220,38,38,.1)':'rgba(22,163,74,.1)',
+                                color:u.is_active?'#DC2626':'#16A34A',
+                                border:`1px solid ${u.is_active?'rgba(220,38,38,.2)':'rgba(22,163,74,.2)'}`,
+                                cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                               <i className={`fa-solid ${u.is_active?'fa-ban':'fa-check'}`}/>
                             </button>
                           )}
@@ -920,7 +920,7 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
           <div className="panel">
             <div className="panel-head">
               <div className="panel-title" style={{display:'flex',alignItems:'center',gap:6}}><Building2 size={14}/> Master Kantor</div>
-              <button onClick={()=>setProjectModal({mode:'add'})} style={{padding:'6px 14px',borderRadius:7,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}><Plus size={14}/> Tambah Kantor</button>
+              <button onClick={()=>setProjectModal({mode:'add'})} style={{padding:'6px 14px',borderRadius:7,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}><Plus size={14}/> Tambah Kantor</button>
             </div>
             <div style={{padding:'14px 16px'}}>
               <div style={{overflowX:'auto'}}>
@@ -929,11 +929,11 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
                 <tbody>
                   {projects.map((p,i)=>(
                     <tr key={i} style={{opacity:p.is_active?1:.55}}
-                      onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(232,160,32,.04)')}
+                      onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(217,119,6,.04)')}
                       onMouseLeave={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='')}>
                       <td>
                         <span style={{display:'inline-flex',alignItems:'center',gap:6}}>
-                          <span style={{width:9,height:9,borderRadius:99,background:p.warna||'#3A8FE0',flexShrink:0}}/>
+                          <span style={{width:9,height:9,borderRadius:99,background:p.warna||'#2563EB',flexShrink:0}}/>
                           <span style={{fontWeight:600,fontFamily:'monospace',fontSize:11.5}}>{p.kode}</span>
                         </span>
                       </td>
@@ -942,28 +942,28 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
                       <td style={{textAlign:'center',color:'var(--muted2)',fontSize:11.5}}>{p.tipe_timesheet}</td>
                       <td style={{textAlign:'center',color:'var(--muted2)',fontSize:11.5,textTransform:'uppercase'}}>{p.tipe_gaji}</td>
                       <td style={{textAlign:'center'}}>
-                        <span style={{background:p.employees_count>0?'rgba(58,143,224,.1)':'var(--bg3)',color:p.employees_count>0?'var(--blue)':'var(--muted)',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{p.employees_count} orang</span>
+                        <span style={{background:p.employees_count>0?'rgba(37,99,235,.1)':'var(--bg3)',color:p.employees_count>0?'var(--blue)':'var(--muted)',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{p.employees_count} orang</span>
                       </td>
                       <td style={{textAlign:'center'}}>
-                        <span style={{background:p.is_active?'rgba(34,201,122,.12)':'rgba(224,69,69,.1)',color:p.is_active?'#22C97A':'#E04545',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{p.is_active?'Aktif':'Nonaktif'}</span>
+                        <span style={{background:p.is_active?'rgba(22,163,74,.12)':'rgba(220,38,38,.1)',color:p.is_active?'#16A34A':'#DC2626',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{p.is_active?'Aktif':'Nonaktif'}</span>
                       </td>
                       <td>
                         <div style={{display:'flex',gap:5,justifyContent:'center'}}>
-                          <button onClick={()=>setProjectModal({mode:'edit',project:p})} style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(232,160,32,.12)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}><Pencil size={12}/></button>
+                          <button onClick={()=>setProjectModal({mode:'edit',project:p})} style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(217,119,6,.12)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}><Pencil size={12}/></button>
                           <button onClick={()=>setConfirmModal({
                               title: p.is_active ? 'Nonaktifkan Kantor' : 'Aktifkan Kantor',
-                              icon: p.is_active ? <CircleSlash size={24} color="#E04545"/> : <CheckCircle2 size={24} color="#22C97A"/>,
+                              icon: p.is_active ? <CircleSlash size={24} color="#DC2626"/> : <CheckCircle2 size={24} color="#16A34A"/>,
                               message: p.is_active
                                 ? `Kantor "${p.nama}" akan dinonaktifkan — tidak akan muncul lagi sebagai pilihan kantor, tapi data karyawan & histori yang sudah ada tetap aman tersimpan.`
                                 : `Kantor "${p.nama}" akan diaktifkan kembali. Yakin?`,
                               confirmLabel: p.is_active
                                 ? <span style={{display:'inline-flex',alignItems:'center',gap:6}}><CircleSlash size={14}/>Nonaktifkan</span>
                                 : <span style={{display:'inline-flex',alignItems:'center',gap:6}}><CheckCircle2 size={14}/>Aktifkan</span>,
-                              confirmColor: p.is_active ? '#E04545' : '#22C97A',
-                              confirmBg: p.is_active ? 'rgba(224,69,69,.12)' : 'rgba(34,201,122,.12)',
+                              confirmColor: p.is_active ? '#DC2626' : '#16A34A',
+                              confirmBg: p.is_active ? 'rgba(220,38,38,.12)' : 'rgba(22,163,74,.12)',
                               onConfirm: () => router.post(`/pengaturan/projects/${p.id}/toggle`,{},{preserveScroll:true}),
                             })}
-                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:p.is_active?'rgba(224,69,69,.1)':'rgba(34,201,122,.1)',color:p.is_active?'#E04545':'#22C97A',border:`1px solid ${p.is_active?'rgba(224,69,69,.2)':'rgba(34,201,122,.2)'}`,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}>
+                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:p.is_active?'rgba(220,38,38,.1)':'rgba(22,163,74,.1)',color:p.is_active?'#DC2626':'#16A34A',border:`1px solid ${p.is_active?'rgba(220,38,38,.2)':'rgba(22,163,74,.2)'}`,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}>
                             {p.is_active?<CircleSlash size={12}/>:<CheckCircle2 size={12}/>}
                           </button>
                           <button
@@ -971,14 +971,14 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
                             title={p.employees_count>0?`Tidak bisa dihapus — masih ada ${p.employees_count} karyawan di kantor ini`:'Hapus kantor'}
                             onClick={()=>p.employees_count===0&&setConfirmModal({
                               title: 'Hapus Kantor',
-                              icon: <Trash2 size={24} color="#E04545"/>,
+                              icon: <Trash2 size={24} color="#DC2626"/>,
                               message: <>Kantor <b style={{color:'var(--text)'}}>{p.nama}</b> akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.</>,
                               confirmLabel: <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Trash2 size={14}/>Ya, Hapus</span>,
-                              confirmColor: '#E04545',
-                              confirmBg: 'rgba(224,69,69,.12)',
+                              confirmColor: '#DC2626',
+                              confirmBg: 'rgba(220,38,38,.12)',
                               onConfirm: () => router.delete(`/pengaturan/projects/${p.id}`,{preserveScroll:true}),
                             })}
-                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:p.employees_count>0?'var(--bg3)':'rgba(224,69,69,.1)',color:p.employees_count>0?'var(--muted)':'#E04545',border:`1px solid ${p.employees_count>0?'var(--border)':'rgba(224,69,69,.2)'}`,cursor:p.employees_count>0?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}>
+                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:p.employees_count>0?'var(--bg3)':'rgba(220,38,38,.1)',color:p.employees_count>0?'var(--muted)':'#DC2626',border:`1px solid ${p.employees_count>0?'var(--border)':'rgba(220,38,38,.2)'}`,cursor:p.employees_count>0?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}>
                             <Trash2 size={12}/>
                           </button>
                         </div>
@@ -1002,7 +1002,7 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
           <div className="panel">
             <div className="panel-head">
               <div className="panel-title" style={{display:'flex',alignItems:'center',gap:6}}><Briefcase size={14}/> Daftar Jabatan</div>
-              {!isViewer && <button onClick={()=>setJabatanModal({mode:'add'})} style={{padding:'6px 14px',borderRadius:7,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}><Plus size={14}/> Tambah Jabatan</button>}
+              {!isViewer && <button onClick={()=>setJabatanModal({mode:'add'})} style={{padding:'6px 14px',borderRadius:7,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}><Plus size={14}/> Tambah Jabatan</button>}
             </div>
             <div style={{padding:'14px 16px'}}>
               <div style={{position:'relative',marginBottom:14,maxWidth:320}}>
@@ -1017,26 +1017,26 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
                 <tbody>
                   {filteredPositions.map((p,i)=>(
                     <tr key={i}
-                      onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(232,160,32,.04)')}
+                      onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(217,119,6,.04)')}
                       onMouseLeave={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='')}>
                       <td style={{fontWeight:500}}>{p.nama_jabatan}</td>
                       <td style={{textAlign:'center'}}>
-                        <span style={{background:p.employees_count>0?'rgba(58,143,224,.1)':'var(--bg3)',color:p.employees_count>0?'var(--blue)':'var(--muted)',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{p.employees_count} karyawan</span>
+                        <span style={{background:p.employees_count>0?'rgba(37,99,235,.1)':'var(--bg3)',color:p.employees_count>0?'var(--blue)':'var(--muted)',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{p.employees_count} karyawan</span>
                       </td>
                       <td>
                         <div style={{display:'flex',gap:5,justifyContent:'center'}}>
-                          {!isViewer && <button onClick={()=>setJabatanModal({mode:'edit',position:p})} style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(232,160,32,.12)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}><Pencil size={12}/></button>}
+                          {!isViewer && <button onClick={()=>setJabatanModal({mode:'edit',position:p})} style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(217,119,6,.12)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}><Pencil size={12}/></button>}
                           {!isViewer && p.employees_count===0&&(
                             <button onClick={()=>setConfirmModal({
                               title: 'Hapus Jabatan',
-                              icon: <Trash2 size={24} color="#E04545"/>,
+                              icon: <Trash2 size={24} color="#DC2626"/>,
                               message: `Jabatan "${p.nama_jabatan}" akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.`,
                               confirmLabel: <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Trash2 size={14}/>Hapus Permanen</span>,
-                              confirmColor: '#E04545',
-                              confirmBg: 'rgba(224,69,69,.12)',
+                              confirmColor: '#DC2626',
+                              confirmBg: 'rgba(220,38,38,.12)',
                               onConfirm: () => router.delete(`/pengaturan/positions/${p.id}`,{preserveScroll:true}),
                             })}
-                              style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(224,69,69,.1)',color:'#E04545',border:'1px solid rgba(224,69,69,.2)',cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}><Trash2 size={12}/></button>
+                              style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(220,38,38,.1)',color:'#DC2626',border:'1px solid rgba(220,38,38,.2)',cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}><Trash2 size={12}/></button>
                           )}
                         </div>
                       </td>
@@ -1061,7 +1061,7 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
           <div className="panel">
             <div className="panel-head">
               <div className="panel-title" style={{display:'flex',alignItems:'center',gap:6}}><Network size={14}/> Departemen Head Office</div>
-              {!isViewer && <button onClick={()=>setDivisiModal({mode:'add'})} style={{padding:'6px 14px',borderRadius:7,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}><Plus size={14}/> Tambah Departemen</button>}
+              {!isViewer && <button onClick={()=>setDivisiModal({mode:'add'})} style={{padding:'6px 14px',borderRadius:7,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}><Plus size={14}/> Tambah Departemen</button>}
             </div>
             <div style={{padding:'14px 16px'}}>
               <div style={{fontSize:11,color:'var(--muted)',marginBottom:12,padding:'8px 12px',background:'var(--bg3)',borderRadius:8,lineHeight:1.5}}>
@@ -1073,37 +1073,37 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
                 <tbody>
                   {ho_divisions.map(d=>(
                     <tr key={d.id}
-                      onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(232,160,32,.04)')}
+                      onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(217,119,6,.04)')}
                       onMouseLeave={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='')}>
                       <td style={{fontWeight:500,opacity:d.is_active?1:.55}}>{d.nama}</td>
                       <td style={{textAlign:'center'}}>
-                        <span style={{background:d.employees_count>0?'rgba(58,143,224,.1)':'var(--bg3)',color:d.employees_count>0?'var(--blue)':'var(--muted)',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{d.employees_count} karyawan</span>
+                        <span style={{background:d.employees_count>0?'rgba(37,99,235,.1)':'var(--bg3)',color:d.employees_count>0?'var(--blue)':'var(--muted)',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{d.employees_count} karyawan</span>
                       </td>
                       <td style={{textAlign:'center',fontSize:12,color:'var(--muted2)'}}>{d.requests_count}</td>
                       <td style={{textAlign:'center'}}>
                         <button disabled={isViewer} title={isViewer?'':d.is_active?'Klik untuk nonaktifkan':'Klik untuk aktifkan'}
                           onClick={()=>router.put(`/pengaturan/ho-divisions/${d.id}/toggle`,{},{preserveScroll:true})}
-                          style={{padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:700,cursor:isViewer?'default':'pointer',fontFamily:"'Outfit',sans-serif",
-                            border:`1px solid ${d.is_active?'rgba(34,201,122,.35)':'var(--border)'}`,
-                            background:d.is_active?'rgba(34,201,122,.1)':'var(--bg3)',
-                            color:d.is_active?'#22C97A':'var(--muted)'}}>
+                          style={{padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:700,cursor:isViewer?'default':'pointer',fontFamily:"'Inter',sans-serif",
+                            border:`1px solid ${d.is_active?'rgba(22,163,74,.35)':'var(--border)'}`,
+                            background:d.is_active?'rgba(22,163,74,.1)':'var(--bg3)',
+                            color:d.is_active?'#16A34A':'var(--muted)'}}>
                           {d.is_active?'● Aktif':'○ Nonaktif'}
                         </button>
                       </td>
                       <td>
                         <div style={{display:'flex',gap:5,justifyContent:'center'}}>
-                          {!isViewer && <button onClick={()=>setDivisiModal({mode:'edit',divisi:d})} style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(232,160,32,.12)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}><Pencil size={12}/></button>}
+                          {!isViewer && <button onClick={()=>setDivisiModal({mode:'edit',divisi:d})} style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(217,119,6,.12)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}><Pencil size={12}/></button>}
                           {!isViewer && d.employees_count===0 && d.requests_count===0 && (
                             <button onClick={()=>setConfirmModal({
                               title: 'Hapus Departemen',
-                              icon: <Trash2 size={24} color="#E04545"/>,
+                              icon: <Trash2 size={24} color="#DC2626"/>,
                               message: `Departemen "${d.nama}" akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.`,
                               confirmLabel: <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Trash2 size={14}/>Hapus Permanen</span>,
-                              confirmColor: '#E04545',
-                              confirmBg: 'rgba(224,69,69,.12)',
+                              confirmColor: '#DC2626',
+                              confirmBg: 'rgba(220,38,38,.12)',
                               onConfirm: () => router.delete(`/pengaturan/ho-divisions/${d.id}`,{preserveScroll:true}),
                             })}
-                              style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(224,69,69,.1)',color:'#E04545',border:'1px solid rgba(224,69,69,.2)',cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}><Trash2 size={12}/></button>
+                              style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(220,38,38,.1)',color:'#DC2626',border:'1px solid rgba(220,38,38,.2)',cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}><Trash2 size={12}/></button>
                           )}
                         </div>
                       </td>
@@ -1126,7 +1126,7 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
           <div className="panel">
             <div className="panel-head">
               <div className="panel-title" style={{display:'flex',alignItems:'center',gap:6}}><FolderKanban size={14}/> Daftar Project</div>
-              {!isViewer && <button onClick={()=>setClientProjectModal({mode:'add'})} style={{padding:'6px 14px',borderRadius:7,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}><Plus size={14}/> Tambah Project</button>}
+              {!isViewer && <button onClick={()=>setClientProjectModal({mode:'add'})} style={{padding:'6px 14px',borderRadius:7,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}><Plus size={14}/> Tambah Project</button>}
             </div>
             <div style={{padding:'14px 16px'}}>
               <div style={{fontSize:11,color:'var(--muted)',marginBottom:12,padding:'8px 12px',background:'var(--bg3)',borderRadius:8,lineHeight:1.5}}>
@@ -1146,21 +1146,21 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
                       <div style={{flex:1,display:'flex',flexWrap:'wrap',gap:5,minWidth:200}}>
                         {list.map(p=>(
                           <span key={p.id} title={p.is_active?'Aktif':'Nonaktif'} style={{fontSize:11,fontWeight:600,padding:'2px 9px',borderRadius:99,
-                            background:p.is_active?'rgba(232,160,32,.12)':'var(--bg3)',color:p.is_active?'var(--accent)':'var(--muted)',
+                            background:p.is_active?'rgba(217,119,6,.12)':'var(--bg3)',color:p.is_active?'var(--accent)':'var(--muted)',
                             textDecoration:p.is_active?'none':'line-through'}}>{p.kode}</span>
                         ))}
                         {list.length===0 && <span style={{fontSize:11.5,color:'var(--muted)'}}>Belum ada project</span>}
                       </div>
                       <div style={{display:'flex',gap:6}}>
                         <button onClick={()=>setClientProjectKantor(clientProjectKantor===String(k.id)?'':String(k.id))}
-                          style={{padding:'5px 10px',borderRadius:7,fontSize:11.5,fontWeight:600,cursor:'pointer',fontFamily:"'Outfit',sans-serif",
+                          style={{padding:'5px 10px',borderRadius:7,fontSize:11.5,fontWeight:600,cursor:'pointer',fontFamily:"'Inter',sans-serif",
                             border:`1px solid ${clientProjectKantor===String(k.id)?'var(--accent)':'var(--border)'}`,
-                            background:clientProjectKantor===String(k.id)?'rgba(232,160,32,.12)':'var(--bg3)',
+                            background:clientProjectKantor===String(k.id)?'rgba(217,119,6,.12)':'var(--bg3)',
                             color:clientProjectKantor===String(k.id)?'var(--accent)':'var(--muted2)'}}>
                           <Eye size={12} style={{verticalAlign:'-2px'}}/> Lihat
                         </button>
                         {!isViewer && <button onClick={()=>setKantorProjectModal(k)}
-                          style={{padding:'5px 12px',borderRadius:7,fontSize:11.5,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",border:'1px solid rgba(232,160,32,.35)',background:'rgba(232,160,32,.1)',color:'var(--accent)',display:'flex',alignItems:'center',gap:5}}>
+                          style={{padding:'5px 12px',borderRadius:7,fontSize:11.5,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",border:'1px solid rgba(217,119,6,.35)',background:'rgba(217,119,6,.1)',color:'var(--accent)',display:'flex',alignItems:'center',gap:5}}>
                           <Pencil size={12}/> Atur Project
                         </button>}
                       </div>
@@ -1186,40 +1186,40 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
                 <tbody>
                   {filteredClientProjects.map((p,i)=>(
                     <tr key={i}
-                      onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(232,160,32,.04)')}
+                      onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(217,119,6,.04)')}
                       onMouseLeave={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='')}>
                       <td style={{fontWeight:500,opacity:p.is_active?1:.55}}>{p.kode}</td>
                       <td>{p.kantor_nama
                         ? <span style={{fontSize:12}}>{p.kantor_nama}</span>
-                        : <span style={{fontSize:11,color:'#E04545',display:'inline-flex',alignItems:'center',gap:4}}><TriangleAlert size={11}/>Belum dihubungkan</span>}
+                        : <span style={{fontSize:11,color:'#DC2626',display:'inline-flex',alignItems:'center',gap:4}}><TriangleAlert size={11}/>Belum dihubungkan</span>}
                       </td>
                       <td style={{textAlign:'center'}}>
-                        <span style={{background:p.employees_count>0?'rgba(58,143,224,.1)':'var(--bg3)',color:p.employees_count>0?'var(--blue)':'var(--muted)',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{p.employees_count} karyawan</span>
+                        <span style={{background:p.employees_count>0?'rgba(37,99,235,.1)':'var(--bg3)',color:p.employees_count>0?'var(--blue)':'var(--muted)',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{p.employees_count} karyawan</span>
                       </td>
                       <td style={{textAlign:'center'}}>
                         <button disabled={isViewer} title={isViewer?'':p.is_active?'Klik untuk nonaktifkan':'Klik untuk aktifkan'}
                           onClick={()=>router.put(`/pengaturan/client-projects/${p.id}/toggle`,{},{preserveScroll:true})}
-                          style={{padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:700,cursor:isViewer?'default':'pointer',fontFamily:"'Outfit',sans-serif",
-                            border:`1px solid ${p.is_active?'rgba(34,201,122,.35)':'var(--border)'}`,
-                            background:p.is_active?'rgba(34,201,122,.1)':'var(--bg3)',
-                            color:p.is_active?'#22C97A':'var(--muted)'}}>
+                          style={{padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:700,cursor:isViewer?'default':'pointer',fontFamily:"'Inter',sans-serif",
+                            border:`1px solid ${p.is_active?'rgba(22,163,74,.35)':'var(--border)'}`,
+                            background:p.is_active?'rgba(22,163,74,.1)':'var(--bg3)',
+                            color:p.is_active?'#16A34A':'var(--muted)'}}>
                           {p.is_active?'● Aktif':'○ Nonaktif'}
                         </button>
                       </td>
                       <td>
                         <div style={{display:'flex',gap:5,justifyContent:'center'}}>
-                          {!isViewer && <button onClick={()=>setClientProjectModal({mode:'edit',clientProject:p})} style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(232,160,32,.12)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}><Pencil size={12}/></button>}
+                          {!isViewer && <button onClick={()=>setClientProjectModal({mode:'edit',clientProject:p})} style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(217,119,6,.12)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}><Pencil size={12}/></button>}
                           {!isViewer && p.employees_count===0&&(
                             <button onClick={()=>setConfirmModal({
                               title: 'Hapus Project',
-                              icon: <Trash2 size={24} color="#E04545"/>,
+                              icon: <Trash2 size={24} color="#DC2626"/>,
                               message: `Project "${p.kode}" akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.`,
                               confirmLabel: <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Trash2 size={14}/>Hapus Permanen</span>,
-                              confirmColor: '#E04545',
-                              confirmBg: 'rgba(224,69,69,.12)',
+                              confirmColor: '#DC2626',
+                              confirmBg: 'rgba(220,38,38,.12)',
                               onConfirm: () => router.delete(`/pengaturan/client-projects/${p.id}`,{preserveScroll:true}),
                             })}
-                              style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(224,69,69,.1)',color:'#E04545',border:'1px solid rgba(224,69,69,.2)',cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}><Trash2 size={12}/></button>
+                              style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(220,38,38,.1)',color:'#DC2626',border:'1px solid rgba(220,38,38,.2)',cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}><Trash2 size={12}/></button>
                           )}
                         </div>
                       </td>
@@ -1270,7 +1270,7 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
               </select>
               {(logSearch||logModule||logAction)&&(
                 <button onClick={()=>{setLogSearch('');setLogModule('');setLogAction('');setLogPage(1);}}
-                  style={{padding:'7px 14px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}>
+                  style={{padding:'7px 14px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}>
                   <X size={13}/> Reset
                 </button>
               )}
@@ -1296,7 +1296,7 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
                     const ac=ACTION_COLOR[l.action]||{bg:'rgba(128,128,128,.1)',color:'var(--muted2)'};
                     return (
                       <tr key={i}
-                        onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(232,160,32,.04)')}
+                        onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(217,119,6,.04)')}
                         onMouseLeave={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='')}>
                         <td style={{fontSize:11,color:'var(--muted2)',whiteSpace:'nowrap'}}>{l.created_at}</td>
                         <td style={{fontWeight:500,fontSize:12}}>{l.user_name}</td>
@@ -1338,8 +1338,8 @@ export default function PengaturanIndex({ users=[], roles=[], projects=[], posit
                     return (
                       <button key={page} onClick={()=>setLogPage(page)}
                         style={{padding:'4px 10px',borderRadius:6,border:'1px solid var(--border)',fontSize:12,cursor:'pointer',
-                          background:page===logPage?'linear-gradient(135deg,#E8A020,#A06010)':'var(--card)',
-                          color:page===logPage?'#0C0F14':'var(--muted2)',fontWeight:page===logPage?700:400}}>
+                          background:page===logPage?'#B45309':'var(--card)',
+                          color:page===logPage?'#FFFFFF':'var(--muted2)',fontWeight:page===logPage?700:400}}>
                         {page}
                       </button>
                     );

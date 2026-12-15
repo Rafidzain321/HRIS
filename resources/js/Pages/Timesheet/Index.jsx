@@ -22,15 +22,15 @@ const STATUS = {
 };
 
 const HOLIDAY_COLORS = {
-    libur_nasional: { dark: { bg:'#3A1A4A', color:'#C070F0' }, light: { bg:'#F3E8FF', color:'#7E22CE' } },
+    libur_nasional: { dark: { bg:'#3A1A4A', color:'#A855F7' }, light: { bg:'#F3E8FF', color:'#7E22CE' } },
     cuti_bersama:   { dark: { bg:'#1A3A4A', color:'#50C0D0' }, light: { bg:'#E0F2FE', color:'#0369A1' } },
     libur_khusus:   { dark: { bg:'#1A3A4A', color:'#50C0D0' }, light: { bg:'#E0F2FE', color:'#0369A1' } },
 };
 
 const TIPE_CONFIG = {
-    libur_nasional: { label:'Libur Nasional', bg:'rgba(192,112,240,.12)', color:'#C070F0' },
-    cuti_bersama:   { label:'Cuti Bersama',   bg:'rgba(80,192,208,.12)',  color:'#50C0D0' },
-    libur_khusus:   { label:'Libur Khusus',   bg:'rgba(58,143,224,.12)', color:'var(--blue)' },
+    libur_nasional: { label:'Libur Nasional', bg:'rgba(192,112,240,.12)', color:'#A855F7' },
+    cuti_bersama:   { label:'Cuti Bersama',   bg:'rgba(80,192,208,.12)',  color:'#0891B2' },
+    libur_khusus:   { label:'Libur Khusus',   bg:'rgba(37,99,235,.12)', color:'var(--blue)' },
 };
 
 
@@ -41,7 +41,7 @@ function TambahLiburModal({ onClose }) {
     const inp = {
         background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
         borderRadius:8, padding:'8px 11px', fontSize:12.5,
-        fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
+        fontFamily:"'Inter',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
     };
     function submit(e) {
         e.preventDefault();
@@ -53,10 +53,10 @@ function TambahLiburModal({ onClose }) {
         });
     }
     return (
-        <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}>
-            <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(440px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+        <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}>
+            <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(440px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
                 <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)'}}>
-                    <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><CalendarX2 size={15}/> Tambah Hari Libur</div>
+                    <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><CalendarX2 size={15}/> Tambah Hari Libur</div>
                     <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
                 </div>
                 <form onSubmit={submit}>
@@ -79,8 +79,8 @@ function TambahLiburModal({ onClose }) {
                         </div>
                     </div>
                     <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
-                        <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-                        <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?.7:1}}>
+                        <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+                        <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?.7:1}}>
                             {loading ? <Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/> : <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Save size={14}/>Simpan</span>}
                         </button>
                     </div>
@@ -114,7 +114,7 @@ function TabHariLibur({ all_holidays, isDark, isViewer }) {
     const inp = {
         background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
         borderRadius:7, padding:'6px 10px', fontSize:12,
-        fontFamily:"'Outfit',sans-serif", outline:'none',
+        fontFamily:"'Inter',sans-serif", outline:'none',
     };
 
     return (
@@ -129,7 +129,7 @@ function TabHariLibur({ all_holidays, isDark, isViewer }) {
                         {tahunList.map(y=><option key={y} value={y}>{y}</option>)}
                     </select>
                     {!isViewer && (
-                        <button onClick={()=>setShowAdd(true)} style={{padding:'7px 14px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                        <button onClick={()=>setShowAdd(true)} style={{padding:'7px 14px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                             <Plus size={13} style={{verticalAlign:-2}}/> Tambah Hari Libur
                         </button>
                     )}
@@ -138,12 +138,12 @@ function TabHariLibur({ all_holidays, isDark, isViewer }) {
             <div className="stat-grid-4" style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:12,marginBottom:16}}>
                 {[
                     { label:'Total',          val: filtered.length,                                    color:'var(--text)' },
-                    { label:'Libur Nasional', val: filtered.filter(h=>h.tipe==='libur_nasional').length, color:'#C070F0' },
-                    { label:'Cuti Bersama',   val: filtered.filter(h=>h.tipe==='cuti_bersama').length,   color:'#50C0D0' },
+                    { label:'Libur Nasional', val: filtered.filter(h=>h.tipe==='libur_nasional').length, color:'#A855F7' },
+                    { label:'Cuti Bersama',   val: filtered.filter(h=>h.tipe==='cuti_bersama').length,   color:'#0891B2' },
                     { label:'Libur Khusus',   val: filtered.filter(h=>h.tipe==='libur_khusus').length,   color:'var(--blue)' },
                 ].map((s,i)=>(
                     <div key={i} className="panel" style={{padding:'12px 16px',textAlign:'center'}}>
-                        <div style={{fontFamily:'Syne,sans-serif',fontSize:24,fontWeight:700,color:s.color}}>{s.val}</div>
+                        <div style={{fontFamily:'Inter,sans-serif',fontSize:24,fontWeight:700,color:s.color}}>{s.val}</div>
                         <div style={{fontSize:10.5,color:'var(--muted)',marginTop:3}}>{s.label}</div>
                     </div>
                 ))}
@@ -169,11 +169,11 @@ function TabHariLibur({ all_holidays, isDark, isViewer }) {
                                     <tr>
                                         <td colSpan={4} style={{
                                             padding:'9px 14px',
-                                            background: isDark ? 'rgba(232,160,32,.08)' : 'rgba(232,160,32,.06)',
-                                            borderTop: `2px solid ${isDark?'rgba(232,160,32,.25)':'rgba(232,160,32,.3)'}`,
+                                            background: isDark ? 'rgba(217,119,6,.08)' : 'rgba(217,119,6,.06)',
+                                            borderTop: `2px solid ${isDark?'rgba(217,119,6,.25)':'rgba(217,119,6,.3)'}`,
                                             borderBottom: `1px solid ${isDark?'rgba(255,255,255,.06)':'rgba(0,0,0,.07)'}`,
                                         }}>
-                                            <span style={{fontFamily:'Syne,sans-serif',fontSize:12.5,fontWeight:700,color:'var(--accent)'}}>
+                                            <span style={{fontFamily:'Inter,sans-serif',fontSize:12.5,fontWeight:700,color:'var(--accent)'}}>
                                                 <Calendar size={13} style={{verticalAlign:-2}}/> {BULAN_NAMA[+bulan]} {filterTahun}
                                             </span>
                                             <span style={{marginLeft:10,fontSize:11,color:'var(--muted)',fontWeight:400}}>
@@ -185,7 +185,7 @@ function TabHariLibur({ all_holidays, isDark, isViewer }) {
                                         const tc = TIPE_CONFIG[h.tipe] || TIPE_CONFIG.libur_khusus;
                                         return (
                                             <tr key={i}
-                                                onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(232,160,32,.04)')}
+                                                onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(217,119,6,.04)')}
                                                 onMouseLeave={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='')}>
                                                 <td style={{padding:'10px 14px',fontWeight:600,whiteSpace:'nowrap',borderBottom:`1px solid ${isDark?'rgba(255,255,255,.05)':'rgba(0,0,0,.06)'}`}}>{h.tanggal_fmt}</td>
                                                 <td style={{padding:'10px 10px',borderBottom:`1px solid ${isDark?'rgba(255,255,255,.05)':'rgba(0,0,0,.06)'}`}}>{h.keterangan}</td>
@@ -194,7 +194,7 @@ function TabHariLibur({ all_holidays, isDark, isViewer }) {
                                                 </td>
                                                 <td style={{padding:'8px 10px',textAlign:'center',borderBottom:`1px solid ${isDark?'rgba(255,255,255,.05)':'rgba(0,0,0,.06)'}`}}>
                                                     {!isViewer && (
-                                                        <button onClick={()=>hapus(h.id,h.keterangan)} style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(224,69,69,.1)',color:'#E04545',border:'1px solid rgba(224,69,69,.2)',cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}><Trash2 size={12}/></button>
+                                                        <button onClick={()=>hapus(h.id,h.keterangan)} style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(220,38,38,.1)',color:'#DC2626',border:'1px solid rgba(220,38,38,.2)',cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}><Trash2 size={12}/></button>
                                                     )}
                                                 </td>
                                             </tr>
@@ -326,10 +326,10 @@ function EditableCell({ employeeId, tahun, bulan, hari, value, isSunday, isHolid
                     style={{
                         width:'100%', height:'100%', border:'none', textAlign:'center',
                         fontSize:11, fontWeight:700,
-                        background: isDark ? 'rgba(232,160,32,.25)' : 'rgba(232,160,32,.2)',
-                        color: isDark ? '#E8A020' : '#92400E',
-                        outline: '2px solid #E8A020',
-                        fontFamily:"'Outfit',sans-serif", textTransform:'uppercase',
+                        background: isDark ? 'rgba(217,119,6,.25)' : 'rgba(217,119,6,.2)',
+                        color: isDark ? '#D97706' : '#92400E',
+                        outline: '2px solid #D97706',
+                        fontFamily:"'Inter',sans-serif", textTransform:'uppercase',
                     }}
                 />
             ) : (
@@ -381,7 +381,7 @@ function TambahAnggotaModal({ onClose, availableEmployees = [], projectKode = ''
     const inp = {
         background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
         borderRadius:8, padding:'8px 11px', fontSize:12.5,
-        fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
+        fontFamily:"'Inter',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
     };
 
     function submit(e) {
@@ -399,14 +399,14 @@ function TambahAnggotaModal({ onClose, availableEmployees = [], projectKode = ''
     }
 
     return (
-        <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+        <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
             onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-            <div onClick={e=>e.stopPropagation()} style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(520px, calc(100vw - 24px))',maxHeight:'88vh',display:'flex',flexDirection:'column',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+            <div onClick={e=>e.stopPropagation()} style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(520px, calc(100vw - 24px))',maxHeight:'88vh',display:'flex',flexDirection:'column',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
 
                 {/* Header */}
                 <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)',flexShrink:0}}>
                     <div>
-                        <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Plus size={15}/> Tambah Anggota Timesheet</div>
+                        <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Plus size={15}/> Tambah Anggota Timesheet</div>
                         <div style={{fontSize:11,color:'var(--muted)',marginTop:2}}>Bisa pilih banyak sekaligus</div>
                     </div>
                     <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
@@ -435,7 +435,7 @@ function TambahAnggotaModal({ onClose, availableEmployees = [], projectKode = ''
                             </div>
                             {filtered.length > 0 && (
                                 <button type="button" onClick={toggleAll}
-                                    style={{fontSize:11,padding:'3px 10px',borderRadius:6,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                                    style={{fontSize:11,padding:'3px 10px',borderRadius:6,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                                     {allFilteredSelected ? 'Deselect Semua' : 'Pilih Semua'}
                                 </button>
                             )}
@@ -455,12 +455,12 @@ function TambahAnggotaModal({ onClose, availableEmployees = [], projectKode = ''
                                         onClick={e => { e.stopPropagation(); toggleOne(emp.id_badge); }}
                                         style={{
                                             padding:'9px 14px', cursor:'pointer', fontSize:12.5,
-                                            background: isChecked ? 'rgba(232,160,32,.12)' : 'transparent',
+                                            background: isChecked ? 'rgba(217,119,6,.12)' : 'transparent',
                                             borderBottom:'1px solid var(--border)',
                                             display:'flex', alignItems:'center', gap:12,
                                             transition:'background .1s',
                                         }}
-                                        onMouseEnter={e=>{ if(!isChecked) e.currentTarget.style.background='rgba(232,160,32,.05)'; }}
+                                        onMouseEnter={e=>{ if(!isChecked) e.currentTarget.style.background='rgba(217,119,6,.05)'; }}
                                         onMouseLeave={e=>{ if(!isChecked) e.currentTarget.style.background='transparent'; }}>
                                         <div style={{
                                             width:18, height:18, borderRadius:4, flexShrink:0,
@@ -469,7 +469,7 @@ function TambahAnggotaModal({ onClose, availableEmployees = [], projectKode = ''
                                             display:'flex', alignItems:'center', justifyContent:'center',
                                             transition:'all .15s',
                                         }}>
-                                            {isChecked && <span style={{color:'#0C0F14',display:'flex'}}><Check size={11}/></span>}
+                                            {isChecked && <span style={{color:'#FFFFFF',display:'flex'}}><Check size={11}/></span>}
                                         </div>
                                         <div style={{flex:1}}>
                                             <div style={{fontWeight:600,color: isChecked ? 'var(--accent)' : 'var(--text)'}}>{emp.nama_lengkap}</div>
@@ -483,7 +483,7 @@ function TambahAnggotaModal({ onClose, availableEmployees = [], projectKode = ''
 
                         {/* Preview yang dipilih */}
                         {selectedBadges.length > 0 && (
-                            <div style={{flexShrink:0,padding:'10px 12px',borderRadius:8,background:'rgba(232,160,32,.08)',border:'1px solid rgba(232,160,32,.2)'}}>
+                            <div style={{flexShrink:0,padding:'10px 12px',borderRadius:8,background:'rgba(217,119,6,.08)',border:'1px solid rgba(217,119,6,.2)'}}>
                                 <div style={{fontSize:11,color:'var(--accent)',fontWeight:600,marginBottom:6}}>
                                     <Check size={12} style={{verticalAlign:-2}}/> {selectedBadges.length} karyawan akan ditambahkan:
                                 </div>
@@ -493,8 +493,8 @@ function TambahAnggotaModal({ onClose, availableEmployees = [], projectKode = ''
                                         return (
                                             <span key={badge} style={{
                                                 fontSize:10.5, padding:'2px 8px', borderRadius:99,
-                                                background:'rgba(232,160,32,.15)', color:'var(--accent)',
-                                                border:'1px solid rgba(232,160,32,.3)',
+                                                background:'rgba(217,119,6,.15)', color:'var(--accent)',
+                                                border:'1px solid rgba(217,119,6,.3)',
                                                 display:'flex', alignItems:'center', gap:4,
                                             }}>
                                                 {emp?.nama_lengkap || badge}
@@ -516,7 +516,7 @@ function TambahAnggotaModal({ onClose, availableEmployees = [], projectKode = ''
                                 <div>
                                     <label style={{fontSize:11,color:'var(--muted)',marginBottom:4,display:'block'}}>Sub-Group:</label>
                                     <select value={subGroupBulk} onChange={e=>setSubGroupBulk(e.target.value)}
-                                        style={{background:'var(--bg3)',border:'1px solid var(--border)',color:'var(--text)',borderRadius:8,padding:'7px 11px',fontSize:12.5,fontFamily:"'Outfit',sans-serif",outline:'none',width:'100%'}}>
+                                        style={{background:'var(--bg3)',border:'1px solid var(--border)',color:'var(--text)',borderRadius:8,padding:'7px 11px',fontSize:12.5,fontFamily:"'Inter',sans-serif",outline:'none',width:'100%'}}>
                                         <option value="">— Tidak ada —</option>
                                         {SUB_GROUP_OPTIONS[(projectKode||'').toLowerCase()].map(o => (
                                             <option key={o.value} value={o.value}>{o.label}</option>
@@ -529,7 +529,7 @@ function TambahAnggotaModal({ onClose, availableEmployees = [], projectKode = ''
                                 <div>
                                     <label style={{fontSize:11,color:'var(--muted)',marginBottom:4,display:'block'}}>Kelompok Lembur:</label>
                                     <select value={kelompokBulk} onChange={e=>setKelompokBulk(e.target.value)}
-                                        style={{background:'var(--bg3)',border:'1px solid var(--border)',color:'var(--text)',borderRadius:8,padding:'7px 11px',fontSize:12.5,fontFamily:"'Outfit',sans-serif",outline:'none',width:'100%'}}>
+                                        style={{background:'var(--bg3)',border:'1px solid var(--border)',color:'var(--text)',borderRadius:8,padding:'7px 11px',fontSize:12.5,fontFamily:"'Inter',sans-serif",outline:'none',width:'100%'}}>
                                         <option value="per_jam">Per Jam</option>
                                         <option value="flat">Flat</option>
                                     </select>
@@ -538,13 +538,13 @@ function TambahAnggotaModal({ onClose, availableEmployees = [], projectKode = ''
                         </div>
                         <div style={{display:'flex',gap:8,justifyContent:'flex-end'}}>
                             <button type="button" onClick={onClose}
-                                style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                                style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                                 Batal
                             </button>
                             <button type="submit" disabled={loading||selectedBadges.length===0}
-                                style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,
+                                style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,
                                     cursor:loading||selectedBadges.length===0?'not-allowed':'pointer',
-                                    fontFamily:"'Outfit',sans-serif",opacity:loading||selectedBadges.length===0?.5:1}}>
+                                    fontFamily:"'Inter',sans-serif",opacity:loading||selectedBadges.length===0?.5:1}}>
                                 {loading ? <Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/> : <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Plus size={14}/>Tambah {selectedBadges.length > 0 ? selectedBadges.length+' ' : ''}Anggota</span>}
                             </button>
                         </div>
@@ -568,7 +568,7 @@ function EditAnggotaModal({ member, onClose, projectKode }) {
     const inp = {
         background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
         borderRadius:8, padding:'8px 11px', fontSize:12.5,
-        fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
+        fontFamily:"'Inter',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
     };
 
     function submit(e) {
@@ -588,11 +588,11 @@ function EditAnggotaModal({ member, onClose, projectKode }) {
     }
 
     return (
-        <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}>
-            <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(460px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+        <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}>
+            <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(460px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
                 <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)'}}>
                     <div>
-                        <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Pencil size={15}/> Edit Anggota</div>
+                        <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Pencil size={15}/> Edit Anggota</div>
                         <div style={{fontSize:11.5,color:'var(--muted)',marginTop:2}}>{member.id_badge}</div>
                     </div>
                     <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
@@ -672,8 +672,8 @@ function EditAnggotaModal({ member, onClose, projectKode }) {
                         </div>
                     </div>
                     <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
-                        <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-                        <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                        <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+                        <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif"}}>
                             {loading ? <Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/> : <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Save size={14}/>Simpan</span>}
                         </button>
                     </div>
@@ -694,13 +694,13 @@ function SortableRow({ member, orderNo, projectKode, isViewer, onEdit, onDelete,
         transform: CSS.Transform.toString(transform),
         transition,
         opacity: isDragging ? 0.5 : 1,
-        background: isDragging ? 'rgba(232,160,32,.08)' : undefined,
+        background: isDragging ? 'rgba(217,119,6,.08)' : undefined,
     };
     const hasSubGroupOptions = !hideSubGroupCol && !!SUB_GROUP_OPTIONS[(projectKode||'').toLowerCase()];
 
     return (
         <tr ref={setNodeRef} style={style}
-            onMouseEnter={ev => !isDragging && Array.from(ev.currentTarget.cells).forEach(c => c.style.background = 'rgba(232,160,32,.04)')}
+            onMouseEnter={ev => !isDragging && Array.from(ev.currentTarget.cells).forEach(c => c.style.background = 'rgba(217,119,6,.04)')}
             onMouseLeave={ev => !isDragging && Array.from(ev.currentTarget.cells).forEach(c => c.style.background = '')}>
             <td style={{padding:'10px 8px',borderBottom:'1px solid var(--border)',textAlign:'center',width:60}}>
                 <div style={{display:'flex',alignItems:'center',gap:8,justifyContent:'center'}}>
@@ -712,7 +712,7 @@ function SortableRow({ member, orderNo, projectKode, isViewer, onEdit, onDelete,
                     <span style={{
                         fontFamily:'monospace',fontSize:12,fontWeight:700,
                         color:'var(--accent)',
-                        background:'rgba(232,160,32,.1)',
+                        background:'rgba(217,119,6,.1)',
                         padding:'2px 8px',borderRadius:6,
                         minWidth:24,textAlign:'center',
                     }}>
@@ -737,7 +737,7 @@ function SortableRow({ member, orderNo, projectKode, isViewer, onEdit, onDelete,
                             <span style={{
                                 padding:'2px 10px', borderRadius:99, fontSize:11, fontWeight:700,
                                 display:'inline-flex', alignItems:'center', gap:4,
-                                background: isSecond ? 'rgba(58,143,224,.12)' : 'rgba(232,160,32,.12)',
+                                background: isSecond ? 'rgba(37,99,235,.12)' : 'rgba(217,119,6,.12)',
                                 color: isSecond ? 'var(--blue)' : 'var(--accent)',
                             }}>
                                 {meta.icon && <meta.icon size={11}/>} {meta.label}
@@ -748,14 +748,14 @@ function SortableRow({ member, orderNo, projectKode, isViewer, onEdit, onDelete,
             )}
             <td style={{padding:'10px 12px',borderBottom:'1px solid var(--border)'}}>
                 <span style={{padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600,
-                    background:member.tipe==='8jam'?'rgba(34,201,122,.12)':'rgba(58,143,224,.12)',
+                    background:member.tipe==='8jam'?'rgba(22,163,74,.12)':'rgba(37,99,235,.12)',
                     color:member.tipe==='8jam'?'var(--green)':'var(--blue)'}}>
                     {member.tipe === '8jam' ? '8 Jam (MD)' : '7 Jam'}
                 </span>
             </td>
             <td style={{padding:'10px 12px',borderBottom:'1px solid var(--border)'}}>
                 <span style={{padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600,
-                    background:member.aktif?'rgba(34,201,122,.12)':'rgba(128,128,128,.12)',
+                    background:member.aktif?'rgba(22,163,74,.12)':'rgba(128,128,128,.12)',
                     color:member.aktif?'var(--green)':'var(--muted)'}}>
                     {member.aktif ? <span style={{display:'inline-flex',alignItems:'center',gap:4}}><Check size={11}/>Aktif</span> : <span style={{display:'inline-flex',alignItems:'center',gap:4}}><X size={11}/>Nonaktif</span>}
                 </span>
@@ -763,12 +763,12 @@ function SortableRow({ member, orderNo, projectKode, isViewer, onEdit, onDelete,
             <td style={{padding:'8px 12px',borderBottom:'1px solid var(--border)',textAlign:'center'}}>
                 <div style={{display:'flex',gap:5,justifyContent:'center'}}>
                     {!isViewer && (
-                        <button onClick={()=>onEdit(member)} style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(232,160,32,.12)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                        <button onClick={()=>onEdit(member)} style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(217,119,6,.12)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                             <Pencil size={11} style={{verticalAlign:-2}}/> Edit
                         </button>
                     )}
                     {!isViewer && (
-                        <button onClick={()=>onDelete(member.id, member.id_badge)} style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(224,69,69,.1)',color:'#E04545',border:'1px solid rgba(224,69,69,.2)',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                        <button onClick={()=>onDelete(member.id, member.id_badge)} style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(220,38,38,.1)',color:'#DC2626',border:'1px solid rgba(220,38,38,.2)',cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                             <Trash2 size={11}/>
                         </button>
                     )}
@@ -790,7 +790,7 @@ function GroupSection({ title, icon, color, members, startNumber, projectKode, i
                 borderRadius:'8px 8px 0 0',borderBottom:'none',
             }}>
                 <span style={{fontSize:14}}>{icon}</span>
-                <span style={{fontFamily:'Syne,sans-serif',fontSize:13,fontWeight:700,color}}>{title}</span>
+                <span style={{fontFamily:'Inter,sans-serif',fontSize:13,fontWeight:700,color}}>{title}</span>
                 <span style={{fontSize:11,color:'var(--muted)',marginLeft:'auto'}}>{members.length} anggota</span>
             </div>
             <div className="panel" style={{overflow:'hidden',borderRadius:'0 0 8px 8px',border:`1px solid ${color}30`,borderTop:'none'}}>
@@ -913,7 +913,7 @@ function TabKelolaAnggota({ members = [], availableEmployees = [], isViewer = fa
                     </div>
                 </div>
                 {!isViewer && (
-                    <button onClick={()=>setShowAdd(true)} style={{padding:'7px 14px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                    <button onClick={()=>setShowAdd(true)} style={{padding:'7px 14px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                         <Plus size={13} style={{verticalAlign:-2}}/> Tambah Anggota
                     </button>
                 )}
@@ -938,8 +938,8 @@ function TabKelolaAnggota({ members = [], availableEmployees = [], isViewer = fa
                                 padding:'7px 16px', borderRadius:8, cursor:'pointer',
                                 fontSize:12.5, fontWeight:600, transition:'all .15s',
                                 display:'inline-flex', alignItems:'center', gap:6,
-                                background: subGroupTab===t.key ? 'linear-gradient(135deg,#E8A020,#A06010)' : 'var(--card)',
-                                color:       subGroupTab===t.key ? '#0C0F14' : 'var(--muted)',
+                                background: subGroupTab===t.key ? '#B45309' : 'var(--card)',
+                                color:       subGroupTab===t.key ? '#FFFFFF' : 'var(--muted)',
                                 border: `1px solid ${subGroupTab===t.key ? 'transparent' : 'var(--border)'}`,
                             }}>
                             {t.icon && <t.icon size={12}/>} {t.label}
@@ -958,13 +958,13 @@ function TabKelolaAnggota({ members = [], availableEmployees = [], isViewer = fa
                 </div>
             ) : (
                 <>
-                    <GroupSection title="Per Jam" icon={<Timer size={14}/>} color="#22C97A"
+                    <GroupSection title="Per Jam" icon={<Timer size={14}/>} color="#16A34A"
                         members={perJam} startNumber={1}
                         projectKode={project_info?.kode} isViewer={isViewer}
                         onEdit={setEditItem} onDelete={hapus}
                         onDragEnd={handleDragEnd('per_jam')}
                         hideSubGroupCol={subGroupTab !== 'all'} />
-                    <GroupSection title="Flat" icon={<ClipboardList size={14}/>} color="#9B59B6"
+                    <GroupSection title="Flat" icon={<ClipboardList size={14}/>} color="#7C3AED"
                         members={flat} startNumber={perJam.length + 1}
                         projectKode={project_info?.kode} isViewer={isViewer}
                         onEdit={setEditItem} onDelete={hapus}
@@ -995,20 +995,20 @@ function AddHolidayFromHeaderModal({ day, bulan, tahun, isSaturday, onClose, onS
         });
     }
     return (
-        <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+        <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
             onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-            <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:14,width:'min(340px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)',padding:'22px 24px',textAlign:'center'}}>
+            <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:14,width:'min(340px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)',padding:'22px 24px',textAlign:'center'}}>
                 <div style={{marginBottom:10,display:'flex',justifyContent:'center'}}><Calendar size={28}/></div>
-                <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,marginBottom:6}}>Tandai sebagai Libur?</div>
+                <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,marginBottom:6}}>Tandai sebagai Libur?</div>
                 <div style={{fontSize:13,color:'var(--muted2)',marginBottom:20}}>
                     <b style={{color:'var(--accent)'}}>{String(day).padStart(2,'0')} {BULAN_NAMA[bulan]} {tahun}</b>
-                    {isSaturday && <span style={{marginLeft:8,fontSize:11,color:'#22C97A'}}>(Sabtu)</span>}
+                    {isSaturday && <span style={{marginLeft:8,fontSize:11,color:'#16A34A'}}>(Sabtu)</span>}
                     <br/>
-                    <span style={{fontSize:11.5,color:'var(--muted)'}}>Tanggal ini akan menjadi <b style={{color:'#C070F0'}}>L</b> di timesheet</span>
+                    <span style={{fontSize:11.5,color:'var(--muted)'}}>Tanggal ini akan menjadi <b style={{color:'#A855F7'}}>L</b> di timesheet</span>
                 </div>
                 <div style={{display:'flex',gap:10,justifyContent:'center'}}>
-                    <button onClick={onClose} style={{padding:'9px 20px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-                    <button onClick={doToggle} disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#C070F0,#7C3AED)',color:'#fff',fontSize:12,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?.7:1}}>
+                    <button onClick={onClose} style={{padding:'9px 20px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+                    <button onClick={doToggle} disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#A855F7',color:'#fff',fontSize:12,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?.7:1}}>
                         {loading ? <Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/> : <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Check size={14}/>Jadikan Libur</span>}
                     </button>
                 </div>
@@ -1025,17 +1025,17 @@ function DeleteHolidayFromHeaderModal({ holiday, onClose, onSaved }) {
         });
     }
     return (
-        <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+        <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
             onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-            <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:14,width:'min(360px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)',padding:'20px 22px'}}>
-                <div style={{fontFamily:'Syne,sans-serif',fontSize:14,fontWeight:700,marginBottom:10,display:'flex',alignItems:'center',gap:8}}><Trash2 size={14}/> Hapus Hari Libur?</div>
+            <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:14,width:'min(360px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)',padding:'20px 22px'}}>
+                <div style={{fontFamily:'Inter,sans-serif',fontSize:14,fontWeight:700,marginBottom:10,display:'flex',alignItems:'center',gap:8}}><Trash2 size={14}/> Hapus Hari Libur?</div>
                 <div style={{fontSize:12.5,color:'var(--muted2)',marginBottom:16}}>
                     <b style={{color:'var(--accent)'}}>{holiday.tanggal_fmt}</b><br/>
                     <span>{holiday.keterangan}</span>
                 </div>
                 <div style={{display:'flex',gap:10,justifyContent:'flex-end'}}>
-                    <button onClick={onClose} style={{padding:'8px 16px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-                    <button onClick={doDelete} style={{padding:'8px 18px',borderRadius:8,border:'none',background:'rgba(224,69,69,.85)',color:'#fff',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}><Trash2 size={13}/>Hapus</button>
+                    <button onClick={onClose} style={{padding:'8px 16px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+                    <button onClick={doDelete} style={{padding:'8px 18px',borderRadius:8,border:'none',background:'rgba(220,38,38,.85)',color:'#fff',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}><Trash2 size={13}/>Hapus</button>
                 </div>
             </div>
         </div>
@@ -1046,20 +1046,20 @@ function DeleteHolidayFromHeaderModal({ holiday, onClose, onSaved }) {
         const inp = {
             background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
             borderRadius:8, padding:'8px 12px', fontSize:13,
-            fontFamily:"'Outfit',sans-serif", outline:'none',
+            fontFamily:"'Inter',sans-serif", outline:'none',
             width:'100%', boxSizing:'border-box',
         };
         return (
-            <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',
+            <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',
                 display:'flex',alignItems:'center',justifyContent:'center'}}
                 onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
                 <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',
-                    borderRadius:16,width:'min(420px,calc(100vw - 24px))',
-                    boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+                    borderRadius:12,width:'min(420px,calc(100vw - 24px))',
+                    boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
 
                     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',
                         padding:'16px 20px',borderBottom:'1px solid var(--border)'}}>
-                        <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700}}>
+                        <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700}}>
                             <ClipboardList size={14} style={{verticalAlign:-2}}/> Export Timesheet
                         </div>
                         <div onClick={onClose}
@@ -1068,8 +1068,8 @@ function DeleteHolidayFromHeaderModal({ holiday, onClose, onSaved }) {
 
                     <div style={{padding:'20px 20px',display:'flex',flexDirection:'column',gap:14}}>
                         <div style={{fontSize:12,color:'var(--muted)',padding:'8px 12px',
-                            borderRadius:8,background:'rgba(58,143,224,.06)',
-                            border:'1px solid rgba(58,143,224,.15)'}}>
+                            borderRadius:8,background:'rgba(37,99,235,.06)',
+                            border:'1px solid rgba(37,99,235,.15)'}}>
                             Nama penanda tangan akan tampil di bagian bawah file Excel.
                         </div>
 
@@ -1104,7 +1104,7 @@ function DeleteHolidayFromHeaderModal({ holiday, onClose, onSaved }) {
                             style={{padding:'8px 18px',borderRadius:8,
                                 border:'1px solid var(--border)',background:'var(--bg3)',
                                 color:'var(--muted2)',fontSize:12.5,cursor:'pointer',
-                                fontFamily:"'Outfit',sans-serif"}}>
+                                fontFamily:"'Inter',sans-serif"}}>
                             Batal
                         </button>
                         <button onClick={()=>{
@@ -1115,9 +1115,9 @@ function DeleteHolidayFromHeaderModal({ holiday, onClose, onSaved }) {
                                 window.location.href = url;
                             }}
                             style={{padding:'8px 20px',borderRadius:8,border:'none',
-                                background:'linear-gradient(135deg,#3A8FE0,#1A5FA0)',
+                                background:'#2563EB',
                                 color:'#fff',fontSize:12.5,fontWeight:700,
-                                cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                                cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                             <Download size={13} style={{verticalAlign:-2}}/> Download Excel
                         </button>
                     </div>
@@ -1191,7 +1191,7 @@ export default function TimesheetPage({
         background: isDark ? 'var(--bg3)' : '#F1F5F9',
         border: `1px solid ${isDark ? 'var(--border)' : '#CBD5E1'}`,
         color:'var(--text)', borderRadius:7, padding:'6px 10px',
-        fontSize:12, fontFamily:"'Outfit',sans-serif", outline:'none',
+        fontSize:12, fontFamily:"'Inter',sans-serif", outline:'none',
     };
 
     const isNk = (project_info?.kode||'').toLowerCase() === 'nk';
@@ -1203,7 +1203,7 @@ export default function TimesheetPage({
         { key:'alpa',  label:'Alpha', bg: isDark?'rgba(90,26,26,.8)':'#FF7C80',  color: isDark?'#FF7C80':'#9C0006' },
         { key:'cuti',  label:'Cuti',  bg: isDark?'rgba(26,74,42,.8)':'#C6EFCE',  color: isDark?'#C6EFCE':'#276221' },
         ...(isNk  ? [{ key:'stb', label:'STB', bg: isDark?'rgba(42,42,74,.8)':'#E8E8FF', color: isDark?'#A0A0FF':'#3A3A9C' }] : []),
-        ...(isMd  ? [{ key:'total_ot_jam', label:'OT Jam', bg: isDark?'rgba(80,60,10,.8)':'#FFF0D0', color: isDark?'#E8A020':'#A06010' }] : []),
+        ...(isMd  ? [{ key:'total_ot_jam', label:'OT Jam', bg: isDark?'rgba(80,60,10,.8)':'#FFF0D0', color: isDark?'#D97706':'#B45309' }] : []),
     ];
 
     const holidayDays = days.filter(d => d.is_holiday && !d.is_sunday);
@@ -1285,15 +1285,15 @@ export default function TimesheetPage({
                         style={{
                             padding:'8px 18px', borderRadius:8, cursor:'pointer',
                             fontSize:13, fontWeight:600, transition:'all .15s', display:'flex', alignItems:'center', gap:8,
-                            background: activeTab===t.key ? 'linear-gradient(135deg,#E8A020,#A06010)' : 'var(--card)',
-                            color:       activeTab===t.key ? '#0C0F14' : 'var(--muted)',
+                            background: activeTab===t.key ? '#B45309' : 'var(--card)',
+                            color:       activeTab===t.key ? '#FFFFFF' : 'var(--muted)',
                             border: `1px solid ${activeTab===t.key ? 'transparent' : 'var(--border)'}`,
                         }}>
                         <t.icon size={14}/> {t.label}
                         {t.count !== undefined && (
                             <span style={{
                                 background: activeTab===t.key ? 'rgba(0,0,0,.2)' : 'var(--bg3)',
-                                color: activeTab===t.key ? '#0C0F14' : 'var(--muted2)',
+                                color: activeTab===t.key ? '#FFFFFF' : 'var(--muted2)',
                                 fontSize:10.5, fontWeight:700, padding:'1px 7px', borderRadius:99,
                             }}>{t.count}</span>
                         )}
@@ -1347,20 +1347,20 @@ export default function TimesheetPage({
                             );
                         })}
                         <span style={{fontSize:10.5,padding:'3px 9px',borderRadius:99,background:isDark?'#0D2E1A':'#CCFFCC',color:isDark?'#30D080':'#276221',fontWeight:700}}>Angka = Jam</span>
-                        {isMd && <span style={{fontSize:10.5,padding:'3px 9px',borderRadius:99,background:isDark?'rgba(80,60,10,.8)':'#FFF0D0',color:isDark?'#E8A020':'#A06010',fontWeight:700}}>8 Jam Reguler · OT dari Jam ke-9</span>}
-                        <span style={{fontSize:10.5,padding:'3px 9px',borderRadius:99,background:isDark?'rgba(58,26,74,.8)':'#F3E8FF',color:isDark?'#C070F0':'#7E22CE',fontWeight:700,display:'inline-flex',alignItems:'center',gap:4}}><Circle size={7} fill="currentColor"/> Libur</span>
+                        {isMd && <span style={{fontSize:10.5,padding:'3px 9px',borderRadius:99,background:isDark?'rgba(80,60,10,.8)':'#FFF0D0',color:isDark?'#D97706':'#B45309',fontWeight:700}}>8 Jam Reguler · OT dari Jam ke-9</span>}
+                        <span style={{fontSize:10.5,padding:'3px 9px',borderRadius:99,background:isDark?'rgba(58,26,74,.8)':'#F3E8FF',color:isDark?'#A855F7':'#7E22CE',fontWeight:700,display:'inline-flex',alignItems:'center',gap:4}}><Circle size={7} fill="currentColor"/> Libur</span>
                     </div>
                     <button onClick={()=>setShowTtdModal(true)}
-                        style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(58,143,224,.3)',
-                            background:'rgba(58,143,224,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,
-                            cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                        style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(37,99,235,.3)',
+                            background:'rgba(37,99,235,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,
+                            cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                         <Upload size={13} style={{verticalAlign:-2}}/> Export
                     </button>
                 </div>
 
                 {/* Holiday info bar */}
                 {holidayDays.length > 0 && (
-                    <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',marginBottom:10,padding:'8px 14px',borderRadius:8,background:isDark?'rgba(58,26,74,.3)':'#FAF5FF',border:`1px solid ${isDark?'rgba(192,112,240,.2)':'#E9D5FF'}`,fontSize:11.5,color:isDark?'#C070F0':'#7E22CE'}}>
+                    <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',marginBottom:10,padding:'8px 14px',borderRadius:8,background:isDark?'rgba(58,26,74,.3)':'#FAF5FF',border:`1px solid ${isDark?'rgba(192,112,240,.2)':'#E9D5FF'}`,fontSize:11.5,color:isDark?'#A855F7':'#7E22CE'}}>
                         <span style={{display:'inline-flex',alignItems:'center',gap:5}}><CalendarX2 size={12}/> Hari libur bulan ini:</span>
                         {holidayDays.map((d,i)=>(
                             <span key={i} style={{background:isDark?'rgba(58,26,74,.5)':'#F3E8FF',padding:'2px 8px',borderRadius:99,fontWeight:600}}>
@@ -1384,8 +1384,8 @@ export default function TimesheetPage({
                                     padding:'7px 16px', borderRadius:8, cursor:'pointer',
                                     fontSize:12.5, fontWeight:600, transition:'all .15s',
                                     display:'inline-flex', alignItems:'center', gap:6,
-                                    background: gridTab===t.key ? 'linear-gradient(135deg,#E8A020,#A06010)' : 'var(--card)',
-                                    color:       gridTab===t.key ? '#0C0F14' : 'var(--muted)',
+                                    background: gridTab===t.key ? '#B45309' : 'var(--card)',
+                                    color:       gridTab===t.key ? '#FFFFFF' : 'var(--muted)',
                                     border: `1px solid ${gridTab===t.key ? 'transparent' : 'var(--border)'}`,
                                 }}>
                                 {t.icon && <t.icon size={12}/>} {t.label}
@@ -1409,7 +1409,7 @@ export default function TimesheetPage({
                                     <th className="ts-col-badge" style={{...thS(isDark),width:110,minWidth:110,position:'sticky',left:240,zIndex:30,borderRight:`3px solid ${thickBorder}`}}>Badge</th>
                                     {days.map(d=>{
                                         let bgH = headerBg, colorH = 'var(--muted)';
-                                        if (d.is_sunday) { bgH = sunBg; colorH = isDark?'#E04545':'#B91C1C'; }
+                                        if (d.is_sunday) { bgH = sunBg; colorH = isDark?'#DC2626':'#B91C1C'; }
                                         else if (d.is_holiday) {
                                             const hc = HOLIDAY_COLORS[d.holiday_tipe||'libur_nasional'] || HOLIDAY_COLORS.libur_nasional;
                                             bgH = isDark ? hc.dark.bg : hc.light.bg;
@@ -1433,7 +1433,7 @@ export default function TimesheetPage({
                                                 onMouseEnter={e => { if(canClick) e.currentTarget.style.filter='brightness(1.2)'; }}
                                                 onMouseLeave={e => { e.currentTarget.style.filter='none'; }}>
                                                 <div style={{fontSize:9,fontWeight:600,lineHeight:1.2}}>{d.day_name}</div>
-                                                <div style={{fontSize:11,fontWeight:800}}>{d.day}</div>
+                                                <div style={{fontSize:11,fontWeight:700}}>{d.day}</div>
                                                 {d.is_holiday && !d.is_sunday && <div style={{display:'flex',justifyContent:'center'}}><Circle size={7} fill="currentColor"/></div>}
                                             </th>
                                         );

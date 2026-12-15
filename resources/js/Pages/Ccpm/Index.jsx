@@ -26,11 +26,11 @@ function ColPickerModal({ selected, onClose, onApply }) {
     setSel(prev => prev.includes(key) ? prev.filter(k=>k!==key) : [...prev, key]);
   }
   return (
-    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(480px, calc(100vw - 24px))',maxHeight:'80vh',overflow:'auto',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(480px, calc(100vw - 24px))',maxHeight:'80vh',overflow:'auto',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)',position:'sticky',top:0,background:'var(--bg2)',zIndex:1}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Settings size={16}/> Pilih Kolom Tampilan</div>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Settings size={16}/> Pilih Kolom Tampilan</div>
           <div onClick={onClose} style={{cursor:'pointer',fontSize:18,color:'var(--muted)',display:'flex'}}><X size={18}/></div>
         </div>
         <div style={{padding:'16px 20px'}}>
@@ -42,7 +42,7 @@ function ColPickerModal({ selected, onClose, onApply }) {
               <div key={col.key} onClick={()=>toggle(col.key)}
                 style={{padding:'6px 14px',borderRadius:8,cursor:'pointer',fontSize:12,fontWeight:600,transition:'all .15s',
                   display:'flex',alignItems:'center',gap:6,
-                  background:sel.includes(col.key)?'rgba(232,160,32,.15)':'var(--bg3)',
+                  background:sel.includes(col.key)?'rgba(217,119,6,.15)':'var(--bg3)',
                   color:sel.includes(col.key)?'var(--accent)':'var(--muted2)',
                   border:`1px solid ${sel.includes(col.key)?'var(--accent)':'var(--border)'}`}}>
                 {sel.includes(col.key) && <Check size={13}/>}{col.label}
@@ -52,15 +52,15 @@ function ColPickerModal({ selected, onClose, onApply }) {
         </div>
         <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)',position:'sticky',bottom:0,background:'var(--bg2)'}}>
           <button type="button" onClick={()=>setSel(DEFAULT_CCPM_COLS)}
-            style={{padding:'8px 16px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+            style={{padding:'8px 16px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
             Reset Default
           </button>
           <button type="button" onClick={onClose}
-            style={{padding:'8px 16px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+            style={{padding:'8px 16px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
             Batal
           </button>
           <button type="button" onClick={()=>{ onApply(sel); onClose(); }}
-            style={{padding:'8px 20px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}>
+            style={{padding:'8px 20px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}>
             <Check size={14}/> Terapkan
           </button>
         </div>
@@ -123,23 +123,23 @@ function CcpmModal({ mode, data, onClose, onSave }) {
   const inputStyle = {
     background:'var(--bg3, #1a1d23)', border:'1px solid var(--border, #333)', color:'var(--text, #fff)',
     borderRadius:8, padding:'8px 11px', fontSize:12.5,
-    fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%',
+    fontFamily:"'Inter',sans-serif", outline:'none', width:'100%',
   };
 
   return (
     <div style={{
       position:'fixed', inset:0, zIndex:300,
-      background:'rgba(0,0,0,.65)', display:'flex',
+      background:'rgba(15,23,42,.5)', display:'flex',
       alignItems:'center', justifyContent:'center',
     }} onClick={e => e.target===e.currentTarget && onClose()}>
       <div style={{
         background:'var(--bg2, #111418)', border:'1px solid var(--border2, #222)',
-        borderRadius:16, width:'min(640px, calc(100vw - 24px))', maxHeight:'90vh',
-        overflow:'auto', boxShadow:'0 24px 80px rgba(0,0,0,.5)',
+        borderRadius:12, width:'min(640px, calc(100vw - 24px))', maxHeight:'90vh',
+        overflow:'auto', boxShadow:'0 24px 80px rgba(15,23,42,.18)',
       }}>
         {/* Header */}
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'16px 20px', borderBottom:'1px solid var(--border)' }}>
-          <div style={{ fontFamily:'Syne,sans-serif', fontSize:15, fontWeight:700, color:'var(--text)', display:'flex', alignItems:'center', gap:8 }}>
+          <div style={{ fontFamily:'Inter,sans-serif', fontSize:15, fontWeight:700, color:'var(--text)', display:'flex', alignItems:'center', gap:8 }}>
             {mode === 'add' ? <><Plus size={16}/> Tambah Manpower CCPM</> : <><Pencil size={16}/> Edit Manpower CCPM</>}
           </div>
           <div onClick={onClose} style={{ cursor:'pointer', fontSize:18, color:'var(--muted)', padding:'0 4px', display:'flex' }}><X size={18}/></div>
@@ -200,13 +200,13 @@ function CcpmModal({ mode, data, onClose, onSave }) {
           <button onClick={onClose} style={{
             padding:'9px 18px', borderRadius:8, border:'1px solid var(--border)',
             background:'var(--bg3)', color:'var(--muted2)', fontSize:12.5,
-            cursor:'pointer', fontFamily:"'Outfit',sans-serif",
+            cursor:'pointer', fontFamily:"'Inter',sans-serif",
           }}>Batal</button>
           <button onClick={handleSave} style={{
             padding:'9px 22px', borderRadius:8, border:'none',
-            background:'linear-gradient(135deg,#E8A020,#A06010)',
-            color:'#0C0F14', fontSize:12.5, fontWeight:700,
-            cursor:'pointer', fontFamily:"'Outfit',sans-serif",
+            background:'#B45309',
+            color:'#FFFFFF', fontSize:12.5, fontWeight:700,
+            cursor:'pointer', fontFamily:"'Inter',sans-serif",
             display:'flex', alignItems:'center', gap:6,
           }}>
             {mode === 'add' ? <><Plus size={14}/> Tambah</> : <><Save size={14}/> Simpan</>}
@@ -318,10 +318,10 @@ export default function CcpmIndex({ manpower = { data:[], total:0 }, filters = {
       {/* STATS — clickable filter cards */}
       <div className="stat-grid-4" style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:14, marginBottom:20 }}>
         {[
-          { label:'Total Manpower',   val: total,                      color:'var(--blue, #3a8fe0)',   fStatus:''          },
-          { label:'Complete (Status)', val: manpower.complete    || 0, color:'var(--green, #22c97a)', fStatus:'complete'  },
-          { label:'In Progress',      val: manpower.in_progress || 0, color:'var(--accent, #e8a020)',fStatus:'in_progress'},
-          { label:'Reject Medical',   val: manpower.reject      || 0, color:'var(--red, #e04545)',    fStatus:'reject'    },
+          { label:'Total Manpower',   val: total,                      color:'var(--blue, #2563EB)',   fStatus:''          },
+          { label:'Complete (Status)', val: manpower.complete    || 0, color:'var(--green, #16A34A)', fStatus:'complete'  },
+          { label:'In Progress',      val: manpower.in_progress || 0, color:'var(--accent, #D97706)',fStatus:'in_progress'},
+          { label:'Reject Medical',   val: manpower.reject      || 0, color:'var(--red, #DC2626)',    fStatus:'reject'    },
         ].map((s, i) => {
           const isActive = statusFilter === s.fStatus;
           return (
@@ -331,15 +331,15 @@ export default function CcpmIndex({ manpower = { data:[], total:0 }, filters = {
                 borderRadius:10, padding:'14px 16px', textAlign:'center',
                 cursor:'pointer', transition:'all .15s',
                 background: isActive
-                  ? (s.color === 'var(--blue, #3a8fe0)'   ? 'rgba(58,143,224,.1)'
-                  : s.color === 'var(--green, #22c97a)'  ? 'rgba(34,201,122,.1)'
-                  : s.color === 'var(--accent, #e8a020)' ? 'rgba(232,160,32,.1)'
-                  : 'rgba(224,69,69,.1)')
+                  ? (s.color === 'var(--blue, #2563EB)'   ? 'rgba(37,99,235,.1)'
+                  : s.color === 'var(--green, #16A34A)'  ? 'rgba(22,163,74,.1)'
+                  : s.color === 'var(--accent, #D97706)' ? 'rgba(217,119,6,.1)'
+                  : 'rgba(220,38,38,.1)')
                   : 'var(--card, #161a1f)',
                 border: `1px solid ${isActive ? s.color : 'var(--border, #333)'}`,
                 boxShadow: isActive ? `0 0 0 1px ${s.color}` : 'none',
               }}>
-              <div style={{ fontFamily:'Syne,sans-serif', fontSize:32, fontWeight:700, color:s.color, lineHeight:1.1, margin:'6px 0 4px' }}>{s.val}</div>
+              <div style={{ fontFamily:'Inter,sans-serif', fontSize:32, fontWeight:700, color:s.color, lineHeight:1.1, margin:'6px 0 4px' }}>{s.val}</div>
               <div style={{ fontSize:10.5, color:isActive?s.color:'var(--muted)', textTransform:'uppercase', letterSpacing:'.07em', fontWeight:isActive?700:600 }}>{s.label}</div>
               {isActive && <div style={{width:20,height:3,borderRadius:99,background:s.color,margin:'6px auto 0'}}/>}
             </div> // <-- PERBAIKAN: Tag penutup div tadinya hilang
@@ -363,19 +363,19 @@ export default function CcpmIndex({ manpower = { data:[], total:0 }, filters = {
               {(manpower?.job_titles || []).map(j => <option key={j} value={j}>{j}</option>)}
             </select>
             {!isViewer && (
-              <button onClick={openAdd} style={{padding:'6px 14px',borderRadius:7,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}><Plus size={14}/> Tambah</button>
+              <button onClick={openAdd} style={{padding:'6px 14px',borderRadius:7,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}><Plus size={14}/> Tambah</button>
             )}
             {!isViewer && (
               <button onClick={()=>setShowImport(true)}
-                style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(34,201,122,.3)',background:'rgba(34,201,122,.08)',color:'var(--green)',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}>
+                style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(22,163,74,.3)',background:'rgba(22,163,74,.08)',color:'var(--green)',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}>
                 <Upload size={14}/> Import
               </button>
             )}
             <button onClick={()=>setShowColPicker(true)}
-              style={{padding:'6px 12px',borderRadius:7,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:5}}>
+              style={{padding:'6px 12px',borderRadius:7,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:5}}>
               <Settings size={14}/> Kolom
             </button>
-          <a href="/export/ccpm" style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(58,143,224,.3)',background:'rgba(58,143,224,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,cursor:'pointer',textDecoration:'none',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}><Download size={14}/> Export</a>
+          <a href="/export/ccpm" style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(37,99,235,.3)',background:'rgba(37,99,235,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,cursor:'pointer',textDecoration:'none',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}><Download size={14}/> Export</a>
           </div>
         </div>
 
@@ -426,9 +426,9 @@ export default function CcpmIndex({ manpower = { data:[], total:0 }, filters = {
                     {!isViewer && (
                       <td>
                         <div style={{ display:'flex', gap:5, justifyContent:'center' }}>
-                          <button onClick={() => openEdit(e)} style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(232,160,32,.12)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.25)',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:4}}><Pencil size={12}/> Edit</button>
+                          <button onClick={() => openEdit(e)} style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(217,119,6,.12)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.25)',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:4}}><Pencil size={12}/> Edit</button>
                           <button onClick={()=>setConfirmHapus(e)}
-                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(224,69,69,.1)',color:'#E04545',border:'1px solid rgba(224,69,69,.2)',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:4}}>
+                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(220,38,38,.1)',color:'#DC2626',border:'1px solid rgba(220,38,38,.2)',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:4}}>
                             <Trash2 size={12}/> Hapus
                           </button>
                         </div>
@@ -465,7 +465,7 @@ export default function CcpmIndex({ manpower = { data:[], total:0 }, filters = {
                     padding:'5px 10px', borderRadius:6, fontSize:12,
                     border:'1px solid var(--border)',
                     background: link.active ? 'var(--accent)' : 'var(--card)',
-                    color: link.active ? '#0C0F14' : link.url ? 'var(--text)' : 'var(--muted)',
+                    color: link.active ? '#FFFFFF' : link.url ? 'var(--text)' : 'var(--muted)',
                     cursor: link.url ? 'pointer' : 'default',
                     fontWeight: link.active ? 700 : 400,
                   }}

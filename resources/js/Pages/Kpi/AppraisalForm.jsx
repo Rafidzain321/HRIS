@@ -9,7 +9,7 @@ const card = { background: 'var(--card)', border: '1px solid var(--border)', bor
 const inp = {
   background: 'var(--bg3)', border: '1px solid var(--border)', color: 'var(--text)',
   borderRadius: 8, padding: '8px 11px', fontSize: 12.5,
-  fontFamily: "'Outfit',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
+  fontFamily: "'Inter',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
 };
 
 const SKOR_GUIDE = [
@@ -21,11 +21,11 @@ const SKOR_GUIDE = [
 ];
 
 const PREDIKAT_META = {
-  K:  { label: 'Kurang',      color: '#E04545' },
-  C:  { label: 'Cukup',       color: '#E8A020' },
-  B:  { label: 'Baik',        color: '#22C97A' },
-  BS: { label: 'Baik Sekali', color: '#3A8FE0' },
-  A:  { label: 'Memuaskan',   color: '#9B59B6' },
+  K:  { label: 'Kurang',      color: '#DC2626' },
+  C:  { label: 'Cukup',       color: '#D97706' },
+  B:  { label: 'Baik',        color: '#16A34A' },
+  BS: { label: 'Baik Sekali', color: '#2563EB' },
+  A:  { label: 'Memuaskan',   color: '#7C3AED' },
 };
 
 function predikatDari(total) {
@@ -64,7 +64,7 @@ function ReviewerPicker({ employees, value, onChange, disabled }) {
       {open && (
         <>
           <div style={{ position: 'fixed', inset: 0, zIndex: 60 }} onClick={() => setOpen(false)} />
-          <div style={{ position: 'absolute', top: 'calc(100% + 4px)', left: 0, right: 0, zIndex: 70, background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius: 10, boxShadow: '0 12px 36px rgba(0,0,0,.35)', overflow: 'hidden' }}>
+          <div style={{ position: 'absolute', top: 'calc(100% + 4px)', left: 0, right: 0, zIndex: 70, background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius: 10, boxShadow: '0 12px 36px rgba(15,23,42,.12)', overflow: 'hidden' }}>
             <div style={{ padding: 8 }}>
               <div style={{ position: 'relative' }}>
                 <span style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted)', display: 'flex' }}><Search size={12} /></span>
@@ -73,13 +73,13 @@ function ReviewerPicker({ employees, value, onChange, disabled }) {
             </div>
             <div style={{ maxHeight: 220, overflowY: 'auto', padding: '0 8px 8px' }}>
               <div onClick={() => { onChange(null); setOpen(false); }} style={{ padding: '6px 8px', borderRadius: 6, cursor: 'pointer', fontSize: 12, color: 'var(--muted)' }}
-                onMouseEnter={ev => ev.currentTarget.style.background = 'rgba(232,160,32,.08)'} onMouseLeave={ev => ev.currentTarget.style.background = ''}>
+                onMouseEnter={ev => ev.currentTarget.style.background = 'rgba(217,119,6,.08)'} onMouseLeave={ev => ev.currentTarget.style.background = ''}>
                 — Belum ditentukan —
               </div>
               {list.map(e => (
                 <div key={e.id} onClick={() => { onChange(e.id); setOpen(false); setSearch(''); }}
                   style={{ padding: '6px 8px', borderRadius: 6, cursor: 'pointer' }}
-                  onMouseEnter={ev => ev.currentTarget.style.background = 'rgba(232,160,32,.08)'} onMouseLeave={ev => ev.currentTarget.style.background = ''}>
+                  onMouseEnter={ev => ev.currentTarget.style.background = 'rgba(217,119,6,.08)'} onMouseLeave={ev => ev.currentTarget.style.background = ''}>
                   <div style={{ fontSize: 12, fontWeight: 600 }}>{e.nama_lengkap}</div>
                   <div style={{ fontSize: 10, color: 'var(--muted)' }}>{e.jabatan}</div>
                 </div>
@@ -105,9 +105,9 @@ function ScorePicker({ value, onChange, disabled }) {
             style={{
               width: 28, height: 28, borderRadius: 7, cursor: disabled ? 'default' : 'pointer',
               border: `1px solid ${active ? 'transparent' : 'var(--border)'}`,
-              background: active ? 'linear-gradient(135deg,#E8A020,#A06010)' : 'var(--bg3)',
-              color: active ? '#0C0F14' : 'var(--muted2)',
-              fontWeight: 700, fontSize: 12.5, fontFamily: "'Outfit',sans-serif",
+              background: active ? '#B45309' : 'var(--bg3)',
+              color: active ? '#FFFFFF' : 'var(--muted2)',
+              fontWeight: 700, fontSize: 12.5, fontFamily: "'Inter',sans-serif",
               opacity: disabled && !active ? 0.5 : 1,
             }}>
             {s.v}
@@ -130,7 +130,7 @@ function CriteriaTable({ title, subtitle, rows, scores, onScore, disabled, group
   return (
     <div style={{ ...card, overflow: 'hidden' }}>
       <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)' }}>
-        <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 14, fontWeight: 700 }}>{title}</div>
+        <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 14, fontWeight: 700 }}>{title}</div>
         {subtitle && <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>{subtitle}</div>}
       </div>
       <div style={{ overflowX: 'auto' }}>
@@ -147,20 +147,20 @@ function CriteriaTable({ title, subtitle, rows, scores, onScore, disabled, group
               <React.Fragment key={sub}>
                 {groupBySub && (
                   <tr>
-                    <td colSpan={3} style={{ padding: '6px 14px', background: 'rgba(232,160,32,.06)', fontSize: 11, fontWeight: 700, color: 'var(--accent)', borderTop: '1px solid var(--border)' }}>{sub}</td>
+                    <td colSpan={3} style={{ padding: '6px 14px', background: 'rgba(217,119,6,.06)', fontSize: 11, fontWeight: 700, color: 'var(--accent)', borderTop: '1px solid var(--border)' }}>{sub}</td>
                   </tr>
                 )}
                 {items.map((r, i) => {
                   const isInvalid = invalidIds?.has(r.id);
                   return (
-                    <tr key={r.id} data-crit-id={r.id} style={{ borderTop: '1px solid var(--border)', background: isInvalid ? 'rgba(224,69,69,.07)' : undefined, transition: 'background .4s' }}>
+                    <tr key={r.id} data-crit-id={r.id} style={{ borderTop: '1px solid var(--border)', background: isInvalid ? 'rgba(220,38,38,.07)' : undefined, transition: 'background .4s' }}>
                       <td style={{ padding: '9px 14px', color: 'var(--muted2)' }}>{i + 1}</td>
                       <td style={{ padding: '9px 14px' }}>
                         {r.deskripsi}
-                        {r.is_base === false && <span style={{ marginLeft: 6, fontSize: 9.5, padding: '1px 7px', borderRadius: 99, background: 'rgba(58,143,224,.12)', color: 'var(--blue)' }}>Khusus Karyawan Ini</span>}
-                        {isInvalid && <span style={{ marginLeft: 6, fontSize: 9.5, fontWeight: 700, padding: '1px 7px', borderRadius: 99, background: 'rgba(224,69,69,.15)', color: '#E04545' }}>Wajib diisi</span>}
+                        {r.is_base === false && <span style={{ marginLeft: 6, fontSize: 9.5, padding: '1px 7px', borderRadius: 99, background: 'rgba(37,99,235,.12)', color: 'var(--blue)' }}>Khusus Karyawan Ini</span>}
+                        {isInvalid && <span style={{ marginLeft: 6, fontSize: 9.5, fontWeight: 700, padding: '1px 7px', borderRadius: 99, background: 'rgba(220,38,38,.15)', color: '#DC2626' }}>Wajib diisi</span>}
                       </td>
-                      <td style={{ padding: '7px 14px', borderLeft: isInvalid ? '3px solid #E04545' : '3px solid transparent' }}>
+                      <td style={{ padding: '7px 14px', borderLeft: isInvalid ? '3px solid #DC2626' : '3px solid transparent' }}>
                         <ScorePicker value={scores[r.id] ?? null} onChange={v => onScore(r.id, v)} disabled={disabled} />
                       </td>
                     </tr>
@@ -275,17 +275,17 @@ export default function AppraisalForm({ appraisal, employee, criteria, all_emplo
     <AppLayout title="Penilaian KPI" subtitle={employee.nama_lengkap}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
         <button onClick={() => router.visit(`/kpi?tahun=${appraisal.tahun}&semester=${appraisal.semester}`)}
-          style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--card)', color: 'var(--muted2)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}>
+          style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--card)', color: 'var(--muted2)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter',sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}>
           <ArrowLeft size={14} /> Kembali
         </button>
         {isFinal && (
-          <span style={{ fontSize: 11.5, fontWeight: 700, padding: '5px 12px', borderRadius: 99, background: 'rgba(34,201,122,.12)', color: '#22C97A', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <span style={{ fontSize: 11.5, fontWeight: 700, padding: '5px 12px', borderRadius: 99, background: 'rgba(22,163,74,.12)', color: '#16A34A', display: 'flex', alignItems: 'center', gap: 6 }}>
             <CheckCircle2 size={13} /> Sudah Final
           </span>
         )}
         {isFinal && can_reopen && (
           <button onClick={() => setConfirmReopen(true)} disabled={saving}
-            style={{ padding: '7px 14px', borderRadius: 8, border: '1px solid rgba(58,143,224,.3)', background: 'rgba(58,143,224,.08)', color: 'var(--blue)', fontSize: 11.5, fontWeight: 700, cursor: saving ? 'default' : 'pointer', fontFamily: "'Outfit',sans-serif" }}>
+            style={{ padding: '7px 14px', borderRadius: 8, border: '1px solid rgba(37,99,235,.3)', background: 'rgba(37,99,235,.08)', color: 'var(--blue)', fontSize: 11.5, fontWeight: 700, cursor: saving ? 'default' : 'pointer', fontFamily: "'Inter',sans-serif" }}>
             Buka Kembali
           </button>
         )}
@@ -297,7 +297,7 @@ export default function AppraisalForm({ appraisal, employee, criteria, all_emplo
       <div className="kpi-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: 16, alignItems: 'start' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
           <div style={{ ...card, padding: 16 }}>
-            <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 15, fontWeight: 700, marginBottom: 10 }}>Formulir Penilaian Kinerja Karyawan</div>
+            <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 15, fontWeight: 700, marginBottom: 10 }}>Formulir Penilaian Kinerja Karyawan</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: '8px 20px', fontSize: 12 }}>
               <div><span style={{ color: 'var(--muted)' }}>Periode</span><div style={{ fontWeight: 600 }}>Semester {appraisal.semester} — {appraisal.tahun}</div></div>
               <div><span style={{ color: 'var(--muted)' }}>Nama</span><div style={{ fontWeight: 600 }}>{employee.nama_lengkap}</div></div>
@@ -314,18 +314,18 @@ export default function AppraisalForm({ appraisal, employee, criteria, all_emplo
           <div style={{ ...card, padding: 16 }}>
             <div style={{ fontSize: 12.5, fontWeight: 700, marginBottom: 8 }}>Catatan Penilai (opsional)</div>
             <textarea value={catatan} onChange={e => setCatatan(e.target.value)} disabled={!editable} rows={3}
-              placeholder="Catatan tambahan mengenai kinerja karyawan..." style={{ ...inp, resize: 'vertical', minHeight: 68, fontFamily: "'Outfit',sans-serif" }} />
+              placeholder="Catatan tambahan mengenai kinerja karyawan..." style={{ ...inp, resize: 'vertical', minHeight: 68, fontFamily: "'Inter',sans-serif" }} />
           </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, position: 'sticky', top: 16 }}>
           <div style={{ ...card, padding: 16 }}>
-            <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 14, fontWeight: 700, marginBottom: 12 }}>Hasil Perhitungan</div>
+            <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 14, fontWeight: 700, marginBottom: 12 }}>Hasil Perhitungan</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5 }}><span style={{ color: 'var(--muted)' }}>Nilai A (40%)</span><span style={{ fontWeight: 700 }}>{live.nilaiA}</span></div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5 }}><span style={{ color: 'var(--muted)' }}>Nilai B (60%)</span><span style={{ fontWeight: 700 }}>{live.nilaiB}</span></div>
               <div style={{ borderTop: '1px solid var(--border)', margin: '4px 0' }} />
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14 }}><span style={{ fontWeight: 700 }}>Total Nilai</span><span style={{ fontFamily: 'Syne,sans-serif', fontWeight: 700, fontSize: 20 }}>{live.total}</span></div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14 }}><span style={{ fontWeight: 700 }}>Total Nilai</span><span style={{ fontFamily: 'Inter,sans-serif', fontWeight: 700, fontSize: 20 }}>{live.total}</span></div>
               <div style={{ display: 'flex', justifyContent: 'center', marginTop: 6 }}>
                 <span style={{ fontSize: 12.5, fontWeight: 700, padding: '5px 16px', borderRadius: 99, background: `${predikatMeta.color}22`, color: predikatMeta.color }}>
                   {live.predikat} · {predikatMeta.label}
@@ -347,19 +347,19 @@ export default function AppraisalForm({ appraisal, employee, criteria, all_emplo
                 1=Kurang, 2=Cukup, 3=Baik, 4=Memuaskan, 5=Sangat Memuaskan.
               </div>
             </div>
-            {error && <div style={{ fontSize: 11.5, color: '#E04545', marginBottom: 10, padding: '8px 10px', background: 'rgba(224,69,69,.08)', borderRadius: 8 }}>{error}</div>}
+            {error && <div style={{ fontSize: 11.5, color: '#DC2626', marginBottom: 10, padding: '8px 10px', background: 'rgba(220,38,38,.08)', borderRadius: 8 }}>{error}</div>}
             {editable && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <button onClick={() => save(false)} disabled={saving}
-                  style={{ padding: '10px 16px', borderRadius: 9, border: '1px solid var(--border)', background: 'var(--bg3)', color: 'var(--text)', fontSize: 12.5, fontWeight: 700, cursor: saving ? 'default' : 'pointer', fontFamily: "'Outfit',sans-serif", display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                  style={{ padding: '10px 16px', borderRadius: 9, border: '1px solid var(--border)', background: 'var(--bg3)', color: 'var(--text)', fontSize: 12.5, fontWeight: 700, cursor: saving ? 'default' : 'pointer', fontFamily: "'Inter',sans-serif", display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                   {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} Simpan Draft
                 </button>
                 <button onClick={() => save(true)} disabled={saving}
-                  style={{ padding: '10px 16px', borderRadius: 9, border: 'none', background: 'linear-gradient(135deg,#E8A020,#A06010)', color: '#0C0F14', fontSize: 12.5, fontWeight: 700, cursor: saving ? 'default' : 'pointer', fontFamily: "'Outfit',sans-serif", display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                  style={{ padding: '10px 16px', borderRadius: 9, border: 'none', background: '#B45309', color: '#FFFFFF', fontSize: 12.5, fontWeight: 700, cursor: saving ? 'default' : 'pointer', fontFamily: "'Inter',sans-serif", display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                   {saving ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />} Simpan Final
                 </button>
                 <button onClick={() => setConfirmDiscard(true)} disabled={saving}
-                  style={{ padding: '9px 16px', borderRadius: 9, border: '1px solid rgba(224,69,69,.25)', background: 'rgba(224,69,69,.06)', color: '#E04545', fontSize: 12, fontWeight: 700, cursor: saving ? 'default' : 'pointer', fontFamily: "'Outfit',sans-serif", display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 2 }}>
+                  style={{ padding: '9px 16px', borderRadius: 9, border: '1px solid rgba(220,38,38,.25)', background: 'rgba(220,38,38,.06)', color: '#DC2626', fontSize: 12, fontWeight: 700, cursor: saving ? 'default' : 'pointer', fontFamily: "'Inter',sans-serif", display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 2 }}>
                   <Trash2 size={13} /> Buang Draft
                 </button>
               </div>

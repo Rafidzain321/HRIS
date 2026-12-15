@@ -90,11 +90,11 @@ function ColPickerModal({ cols, selected, onClose, onApply, title }) {
     setSel(prev => prev.includes(key) ? prev.filter(k=>k!==key) : [...prev, key]);
   }
   return (
-    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(520px, calc(100vw - 24px))',maxHeight:'80vh',overflow:'auto',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(520px, calc(100vw - 24px))',maxHeight:'80vh',overflow:'auto',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)',position:'sticky',top:0,background:'var(--bg2)',zIndex:1}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Settings size={16}/> {title}</div>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Settings size={16}/> {title}</div>
           <div onClick={onClose} style={{cursor:'pointer',fontSize:18,color:'var(--muted)',display:'flex'}}><X size={18}/></div>
         </div>
         <div style={{padding:'16px 20px'}}>
@@ -105,7 +105,7 @@ function ColPickerModal({ cols, selected, onClose, onApply, title }) {
             {cols.map(col=>(
               <div key={col.key} onClick={()=>toggle(col.key)}
                 style={{padding:'6px 14px',borderRadius:8,cursor:'pointer',fontSize:12,fontWeight:600,transition:'all .15s',display:'flex',alignItems:'center',gap:5,
-                  background:sel.includes(col.key)?'rgba(232,160,32,.15)':'var(--bg3)',
+                  background:sel.includes(col.key)?'rgba(217,119,6,.15)':'var(--bg3)',
                   color:sel.includes(col.key)?'var(--accent)':'var(--muted2)',
                   border:`1px solid ${sel.includes(col.key)?'var(--accent)':'var(--border)'}`}}>
                 {sel.includes(col.key) && <Check size={13} color="var(--accent)"/>}{col.label}
@@ -115,15 +115,15 @@ function ColPickerModal({ cols, selected, onClose, onApply, title }) {
         </div>
         <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)',position:'sticky',bottom:0,background:'var(--bg2)'}}>
           <button type="button" onClick={()=>setSel([])}
-            style={{padding:'8px 16px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+            style={{padding:'8px 16px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
             Reset
           </button>
           <button type="button" onClick={onClose}
-            style={{padding:'8px 16px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+            style={{padding:'8px 16px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
             Batal
           </button>
           <button type="button" onClick={()=>{ onApply(sel); onClose(); }}
-            style={{padding:'8px 20px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}>
+            style={{padding:'8px 20px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}>
             <Check size={14}/> Terapkan
           </button>
         </div>
@@ -149,7 +149,7 @@ function EquipmentModal({ mode, data, onClose, onSave }) {
   const inp = {
     background:'var(--bg3)', border:'1px solid var(--border)',
     color:'var(--text)', borderRadius:8, padding:'8px 11px',
-    fontSize:12.5, fontFamily:"'Outfit',sans-serif",
+    fontSize:12.5, fontFamily:"'Inter',sans-serif",
     outline:'none', width:'100%',
   };
 
@@ -175,11 +175,11 @@ function EquipmentModal({ mode, data, onClose, onSave }) {
   );
 
   return (
-    <div style={{ position:'fixed', inset:0, zIndex:300, background:'rgba(0,0,0,.65)', display:'flex', alignItems:'center', justifyContent:'center' }}
+    <div style={{ position:'fixed', inset:0, zIndex:300, background:'rgba(15,23,42,.5)', display:'flex', alignItems:'center', justifyContent:'center' }}
       onClick={e => e.target===e.currentTarget && onClose()}>
-      <div style={{ background:'var(--bg2)', border:'1px solid var(--border2)', borderRadius:16, width:'min(780px, calc(100vw - 24px))', maxHeight:'90vh', overflow:'auto', boxShadow:'0 24px 80px rgba(0,0,0,.5)' }}>
+      <div style={{ background:'var(--bg2)', border:'1px solid var(--border2)', borderRadius:12, width:'min(780px, calc(100vw - 24px))', maxHeight:'90vh', overflow:'auto', boxShadow:'0 24px 80px rgba(15,23,42,.18)' }}>
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'16px 20px', borderBottom:'1px solid var(--border)', position:'sticky', top:0, background:'var(--bg2)', zIndex:10 }}>
-          <div style={{ fontFamily:'Syne,sans-serif', fontSize:15, fontWeight:700, color:'var(--text)', display:'flex', alignItems:'center', gap:8 }}>
+          <div style={{ fontFamily:'Inter,sans-serif', fontSize:15, fontWeight:700, color:'var(--text)', display:'flex', alignItems:'center', gap:8 }}>
             {mode==='add' ? <><Plus size={16}/> Tambah Unit Equipment</> : <><Pencil size={16}/> Edit — {data?.no_unit}</>}
           </div>
           <div onClick={onClose} style={{ cursor:'pointer', fontSize:18, color:'var(--muted)', display:'flex' }}><X size={18}/></div>
@@ -226,9 +226,9 @@ function EquipmentModal({ mode, data, onClose, onSave }) {
           </Section>
         </div>
         <div style={{ display:'flex', gap:10, justifyContent:'flex-end', padding:'12px 20px', borderTop:'1px solid var(--border)', position:'sticky', bottom:0, background:'var(--bg2)' }}>
-          <button onClick={onClose} style={{ padding:'9px 18px', borderRadius:8, border:'1px solid var(--border)', background:'var(--bg3)', color:'var(--muted2)', fontSize:12.5, cursor:'pointer', fontFamily:"'Outfit',sans-serif" }}>Batal</button>
+          <button onClick={onClose} style={{ padding:'9px 18px', borderRadius:8, border:'1px solid var(--border)', background:'var(--bg3)', color:'var(--muted2)', fontSize:12.5, cursor:'pointer', fontFamily:"'Inter',sans-serif" }}>Batal</button>
           <button onClick={() => { if(!form.no_unit.trim()){alert('No. Unit wajib diisi!');return;} onSave(form); }}
-            style={{ padding:'9px 22px', borderRadius:8, border:'none', background:'linear-gradient(135deg,#E8A020,#A06010)', color:'#0C0F14', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:"'Outfit',sans-serif", display:'flex', alignItems:'center', gap:6 }}>
+            style={{ padding:'9px 22px', borderRadius:8, border:'none', background:'#B45309', color:'#FFFFFF', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:"'Inter',sans-serif", display:'flex', alignItems:'center', gap:6 }}>
             {mode==='add' ? <><Plus size={14}/> Tambah</> : <><Save size={14}/> Simpan</>}
           </button>
         </div>
@@ -251,7 +251,7 @@ function GantiOperatorModal({ equipment, employees, onClose }) {
   const inp = {
     background:'var(--bg3)', border:'1px solid var(--border)',
     color:'var(--text)', borderRadius:8, padding:'8px 11px',
-    fontSize:12.5, fontFamily:"'Outfit',sans-serif",
+    fontSize:12.5, fontFamily:"'Inter',sans-serif",
     outline:'none', width:'100%',
   };
 
@@ -269,14 +269,14 @@ function GantiOperatorModal({ equipment, employees, onClose }) {
   }
 
   return (
-    <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(520px, calc(100vw - 24px))',maxHeight:'85vh',display:'flex',flexDirection:'column',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(520px, calc(100vw - 24px))',maxHeight:'85vh',display:'flex',flexDirection:'column',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
 
         {/* Header */}
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)',position:'sticky',top:0,background:'var(--bg2)',zIndex:10}}>
           <div>
-            <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><RefreshCw size={15}/> Ganti Operator</div>
+            <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><RefreshCw size={15}/> Ganti Operator</div>
             <div style={{fontSize:11.5,color:'var(--muted)',marginTop:2}}>Unit: <b style={{color:'var(--text)'}}>{equipment.no_unit}</b>{equipment.operator && <> · Operator sekarang: <b style={{color:'var(--accent)'}}>{equipment.operator.operator_name}</b></>}</div>
           </div>
           <div onClick={onClose} style={{cursor:'pointer',fontSize:18,color:'var(--muted)',display:'flex'}}><X size={18}/></div>
@@ -296,26 +296,26 @@ function GantiOperatorModal({ equipment, employees, onClose }) {
               ) : filtered.map(emp => (
                 <div key={emp.id} onClick={()=>setSelected(emp)}
                   style={{padding:'10px 14px',borderRadius:9,cursor:'pointer',transition:'all .15s',
-                    background: selected?.id===emp.id ? 'rgba(34,201,122,.1)' : 'var(--bg3)',
-                    border: `1px solid ${selected?.id===emp.id ? 'rgba(34,201,122,.4)' : 'var(--border)'}`,
+                    background: selected?.id===emp.id ? 'rgba(22,163,74,.1)' : 'var(--bg3)',
+                    border: `1px solid ${selected?.id===emp.id ? 'rgba(22,163,74,.4)' : 'var(--border)'}`,
                     display:'flex',alignItems:'center',gap:12}}>
-                  <div style={{width:32,height:32,borderRadius:8,background:'rgba(58,143,224,.15)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:700,color:'var(--blue)',flexShrink:0}}>
+                  <div style={{width:32,height:32,borderRadius:8,background:'rgba(37,99,235,.15)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:700,color:'var(--blue)',flexShrink:0}}>
                     {emp.nama_lengkap.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase()}
                   </div>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{fontSize:12.5,fontWeight:600,color:'var(--text)'}}>{emp.nama_lengkap}</div>
                     <div style={{fontSize:11,color:'var(--muted)',marginTop:1}}>{emp.id_badge||'—'}{emp.rfid ? ` · RFID: ${emp.rfid}` : ''}</div>
                   </div>
-                  {selected?.id===emp.id && <Check size={16} color="#22C97A"/>}
+                  {selected?.id===emp.id && <Check size={16} color="#16A34A"/>}
                 </div>
               ))}
             </div>
 
             {/* Footer */}
             <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
-              <button onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
+              <button onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
               <button disabled={!selected} onClick={()=>setConfirm(true)}
-                style={{padding:'9px 22px',borderRadius:8,border:'none',background:selected?'linear-gradient(135deg,#22C97A,#148050)':'var(--bg3)',color:selected?'#fff':'var(--muted)',fontSize:12.5,fontWeight:700,cursor:selected?'pointer':'not-allowed',fontFamily:"'Outfit',sans-serif",opacity:selected?1:0.5}}>
+                style={{padding:'9px 22px',borderRadius:8,border:'none',background:selected?'#16A34A':'var(--bg3)',color:selected?'#fff':'var(--muted)',fontSize:12.5,fontWeight:700,cursor:selected?'pointer':'not-allowed',fontFamily:"'Inter',sans-serif",opacity:selected?1:0.5}}>
                 Lanjut <ArrowRight size={14} style={{verticalAlign:-2}}/>
               </button>
             </div>
@@ -323,11 +323,11 @@ function GantiOperatorModal({ equipment, employees, onClose }) {
         ) : (
           /* Konfirmasi */
           <div style={{padding:'24px 20px',display:'flex',flexDirection:'column',gap:16}}>
-            <div style={{padding:'14px 16px',borderRadius:10,background:'rgba(232,160,32,.08)',border:'1px solid rgba(232,160,32,.25)',fontSize:12.5,lineHeight:1.6,display:'flex',alignItems:'flex-start',gap:8}}>
-              <TriangleAlert size={15} color="#E8A020" style={{flexShrink:0,marginTop:2}}/>
+            <div style={{padding:'14px 16px',borderRadius:10,background:'rgba(217,119,6,.08)',border:'1px solid rgba(217,119,6,.25)',fontSize:12.5,lineHeight:1.6,display:'flex',alignItems:'flex-start',gap:8}}>
+              <TriangleAlert size={15} color="#D97706" style={{flexShrink:0,marginTop:2}}/>
               <div>Kamu akan mengganti operator unit <b style={{color:'var(--text)'}}>{equipment.no_unit}</b> dari{' '}
-              <b style={{color:'#E04545'}}>{equipment.operator?.operator_name || '(kosong)'}</b> ke{' '}
-              <b style={{color:'#22C97A'}}>{selected.nama_lengkap}</b>.
+              <b style={{color:'#DC2626'}}>{equipment.operator?.operator_name || '(kosong)'}</b> ke{' '}
+              <b style={{color:'#16A34A'}}>{selected.nama_lengkap}</b>.
               {equipment.operator && (
                 <div style={{marginTop:8,fontSize:11.5,color:'var(--muted)'}}>
                   Operator lama akan dinonaktifkan dari unit ini. Data compliance-nya tetap tersimpan.
@@ -336,9 +336,9 @@ function GantiOperatorModal({ equipment, employees, onClose }) {
               </div>
             </div>
             <div style={{display:'flex',gap:10,justifyContent:'flex-end'}}>
-              <button onClick={()=>setConfirm(false)} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}><ArrowLeft size={14} style={{verticalAlign:-2}}/> Kembali</button>
+              <button onClick={()=>setConfirm(false)} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}><ArrowLeft size={14} style={{verticalAlign:-2}}/> Kembali</button>
               <button onClick={handleConfirm} disabled={loading}
-                style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#22C97A,#148050)',color:'#fff',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?0.7:1}}>
+                style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#16A34A',color:'#fff',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?0.7:1}}>
                 {loading ? <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/>Menyimpan...</span> : <span style={{display:'inline-flex',alignItems:'center',gap:6}}><CheckCircle2 size={14}/>Ya, Ganti Operator</span>}
               </button>
             </div>
@@ -363,16 +363,16 @@ function OperatorModal({ equipment, data, onClose, onSave }) {
   const inp = {
     background:'var(--bg3)', border:'1px solid var(--border)',
     color:'var(--text)', borderRadius:8, padding:'8px 11px',
-    fontSize:12.5, fontFamily:"'Outfit',sans-serif",
+    fontSize:12.5, fontFamily:"'Inter',sans-serif",
     outline:'none', width:'100%',
   };
 
   return (
-    <div style={{ position:'fixed', inset:0, zIndex:300, background:'rgba(0,0,0,.65)', display:'flex', alignItems:'center', justifyContent:'center' }}
+    <div style={{ position:'fixed', inset:0, zIndex:300, background:'rgba(15,23,42,.5)', display:'flex', alignItems:'center', justifyContent:'center' }}
       onClick={e => e.target===e.currentTarget && onClose()}>
-      <div style={{ background:'var(--bg2)', border:'1px solid var(--border2)', borderRadius:16, width:'min(660px, calc(100vw - 24px))', maxHeight:'90vh', overflow:'auto', boxShadow:'0 24px 80px rgba(0,0,0,.5)' }}>
+      <div style={{ background:'var(--bg2)', border:'1px solid var(--border2)', borderRadius:12, width:'min(660px, calc(100vw - 24px))', maxHeight:'90vh', overflow:'auto', boxShadow:'0 24px 80px rgba(15,23,42,.18)' }}>
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'16px 20px', borderBottom:'1px solid var(--border)', position:'sticky', top:0, background:'var(--bg2)', zIndex:10 }}>
-          <div style={{ fontFamily:'Syne,sans-serif', fontSize:15, fontWeight:700 }}>
+          <div style={{ fontFamily:'Inter,sans-serif', fontSize:15, fontWeight:700 }}>
             <HardHat size={15} style={{verticalAlign:-2}}/> {data ? 'Edit Operator' : 'Tambah Operator'} — {equipment?.no_unit}
           </div>
           <div onClick={onClose} style={{ cursor:'pointer', color:'var(--muted)', display:'flex' }}><X size={18}/></div>
@@ -413,9 +413,9 @@ function OperatorModal({ equipment, data, onClose, onSave }) {
           ))}
         </div>
         <div style={{ display:'flex', gap:10, justifyContent:'flex-end', padding:'12px 20px', borderTop:'1px solid var(--border)' }}>
-          <button onClick={onClose} style={{ padding:'9px 18px', borderRadius:8, border:'1px solid var(--border)', background:'var(--bg3)', color:'var(--muted2)', fontSize:12.5, cursor:'pointer', fontFamily:"'Outfit',sans-serif" }}>Batal</button>
+          <button onClick={onClose} style={{ padding:'9px 18px', borderRadius:8, border:'1px solid var(--border)', background:'var(--bg3)', color:'var(--muted2)', fontSize:12.5, cursor:'pointer', fontFamily:"'Inter',sans-serif" }}>Batal</button>
           <button onClick={() => { if(!form.operator_name.trim()){alert('Nama wajib diisi!');return;} onSave(form); }}
-            style={{ padding:'9px 22px', borderRadius:8, border:'none', background:'linear-gradient(135deg,#E8A020,#A06010)', color:'#0C0F14', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:"'Outfit',sans-serif" }}>
+            style={{ padding:'9px 22px', borderRadius:8, border:'none', background:'#B45309', color:'#FFFFFF', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:"'Inter',sans-serif" }}>
             <Save size={13} style={{verticalAlign:-2}}/> Simpan
           </button>
         </div>
@@ -457,9 +457,9 @@ export default function EquipmentIndex({ equipment = {data:[],stats:{}}, filters
       row.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
       row.style.transition = 'background 0.3s';
-      row.style.background = 'rgba(232,160,32,.35)';
+      row.style.background = 'rgba(217,119,6,.35)';
       setTimeout(() => {
-        row.style.background = 'rgba(232,160,32,.15)';
+        row.style.background = 'rgba(217,119,6,.15)';
         setTimeout(() => { row.style.background = ''; }, 2500);
       }, 600);
 
@@ -553,19 +553,19 @@ export default function EquipmentIndex({ equipment = {data:[],stats:{}}, filters
           : {mode:'op_add', equipment:eq, data:null}
         )}
           style={{padding:'3px 7px',borderRadius:6,fontSize:11,fontWeight:600,
-            background: eq.operator ? 'rgba(232,160,32,.12)' : 'rgba(34,201,122,.1)',
+            background: eq.operator ? 'rgba(217,119,6,.12)' : 'rgba(22,163,74,.1)',
             color: eq.operator ? 'var(--accent)' : 'var(--green)',
-            border: eq.operator ? '1px solid rgba(232,160,32,.25)' : '1px solid rgba(34,201,122,.2)',
-            cursor:'pointer',fontFamily:"'Outfit',sans-serif",whiteSpace:'nowrap'}}>
+            border: eq.operator ? '1px solid rgba(217,119,6,.25)' : '1px solid rgba(22,163,74,.2)',
+            cursor:'pointer',fontFamily:"'Inter',sans-serif",whiteSpace:'nowrap'}}>
           {eq.operator ? <span style={{display:'inline-flex',alignItems:'center',gap:5}}><RefreshCw size={12}/>Ganti Operator</span> : <span style={{display:'inline-flex',alignItems:'center',gap:5}}><Plus size={12}/>Assign Operator</span>}
         </button>
       )}
       {!isViewer && eq.operator && (
         <button onClick={()=>setModal({mode:'op_edit',equipment:eq,data:eq.operator})}
           style={{padding:'3px 7px',borderRadius:6,fontSize:11,fontWeight:600,
-            background:'rgba(58,143,224,.1)',color:'var(--blue)',
-            border:'1px solid rgba(58,143,224,.25)',
-            cursor:'pointer',fontFamily:"'Outfit',sans-serif",whiteSpace:'nowrap'}}>
+            background:'rgba(37,99,235,.1)',color:'var(--blue)',
+            border:'1px solid rgba(37,99,235,.25)',
+            cursor:'pointer',fontFamily:"'Inter',sans-serif",whiteSpace:'nowrap'}}>
           <Pencil size={12} style={{verticalAlign:-2}}/> Edit Operator
         </button>
       )}
@@ -578,9 +578,9 @@ export default function EquipmentIndex({ equipment = {data:[],stats:{}}, filters
           no_unit: eq.no_unit,
         })}
           style={{padding:'3px 7px',borderRadius:6,fontSize:11,fontWeight:600,
-            background:'rgba(224,69,69,.1)',color:'#E04545',
-            border:'1px solid rgba(224,69,69,.2)',
-            cursor:'pointer',fontFamily:"'Outfit',sans-serif",whiteSpace:'nowrap'}}>
+            background:'rgba(220,38,38,.1)',color:'#DC2626',
+            border:'1px solid rgba(220,38,38,.2)',
+            cursor:'pointer',fontFamily:"'Inter',sans-serif",whiteSpace:'nowrap'}}>
           <Trash2 size={12} style={{verticalAlign:-2}}/> Hapus Operator
         </button>
       )}
@@ -592,9 +592,9 @@ export default function EquipmentIndex({ equipment = {data:[],stats:{}}, filters
       {!isViewer && (
         <button onClick={()=>setModal({mode:'eq_edit',data:eq})}
           style={{padding:'3px 7px',borderRadius:6,fontSize:11,fontWeight:600,
-            background:'rgba(232,160,32,.12)',color:'var(--accent)',
-            border:'1px solid rgba(232,160,32,.25)',
-            cursor:'pointer',fontFamily:"'Outfit',sans-serif",whiteSpace:'nowrap'}}>
+            background:'rgba(217,119,6,.12)',color:'var(--accent)',
+            border:'1px solid rgba(217,119,6,.25)',
+            cursor:'pointer',fontFamily:"'Inter',sans-serif",whiteSpace:'nowrap'}}>
           <Pencil size={12} style={{verticalAlign:-2}}/> Edit Unit
         </button>
       )}
@@ -605,9 +605,9 @@ export default function EquipmentIndex({ equipment = {data:[],stats:{}}, filters
           no_unit: eq.no_unit,
         })}
           style={{padding:'3px 7px',borderRadius:6,fontSize:11,fontWeight:600,
-            background:'rgba(224,69,69,.1)',color:'#E04545',
-            border:'1px solid rgba(224,69,69,.2)',
-            cursor:'pointer',fontFamily:"'Outfit',sans-serif",whiteSpace:'nowrap'}}>
+            background:'rgba(220,38,38,.1)',color:'#DC2626',
+            border:'1px solid rgba(220,38,38,.2)',
+            cursor:'pointer',fontFamily:"'Inter',sans-serif",whiteSpace:'nowrap'}}>
           <Trash2 size={12} style={{verticalAlign:-2}}/> Hapus Unit
         </button>
       )}
@@ -663,7 +663,7 @@ return (
         }}
         title={confirmHapus?.type === 'unit' ? 'Hapus Unit Equipment' : 'Hapus Operator'}
         message={confirmHapus?.type === 'unit'
-          ? <>Unit <b style={{color:'var(--text)'}}>{confirmHapus?.no_unit}</b> beserta <b style={{color:'#E04545'}}>semua data operator</b> di unit ini akan dihapus permanen.</>
+          ? <>Unit <b style={{color:'var(--text)'}}>{confirmHapus?.no_unit}</b> beserta <b style={{color:'#DC2626'}}>semua data operator</b> di unit ini akan dihapus permanen.</>
           : <>Operator <b style={{color:'var(--text)'}}>{confirmHapus?.operator_name}</b> akan dihapus dari unit <b style={{color:'var(--text)'}}>{confirmHapus?.no_unit}</b>. Unit tetap ada, hanya data operator yang dihapus.</>
         }
         confirmLabel="Ya, Hapus"
@@ -690,7 +690,7 @@ return (
         ].map((st,i)=>(
           <div key={i} className="stat" onClick={()=>router.visit(st.href)}
             style={{cursor:'pointer',textAlign:'center',padding:'14px 10px'}}>
-            <div style={{fontFamily:'Syne,sans-serif',fontSize:26,fontWeight:700,color:st.c}}>{st.v}</div>
+            <div style={{fontFamily:'Inter,sans-serif',fontSize:26,fontWeight:700,color:st.c}}>{st.v}</div>
             <div style={{fontSize:10,color:'var(--muted)',marginTop:4}}>{st.l}</div>
           </div>
         ))}
@@ -721,26 +721,26 @@ return (
             </select>
             {!isViewer && view==='vehicle' && (
               <button onClick={()=>setModal({mode:'eq_add'})}
-                style={{padding:'6px 14px',borderRadius:7,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                style={{padding:'6px 14px',borderRadius:7,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                 <Plus size={13} style={{verticalAlign:-2}}/> Tambah Unit
               </button>
             )}
             {!isViewer && (
               <button onClick={()=>setShowImport(true)}
-                style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(34,201,122,.3)',background:'rgba(34,201,122,.08)',color:'var(--green)',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(22,163,74,.3)',background:'rgba(22,163,74,.08)',color:'var(--green)',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                 <Upload size={13} style={{verticalAlign:-2}}/> Import Equipment
               </button>
             )}
             <button onClick={()=>setShowColPicker(true)}
-              style={{padding:'6px 12px',borderRadius:7,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:5}}>
+              style={{padding:'6px 12px',borderRadius:7,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:5}}>
               <Settings size={13} style={{verticalAlign:-2}}/> Kolom
             </button>
             <a href="/export/equipment-unit"
-              style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(58,143,224,.3)',background:'rgba(58,143,224,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,cursor:'pointer',textDecoration:'none',fontFamily:"'Outfit',sans-serif"}}>
+              style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(37,99,235,.3)',background:'rgba(37,99,235,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,cursor:'pointer',textDecoration:'none',fontFamily:"'Inter',sans-serif"}}>
               <Download size={13} style={{verticalAlign:-2}}/> Export Unit
             </a>
             <a href="/export/equipment-operator"
-              style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(58,143,224,.3)',background:'rgba(58,143,224,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,cursor:'pointer',textDecoration:'none',fontFamily:"'Outfit',sans-serif"}}>
+              style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(37,99,235,.3)',background:'rgba(37,99,235,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,cursor:'pointer',textDecoration:'none',fontFamily:"'Inter',sans-serif"}}>
               <Download size={13} style={{verticalAlign:-2}}/> Export Operator
             </a>
           </div>
@@ -780,14 +780,14 @@ return (
           <span>
             Untuk ganti operator, klik{' '}
             <span style={{
-              background:'rgba(34,201,122,.1)', color:'var(--green)',
-              border:'1px solid rgba(34,201,122,.2)', borderRadius:5,
+              background:'rgba(22,163,74,.1)', color:'var(--green)',
+              border:'1px solid rgba(22,163,74,.2)', borderRadius:5,
               padding:'1px 7px', fontSize:11, fontWeight:600,
               display:'inline-flex',alignItems:'center',gap:4}}><RefreshCw size={11}/>Ganti Operator</span>{' '}
             di kolom Aksi. Untuk edit data operator aktif, klik{' '}
             <span style={{
-              background:'rgba(58,143,224,.1)', color:'var(--blue)',
-              border:'1px solid rgba(58,143,224,.2)', borderRadius:5,
+              background:'rgba(37,99,235,.1)', color:'var(--blue)',
+              border:'1px solid rgba(37,99,235,.2)', borderRadius:5,
               padding:'1px 7px', fontSize:11, fontWeight:600,
             }}><Pencil size={12} style={{verticalAlign:-2}}/> Edit Operator</span>
           </span>
@@ -832,15 +832,15 @@ return (
                 return (
                   <tr key={eq.id||i} data-id={eq.id}
                     onClick={()=>setSelectedRow(selectedRow===`op-${eq.id||i}` ? null : `op-${eq.id||i}`)}
-                    onMouseEnter={e=>{ if(selectedRow!==`op-${eq.id||i}`) Array.from(e.currentTarget.cells).forEach(c=>c.style.background='rgba(232,160,32,.06)'); }}
+                    onMouseEnter={e=>{ if(selectedRow!==`op-${eq.id||i}`) Array.from(e.currentTarget.cells).forEach(c=>c.style.background='rgba(217,119,6,.06)'); }}
                     onMouseLeave={e=>{ if(selectedRow!==`op-${eq.id||i}`) Array.from(e.currentTarget.cells).forEach(c=>c.style.background=''); }}
-                    style={{cursor:'pointer', outline: selectedRow===`op-${eq.id||i}` ? '2px solid rgba(232,160,32,.6)' : 'none', outlineOffset:'-1px', background: selectedRow===`op-${eq.id||i}` ? 'rgba(232,160,32,.1)' : ''}}>
+                    style={{cursor:'pointer', outline: selectedRow===`op-${eq.id||i}` ? '2px solid rgba(217,119,6,.6)' : 'none', outlineOffset:'-1px', background: selectedRow===`op-${eq.id||i}` ? 'rgba(217,119,6,.1)' : ''}}>
                     <td style={tdStyle()}>
                       <div style={{fontFamily:'monospace',fontSize:11.5,fontWeight:600,color:'var(--accent)'}}>{eq.no_unit}</div>
                       <div style={{fontSize:10,color:'var(--muted)'}}>{eq.plat_nomor||'N/A'}</div>
                     </td>
                     <td style={tdStyle()}>
-                      <span style={{fontSize:11,background:'rgba(58,143,224,.1)',color:'var(--blue)',padding:'2px 8px',borderRadius:99,fontWeight:600,whiteSpace:'nowrap'}}>
+                      <span style={{fontSize:11,background:'rgba(37,99,235,.1)',color:'var(--blue)',padding:'2px 8px',borderRadius:99,fontWeight:600,whiteSpace:'nowrap'}}>
                         {eq.type_unit||'—'}
                       </span>
                     </td>
@@ -891,15 +891,15 @@ return (
               {data.map((eq,i)=>(
                 <tr key={eq.id||i} data-id={eq.id}
                   onClick={()=>setSelectedRow(selectedRow===`veh-${eq.id||i}` ? null : `veh-${eq.id||i}`)}
-                  onMouseEnter={e=>{ if(selectedRow!==`veh-${eq.id||i}`) Array.from(e.currentTarget.cells).forEach(c=>c.style.background='rgba(232,160,32,.06)'); }}
+                  onMouseEnter={e=>{ if(selectedRow!==`veh-${eq.id||i}`) Array.from(e.currentTarget.cells).forEach(c=>c.style.background='rgba(217,119,6,.06)'); }}
                   onMouseLeave={e=>{ if(selectedRow!==`veh-${eq.id||i}`) Array.from(e.currentTarget.cells).forEach(c=>c.style.background=''); }}
-                  style={{cursor:'pointer', outline: selectedRow===`veh-${eq.id||i}` ? '2px solid rgba(232,160,32,.6)' : 'none', outlineOffset:'-1px', background: selectedRow===`veh-${eq.id||i}` ? 'rgba(232,160,32,.1)' : ''}}>
+                  style={{cursor:'pointer', outline: selectedRow===`veh-${eq.id||i}` ? '2px solid rgba(217,119,6,.6)' : 'none', outlineOffset:'-1px', background: selectedRow===`veh-${eq.id||i}` ? 'rgba(217,119,6,.1)' : ''}}>
                   <td style={tdStyle()}>
                     <div style={{fontFamily:'monospace',fontSize:11.5,fontWeight:600,color:'var(--accent)'}}>{eq.no_unit}</div>
                     <div style={{fontSize:10,color:'var(--muted)'}}>{eq.plat_nomor||'N/A'}</div>
                   </td>
                   <td style={tdStyle()}>
-                    <span style={{fontSize:11,background:'rgba(58,143,224,.1)',color:'var(--blue)',padding:'2px 8px',borderRadius:99,fontWeight:600,whiteSpace:'nowrap'}}>
+                    <span style={{fontSize:11,background:'rgba(37,99,235,.1)',color:'var(--blue)',padding:'2px 8px',borderRadius:99,fontWeight:600,whiteSpace:'nowrap'}}>
                       {eq.type_unit||'—'}
                     </span>
                   </td>
@@ -972,17 +972,17 @@ return (
         </div>
         <div style={{display:'flex',gap:4}}>
           <button disabled={!prevUrl} onClick={()=>prevUrl&&router.get(prevUrl, {view}, {preserveState:true})}
-            style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:prevUrl?'var(--text)':'var(--muted)',cursor:prevUrl?'pointer':'default',fontFamily:"'Outfit',sans-serif"}}>
+            style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:prevUrl?'var(--text)':'var(--muted)',cursor:prevUrl?'pointer':'default',fontFamily:"'Inter',sans-serif"}}>
             <ChevronLeft size={13} style={{verticalAlign:-2}}/> Prev
           </button>
           {links.map((l,i)=>(
             <button key={i} disabled={!l.url} onClick={()=>l.url&&router.get(l.url, {view}, {preserveState:true})}
-              style={{padding:'5px 10px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:l.active?'var(--accent)':'var(--card)',color:l.active?'#0C0F14':l.url?'var(--text)':'var(--muted)',cursor:l.url?'pointer':'default',fontFamily:"'Outfit',sans-serif",fontWeight:l.active?700:400}}>
+              style={{padding:'5px 10px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:l.active?'var(--accent)':'var(--card)',color:l.active?'#FFFFFF':l.url?'var(--text)':'var(--muted)',cursor:l.url?'pointer':'default',fontFamily:"'Inter',sans-serif",fontWeight:l.active?700:400}}>
               {l.label}
             </button>
           ))}
           <button disabled={!nextUrl} onClick={()=>nextUrl&&router.get(nextUrl, {view}, {preserveState:true})}
-            style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:nextUrl?'var(--text)':'var(--muted)',cursor:nextUrl?'pointer':'default',fontFamily:"'Outfit',sans-serif"}}>
+            style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:nextUrl?'var(--text)':'var(--muted)',cursor:nextUrl?'pointer':'default',fontFamily:"'Inter',sans-serif"}}>
             Next <ChevronRight size={13} style={{verticalAlign:-2}}/>
           </button>
         </div>

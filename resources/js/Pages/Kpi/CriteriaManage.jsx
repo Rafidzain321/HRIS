@@ -9,7 +9,7 @@ const card = { background: 'var(--card)', border: '1px solid var(--border)', bor
 const inp = {
   background: 'var(--bg3)', border: '1px solid var(--border)', color: 'var(--text)',
   borderRadius: 8, padding: '8px 11px', fontSize: 12.5,
-  fontFamily: "'Outfit',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
+  fontFamily: "'Inter',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
 };
 
 const SECTION_LABEL = { A: 'A. Aspek Keselamatan (40%)', B: 'B. Produktivitas / Keandalan / Kerjasama / Komunikasi (60%)' };
@@ -38,7 +38,7 @@ function EmployeePicker({ employees, value, onChange }) {
       {open && (
         <>
           <div style={{ position: 'fixed', inset: 0, zIndex: 60 }} onClick={() => setOpen(false)} />
-          <div style={{ position: 'absolute', top: 'calc(100% + 4px)', left: 0, right: 0, zIndex: 70, background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius: 10, boxShadow: '0 12px 36px rgba(0,0,0,.35)', overflow: 'hidden' }}>
+          <div style={{ position: 'absolute', top: 'calc(100% + 4px)', left: 0, right: 0, zIndex: 70, background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius: 10, boxShadow: '0 12px 36px rgba(15,23,42,.12)', overflow: 'hidden' }}>
             <div style={{ padding: 8 }}>
               <div style={{ position: 'relative' }}>
                 <span style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted)', display: 'flex' }}><Search size={12} /></span>
@@ -49,7 +49,7 @@ function EmployeePicker({ employees, value, onChange }) {
               {list.map(e => (
                 <div key={e.id} onClick={() => { onChange(e.id); setOpen(false); setSearch(''); }}
                   style={{ padding: '6px 8px', borderRadius: 6, cursor: 'pointer' }}
-                  onMouseEnter={ev => ev.currentTarget.style.background = 'rgba(232,160,32,.08)'} onMouseLeave={ev => ev.currentTarget.style.background = ''}>
+                  onMouseEnter={ev => ev.currentTarget.style.background = 'rgba(217,119,6,.08)'} onMouseLeave={ev => ev.currentTarget.style.background = ''}>
                   <div style={{ fontSize: 12, fontWeight: 600 }}>{e.nama_lengkap}</div>
                   <div style={{ fontSize: 10, color: 'var(--muted)' }}>{e.jabatan}</div>
                 </div>
@@ -81,12 +81,12 @@ function AddCriteriaForm({ employees, onAdded }) {
 
   return (
     <form onSubmit={submit} style={{ ...card, padding: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}><Plus size={14} /> Tambah Kriteria Khusus Karyawan</div>
+      <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}><Plus size={14} /> Tambah Kriteria Khusus Karyawan</div>
 
       <div>
         <label style={{ fontSize: 11, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>Karyawan</label>
         <EmployeePicker employees={employees} value={data.employee_id} onChange={v => setData('employee_id', v)} />
-        {errors.employee_id && <div style={{ fontSize: 11, color: '#E04545', marginTop: 3 }}>{errors.employee_id}</div>}
+        {errors.employee_id && <div style={{ fontSize: 11, color: '#DC2626', marginTop: 3 }}>{errors.employee_id}</div>}
       </div>
 
       <div>
@@ -107,11 +107,11 @@ function AddCriteriaForm({ employees, onAdded }) {
       <div>
         <label style={{ fontSize: 11, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>Deskripsi Kriteria</label>
         <textarea value={data.deskripsi} onChange={e => setData('deskripsi', e.target.value)} rows={2} placeholder="Tuliskan kriteria penilaian..." style={{ ...inp, resize: 'vertical' }} />
-        {errors.deskripsi && <div style={{ fontSize: 11, color: '#E04545', marginTop: 3 }}>{errors.deskripsi}</div>}
+        {errors.deskripsi && <div style={{ fontSize: 11, color: '#DC2626', marginTop: 3 }}>{errors.deskripsi}</div>}
       </div>
 
       <button type="submit" disabled={processing}
-        style={{ padding: '9px 16px', borderRadius: 9, border: 'none', background: 'linear-gradient(135deg,#E8A020,#A06010)', color: '#0C0F14', fontSize: 12.5, fontWeight: 700, cursor: processing ? 'default' : 'pointer', fontFamily: "'Outfit',sans-serif" }}>
+        style={{ padding: '9px 16px', borderRadius: 9, border: 'none', background: '#B45309', color: '#FFFFFF', fontSize: 12.5, fontWeight: 700, cursor: processing ? 'default' : 'pointer', fontFamily: "'Inter',sans-serif" }}>
         Tambah Kriteria
       </button>
       <div style={{ fontSize: 10.5, color: 'var(--muted)', lineHeight: 1.5 }}>
@@ -147,9 +147,9 @@ function CriteriaRow({ c, canEdit, onSaved, onDelete, deleting, numbered }) {
       <div style={{ padding: '8px 0', display: 'flex', flexDirection: 'column', gap: 6 }}>
         <input type="text" value={sub} onChange={e => setSub(e.target.value)} placeholder="Sub kategori (opsional)" style={{ ...inp, fontSize: 11.5 }} />
         <textarea value={desk} onChange={e => setDesk(e.target.value)} rows={2} style={{ ...inp, fontSize: 12, resize: 'vertical' }} autoFocus />
-        {err && <div style={{ fontSize: 10.5, color: '#E04545' }}>{err}</div>}
+        {err && <div style={{ fontSize: 10.5, color: '#DC2626' }}>{err}</div>}
         <div style={{ display: 'flex', gap: 6 }}>
-          <button onClick={save} disabled={saving} style={{ padding: '5px 10px', borderRadius: 6, border: 'none', background: '#22C97A', color: '#0C0F14', fontSize: 11, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}><Check size={12} /> Simpan</button>
+          <button onClick={save} disabled={saving} style={{ padding: '5px 10px', borderRadius: 6, border: 'none', background: '#16A34A', color: '#FFFFFF', fontSize: 11, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}><Check size={12} /> Simpan</button>
           <button onClick={cancel} disabled={saving} style={{ padding: '5px 10px', borderRadius: 6, border: '1px solid var(--border)', background: 'var(--bg3)', color: 'var(--muted2)', fontSize: 11, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}><X size={12} /> Batal</button>
         </div>
       </div>
@@ -168,7 +168,7 @@ function CriteriaRow({ c, canEdit, onSaved, onDelete, deleting, numbered }) {
         </button>
       )}
       {onDelete && (
-        <button onClick={onDelete} disabled={deleting} style={{ background: 'none', border: 'none', color: '#E04545', cursor: 'pointer', padding: 2, flexShrink: 0 }} title="Nonaktifkan">
+        <button onClick={onDelete} disabled={deleting} style={{ background: 'none', border: 'none', color: '#DC2626', cursor: 'pointer', padding: 2, flexShrink: 0 }} title="Nonaktifkan">
           <Trash2 size={13} />
         </button>
       )}
@@ -211,7 +211,7 @@ export default function CriteriaManage({ criteria = [], target_employees = [], c
     <AppLayout title="Kelola Kriteria KPI" subtitle="Kriteria Penilaian">
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
         <button onClick={() => router.visit('/kpi')}
-          style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--card)', color: 'var(--muted2)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}>
+          style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--card)', color: 'var(--muted2)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter',sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}>
           <ArrowLeft size={14} /> Kembali
         </button>
       </div>
@@ -219,7 +219,7 @@ export default function CriteriaManage({ criteria = [], target_employees = [], c
       <div className="kpi-criteria-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 16, alignItems: 'start' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
           <div style={{ ...card, padding: 16 }}>
-            <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 14, fontWeight: 700, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 8 }}><ShieldCheck size={14} /> 20 Kriteria Baku</div>
+            <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 14, fontWeight: 700, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 8 }}><ShieldCheck size={14} /> 20 Kriteria Baku</div>
             <div style={{ fontSize: 11, color: 'var(--muted)', marginBottom: 10 }}>
               Berlaku untuk semua karyawan, tidak bisa dihapus.{can_edit_text ? ' Teksnya bisa diedit lewat ikon pensil (khusus HR/super-admin).' : ''}
             </div>
@@ -238,7 +238,7 @@ export default function CriteriaManage({ criteria = [], target_employees = [], c
           </div>
 
           <div style={{ ...card, padding: 16 }}>
-            <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 14, fontWeight: 700, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 8 }}><UserCog size={14} /> Kriteria Khusus Karyawan</div>
+            <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 14, fontWeight: 700, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 8 }}><UserCog size={14} /> Kriteria Khusus Karyawan</div>
             <div style={{ fontSize: 11, color: 'var(--muted)', marginBottom: 10 }}>Hanya berlaku untuk karyawan yang bersangkutan.</div>
             {Object.keys(extraByEmployee).length === 0 && (
               <div style={{ padding: 20, textAlign: 'center', color: 'var(--muted)', fontSize: 12 }}>Belum ada kriteria tambahan.</div>
@@ -248,7 +248,7 @@ export default function CriteriaManage({ criteria = [], target_employees = [], c
                 <div style={{ fontSize: 11.5, fontWeight: 700, marginBottom: 6 }}>{nama}</div>
                 {items.map(c => (
                   <div key={c.id} style={{ padding: '7px 10px', borderRadius: 8, background: 'var(--bg3)', marginBottom: 6, display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-                    <span style={{ fontSize: 9.5, fontWeight: 700, padding: '2px 7px', borderRadius: 99, background: 'rgba(58,143,224,.12)', color: 'var(--blue)', flexShrink: 0, marginTop: 1 }}>{c.section}</span>
+                    <span style={{ fontSize: 9.5, fontWeight: 700, padding: '2px 7px', borderRadius: 99, background: 'rgba(37,99,235,.12)', color: 'var(--blue)', flexShrink: 0, marginTop: 1 }}>{c.section}</span>
                     <div style={{ flex: 1 }}>
                       <CriteriaRow c={c} canEdit={can_edit_text} onSaved={handleSaved} onDelete={() => setConfirmDelete(c)} deleting={deletingId === c.id} />
                     </div>

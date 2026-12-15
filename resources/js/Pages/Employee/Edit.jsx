@@ -68,7 +68,7 @@ function ComboBox({ value, onChange, options, placeholder, inputStyle }) {
         <div style={{
           position:'absolute', top:'calc(100% + 4px)', left:0, right:0,
           background:'var(--bg2)', border:'1px solid var(--border2)',
-          borderRadius:8, boxShadow:'0 8px 24px rgba(0,0,0,.25)',
+          borderRadius:8, boxShadow:'0 8px 24px rgba(15,23,42,.12)',
           zIndex:100, maxHeight:200, overflowY:'auto',
         }}>
           {/* Opsi custom kalau ketik nilai baru */}
@@ -78,10 +78,10 @@ function ComboBox({ value, onChange, options, placeholder, inputStyle }) {
               style={{
                 padding:'8px 12px', cursor:'pointer', fontSize:12.5,
                 color:'var(--accent)', borderBottom:'1px solid var(--border)',
-                background:'rgba(232,160,32,.06)',
+                background:'rgba(217,119,6,.06)',
               }}
-              onMouseEnter={e => e.currentTarget.style.background = 'rgba(232,160,32,.12)'}
-              onMouseLeave={e => e.currentTarget.style.background = 'rgba(232,160,32,.06)'}
+              onMouseEnter={e => e.currentTarget.style.background = 'rgba(217,119,6,.12)'}
+              onMouseLeave={e => e.currentTarget.style.background = 'rgba(217,119,6,.06)'}
             >
               <span style={{ display:'inline-flex', alignItems:'center', gap:6 }}><Plus size={12}/> Gunakan "<b>{search}</b>"</span>
             </div>
@@ -99,7 +99,7 @@ function ComboBox({ value, onChange, options, placeholder, inputStyle }) {
               onClick={() => select(opt)}
               style={{
                 padding:'8px 12px', cursor:'pointer', fontSize:12.5,
-                background: opt === value ? 'rgba(232,160,32,.1)' : 'transparent',
+                background: opt === value ? 'rgba(217,119,6,.1)' : 'transparent',
                 color: opt === value ? 'var(--accent)' : 'var(--text)',
                 fontWeight: opt === value ? 600 : 400,
               }}
@@ -147,11 +147,11 @@ function MultiSelect({ options, value, onChange, placeholder, inputStyle, disabl
         )}
       </div>
       {open && !disabled && (
-        <div style={{ position:'absolute', top:'calc(100% + 4px)', left:0, right:0, background:'var(--bg2)', border:'1px solid var(--border2)', borderRadius:8, boxShadow:'0 8px 24px rgba(0,0,0,.25)', zIndex:100, maxHeight:220, overflowY:'auto' }}>
+        <div style={{ position:'absolute', top:'calc(100% + 4px)', left:0, right:0, background:'var(--bg2)', border:'1px solid var(--border2)', borderRadius:8, boxShadow:'0 8px 24px rgba(15,23,42,.12)', zIndex:100, maxHeight:220, overflowY:'auto' }}>
           {rest.map(o => (
             <div key={o.value} onClick={() => { onChange([...value, o.value]); setSearch(''); }}
               style={{ padding:'8px 12px', cursor:'pointer', fontSize:12.5 }}
-              onMouseEnter={e => e.currentTarget.style.background = 'rgba(232,160,32,.1)'}
+              onMouseEnter={e => e.currentTarget.style.background = 'rgba(217,119,6,.1)'}
               onMouseLeave={e => e.currentTarget.style.background = ''}>
               {o.label}
             </div>
@@ -190,7 +190,7 @@ function TambahSpModal({ employeeId, onClose, onSaved }) {
   const inp = {
     background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
     borderRadius:8, padding:'8px 11px', fontSize:12.5,
-    fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
+    fontFamily:"'Inter',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
   };
   function submit(e) {
     e.preventDefault();
@@ -202,10 +202,10 @@ function TambahSpModal({ employeeId, onClose, onSaved }) {
     });
   }
   return (
-    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.75)',display:'flex',alignItems:'center',justifyContent:'center'}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(480px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(480px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)'}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,color:'#E04545',display:'flex',alignItems:'center',gap:8}}><TriangleAlert size={16}/> Tambah Surat Peringatan</div>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,color:'#DC2626',display:'flex',alignItems:'center',gap:8}}><TriangleAlert size={16}/> Tambah Surat Peringatan</div>
           <div onClick={onClose} style={{cursor:'pointer',fontSize:18,color:'var(--muted)',display:'flex'}}><X size={18}/></div>
         </div>
         <form onSubmit={submit}>
@@ -235,9 +235,9 @@ function TambahSpModal({ employeeId, onClose, onSaved }) {
           </div>
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
             <button type="button" onClick={onClose}
-              style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
+              style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
             <button type="submit" disabled={loading}
-              style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E04545,#A03030)',color:'#fff',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6}}>
+              style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#DC2626',color:'#fff',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?.7:1,display:'flex',alignItems:'center',gap:6}}>
               {loading?<><Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/> ...</>:<><TriangleAlert size={14}/> Simpan SP</>}
             </button>
           </div>
@@ -271,11 +271,11 @@ function SpSection({ employeeId, readOnly = false }) {
   }
 
   const SP_COLOR = {
-    SP1:      { bg:'rgba(232,160,32,.12)',  color:'var(--accent)' },
-    SP2:      { bg:'rgba(224,106,32,.12)', color:'#E06A20' },
-    SP3:      { bg:'rgba(224,69,69,.12)',  color:'#E04545' },
-    SKORSING: { bg:'rgba(155,89,182,.12)', color:'#9B59B6' },
-    PHK:      { bg:'rgba(224,69,69,.2)',   color:'#C00000' },
+    SP1:      { bg:'rgba(217,119,6,.12)',  color:'var(--accent)' },
+    SP2:      { bg:'rgba(234,88,12,.12)', color:'#EA580C' },
+    SP3:      { bg:'rgba(220,38,38,.12)',  color:'#DC2626' },
+    SKORSING: { bg:'rgba(124,58,237,.12)', color:'#7C3AED' },
+    PHK:      { bg:'rgba(220,38,38,.2)',   color:'#C00000' },
   };
 
   return (
@@ -283,11 +283,11 @@ function SpSection({ employeeId, readOnly = false }) {
       {showAdd && <TambahSpModal employeeId={employeeId} onClose={()=>setShowAdd(false)} onSaved={load} />}
       <div style={{marginBottom:24}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:14,paddingBottom:8,borderBottom:'1px solid var(--border)'}}>
-          <div style={{fontSize:12,fontWeight:600,color:'#E04545',textTransform:'uppercase',letterSpacing:'.08em',display:'flex',alignItems:'center',gap:6}}>
+          <div style={{fontSize:12,fontWeight:600,color:'#DC2626',textTransform:'uppercase',letterSpacing:'.08em',display:'flex',alignItems:'center',gap:6}}>
             <TriangleAlert size={14}/> Surat Peringatan (SP)
           </div>
           {!readOnly && <button type="button" onClick={()=>setShowAdd(true)}
-            style={{padding:'5px 12px',borderRadius:7,border:'1px solid rgba(224,69,69,.3)',background:'rgba(224,69,69,.08)',color:'#E04545',fontSize:11.5,fontWeight:600,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}>
+            style={{padding:'5px 12px',borderRadius:7,border:'1px solid rgba(220,38,38,.3)',background:'rgba(220,38,38,.08)',color:'#DC2626',fontSize:11.5,fontWeight:600,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}>
             <Plus size={13}/> Tambah SP
           </button>}
         </div>
@@ -312,7 +312,7 @@ function SpSection({ employeeId, readOnly = false }) {
                       <span style={{fontSize:12,fontWeight:600,color:'var(--text)'}}>{sp.tanggal_sp}</span>
                     </div>
                     {!readOnly && <button type="button" onClick={()=>hapusSp(sp.id)}
-                      style={{padding:'2px 8px',borderRadius:5,fontSize:11,background:'rgba(224,69,69,.1)',color:'#E04545',border:'1px solid rgba(224,69,69,.2)',cursor:'pointer',fontFamily:"'Outfit',sans-serif",flexShrink:0,display:'flex',alignItems:'center'}}>
+                      style={{padding:'2px 8px',borderRadius:5,fontSize:11,background:'rgba(220,38,38,.1)',color:'#DC2626',border:'1px solid rgba(220,38,38,.2)',cursor:'pointer',fontFamily:"'Inter',sans-serif",flexShrink:0,display:'flex',alignItems:'center'}}>
                       <Trash2 size={13}/>
                     </button>}
                   </div>
@@ -344,11 +344,11 @@ function HistoryKeluarSection({ employeeId }) {
   useEffect(() => { load(); }, [employeeId]);
 
   const ALASAN_COLOR = {
-    'RESIGN':         { bg:'rgba(58,143,224,.1)',  color:'var(--blue)' },
-    'PHK':            { bg:'rgba(224,69,69,.1)',   color:'#E04545' },
-    'KONTRAK HABIS':  { bg:'rgba(232,160,32,.1)',  color:'var(--accent)' },
+    'RESIGN':         { bg:'rgba(37,99,235,.1)',  color:'var(--blue)' },
+    'PHK':            { bg:'rgba(220,38,38,.1)',   color:'#DC2626' },
+    'KONTRAK HABIS':  { bg:'rgba(217,119,6,.1)',  color:'var(--accent)' },
     'MENINGGAL DUNIA':{ bg:'rgba(128,128,128,.1)', color:'var(--muted2)' },
-    'MUTASI':         { bg:'rgba(34,201,122,.1)',  color:'var(--green)' },
+    'MUTASI':         { bg:'rgba(22,163,74,.1)',  color:'var(--green)' },
     'LAINNYA':        { bg:'rgba(128,128,128,.1)', color:'var(--muted2)' },
   };
 
@@ -402,9 +402,9 @@ function RiwayatPerpindahanSection({ employeeId }) {
   }, [employeeId]);
 
   const STATUS_COLOR = {
-    pending:  { bg:'rgba(232,160,32,.12)', color:'var(--accent)', label:'Menunggu' },
-    approved: { bg:'rgba(34,201,122,.12)', color:'#22C97A',       label:'Disetujui' },
-    rejected: { bg:'rgba(224,69,69,.12)',  color:'#E04545',       label:'Ditolak' },
+    pending:  { bg:'rgba(217,119,6,.12)', color:'var(--accent)', label:'Menunggu' },
+    approved: { bg:'rgba(22,163,74,.12)', color:'#16A34A',       label:'Disetujui' },
+    rejected: { bg:'rgba(220,38,38,.12)',  color:'#DC2626',       label:'Ditolak' },
   };
 
   return (
@@ -433,7 +433,7 @@ function RiwayatPerpindahanSection({ employeeId }) {
                 </div>
                 {log.catatan && <div style={{fontSize:12,color:'var(--muted2)',lineHeight:1.5}}>{log.catatan}</div>}
                 {log.catatan_approval && (
-                  <div style={{fontSize:11.5,marginTop:4,fontStyle:'italic',color:log.status==='approved'?'#22C97A':'#E04545'}}>Catatan approval: {log.catatan_approval}</div>
+                  <div style={{fontSize:11.5,marginTop:4,fontStyle:'italic',color:log.status==='approved'?'#16A34A':'#DC2626'}}>Catatan approval: {log.catatan_approval}</div>
                 )}
                 <div style={{fontSize:10.5,color:'var(--muted)',marginTop:6}}>
                   Diajukan oleh: {log.requested_by} · {log.created_at}
@@ -586,7 +586,7 @@ export default function EmployeeEdit({ employee, positions = [], departments = [
   const inputStyle = {
     background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
     borderRadius:8, padding:'9px 12px', fontSize:13,
-    fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%', transition:'border .18s',
+    fontFamily:"'Inter',sans-serif", outline:'none', width:'100%', transition:'border .18s',
   };
   const selectStyle = { ...inputStyle, cursor:'pointer' };
 
@@ -603,18 +603,18 @@ export default function EmployeeEdit({ employee, positions = [], departments = [
             color:'var(--muted2)', fontSize:12.5, textDecoration:'none',
           }}><ArrowLeft size={14} style={{verticalAlign:-2}}/> Kembali</Link>
           <div>
-            <div style={{ fontFamily:'Syne,sans-serif', fontSize:16, fontWeight:700 }}>{employee.nama_lengkap}</div>
+            <div style={{ fontFamily:'Inter,sans-serif', fontSize:16, fontWeight:700 }}>{employee.nama_lengkap}</div>
             <div style={{ fontSize:11.5, color:'var(--muted)' }}>{employee.id_badge}</div>
           </div>
           {isDirty && (
-            <div style={{ marginLeft:'auto', fontSize:11.5, color:'var(--accent)', background:'rgba(232,160,32,.12)', padding:'4px 10px', borderRadius:6, display:'flex', alignItems:'center', gap:6 }}>
+            <div style={{ marginLeft:'auto', fontSize:11.5, color:'var(--accent)', background:'rgba(217,119,6,.12)', padding:'4px 10px', borderRadius:6, display:'flex', alignItems:'center', gap:6 }}>
               <TriangleAlert size={13}/> Ada perubahan belum disimpan
             </div>
           )}
         </div>
 
         {employee.status === 'NONAKTIF' && (
-          <div style={{ marginBottom:16, padding:'10px 14px', borderRadius:8, fontSize:12, background:'rgba(224,69,69,.08)', border:'1px solid rgba(224,69,69,.25)', color:'#E04545', display:'flex', alignItems:'center', gap:8 }}>
+          <div style={{ marginBottom:16, padding:'10px 14px', borderRadius:8, fontSize:12, background:'rgba(220,38,38,.08)', border:'1px solid rgba(220,38,38,.25)', color:'#DC2626', display:'flex', alignItems:'center', gap:8 }}>
             <TriangleAlert size={14}/>
             <span>
               Karyawan ini sudah <b>terminated</b>
@@ -633,7 +633,7 @@ export default function EmployeeEdit({ employee, positions = [], departments = [
             <Section title={<span style={{display:'flex',alignItems:'center',gap:6}}><ClipboardList size={13}/> Data Pribadi</span>}>
               {!isHo && (
                 <Field label="ID Badge">
-                  <input style={{...inputStyle, borderColor:badgeWarning?'#E04545':'var(--border)'}}
+                  <input style={{...inputStyle, borderColor:badgeWarning?'#DC2626':'var(--border)'}}
                     value={data.id_badge}
                     onChange={e=>{ setData('id_badge',e.target.value); setBadgeWarning(''); }}
                     onBlur={e=>{
@@ -645,7 +645,7 @@ export default function EmployeeEdit({ employee, positions = [], departments = [
                         .catch(()=>setBadgeWarning(''));
                     }}
                   />
-                  {badgeWarning && <div style={{fontSize:11,color:'#E04545',marginTop:4}}>{badgeWarning}</div>}
+                  {badgeWarning && <div style={{fontSize:11,color:'#DC2626',marginTop:4}}>{badgeWarning}</div>}
                 </Field>
               )}
               <Field label="Nama Lengkap">
@@ -675,8 +675,8 @@ export default function EmployeeEdit({ employee, positions = [], departments = [
                     {employee.umur >= 53 && (
                       <span style={{
                         fontSize:11, fontWeight:700, padding:'2px 8px', borderRadius:99,
-                        background: employee.umur >= 56 ? 'rgba(224,69,69,.15)' : 'rgba(232,160,32,.15)',
-                        color: employee.umur >= 56 ? '#E04545' : 'var(--accent)',
+                        background: employee.umur >= 56 ? 'rgba(220,38,38,.15)' : 'rgba(217,119,6,.15)',
+                        color: employee.umur >= 56 ? '#DC2626' : 'var(--accent)',
                       }}>
                         {employee.umur >= 56 ? <span style={{display:'inline-flex',alignItems:'center',gap:4}}><TriangleAlert size={11}/>Sudah memasuki usia pensiun</span> : <span style={{display:'inline-flex',alignItems:'center',gap:4}}><TriangleAlert size={11}/>{56 - employee.umur} thn lagi masuk umur pensiun</span>}
                       </span>
@@ -971,11 +971,11 @@ export default function EmployeeEdit({ employee, positions = [], departments = [
               }}>{readOnly ? 'Kembali' : 'Batal'}</Link>
               {!readOnly && <button type="submit" disabled={processing} style={{
                 padding:'10px 28px', borderRadius:8, border:'none',
-                background:'linear-gradient(135deg,#E8A020,#A06010)',
-                color:'#0C0F14', fontSize:13, fontWeight:700,
+                background:'#B45309',
+                color:'#FFFFFF', fontSize:13, fontWeight:700,
                 cursor:processing?'not-allowed':'pointer',
                 opacity:processing?0.7:1,
-                fontFamily:"'Outfit',sans-serif",
+                fontFamily:"'Inter',sans-serif",
               }}>
                 {processing ? <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/>Menyimpan...</span> : <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Save size={14}/>Simpan Perubahan</span>}
               </button>}

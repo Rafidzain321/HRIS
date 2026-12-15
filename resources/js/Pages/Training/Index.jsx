@@ -10,10 +10,10 @@ import {
 } from 'lucide-react';
 
 const STATUS_CONFIG = {
-  expired:  { label:'Expired',      bg:'rgba(224,69,69,.12)',   color:'#E04545' },
-  warning:  { label:'< 30 Hari',    bg:'rgba(232,160,32,.12)',  color:'var(--accent)' },
-  valid:    { label:'Valid',         bg:'rgba(34,201,122,.12)',  color:'#22C97A' },
-  lifetime: { label:'Seumur Hidup', bg:'rgba(58,143,224,.12)',  color:'var(--blue)' },
+  expired:  { label:'Expired',      bg:'rgba(220,38,38,.12)',   color:'#DC2626' },
+  warning:  { label:'< 30 Hari',    bg:'rgba(217,119,6,.12)',  color:'var(--accent)' },
+  valid:    { label:'Valid',         bg:'rgba(22,163,74,.12)',  color:'#16A34A' },
+  lifetime: { label:'Seumur Hidup', bg:'rgba(37,99,235,.12)',  color:'var(--blue)' },
   no_date:  { label:'Tgl Kosong',   bg:'rgba(128,128,128,.12)', color:'var(--muted2)' },
 };
 
@@ -45,7 +45,7 @@ function EditTrainingModal({ training, types, onClose, onSaved }) {
   const inp = {
     background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
     borderRadius:8, padding:'8px 11px', fontSize:12.5,
-    fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
+    fontFamily:"'Inter',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
   };
 
   function submit(e) {
@@ -64,16 +64,16 @@ function EditTrainingModal({ training, types, onClose, onSaved }) {
   }
 
   return (
-    <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(500px,calc(100vw - 24px))',maxHeight:'90vh',overflow:'auto',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(500px,calc(100vw - 24px))',maxHeight:'90vh',overflow:'auto',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 20px',borderBottom:'1px solid var(--border)',position:'sticky',top:0,background:'var(--bg2)',zIndex:1}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:14,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Pencil size={15}/> Edit Training — {training.nama_lengkap}</div>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:14,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Pencil size={15}/> Edit Training — {training.nama_lengkap}</div>
           <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={17}/></div>
         </div>
         <form onSubmit={submit}>
           <div style={{padding:'16px 20px',display:'flex',flexDirection:'column',gap:12}}>
-            {error && <div style={{background:'rgba(224,69,69,.1)',border:'1px solid rgba(224,69,69,.2)',borderRadius:8,padding:'8px 12px',fontSize:12,color:'#E04545',display:'flex',alignItems:'center',gap:6}}><TriangleAlert size={14}/> {error}</div>}
+            {error && <div style={{background:'rgba(220,38,38,.1)',border:'1px solid rgba(220,38,38,.2)',borderRadius:8,padding:'8px 12px',fontSize:12,color:'#DC2626',display:'flex',alignItems:'center',gap:6}}><TriangleAlert size={14}/> {error}</div>}
 
             {/* Jenis training - readonly */}
             <div>
@@ -139,11 +139,11 @@ function EditTrainingModal({ training, types, onClose, onSaved }) {
 
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
             <button type="button" onClick={onClose}
-              style={{padding:'8px 16px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+              style={{padding:'8px 16px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
               Batal
             </button>
             <button type="submit" disabled={loading}
-              style={{padding:'8px 20px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?.7:1,display:'inline-flex',alignItems:'center',gap:6}}>
+              style={{padding:'8px 20px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?.7:1,display:'inline-flex',alignItems:'center',gap:6}}>
               {loading ? <Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/> : <Save size={14}/>} {loading ? '...' : 'Simpan'}
             </button>
           </div>
@@ -166,7 +166,7 @@ function TrainingTypeModal({ mode, item, onClose }) {
   const inp = {
     background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
     borderRadius:8, padding:'8px 11px', fontSize:12.5,
-    fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
+    fontFamily:"'Inter',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
   };
   function submit(e) {
     e.preventDefault();
@@ -180,19 +180,19 @@ function TrainingTypeModal({ mode, item, onClose }) {
     });
   }
   return (
-    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(420px,calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(420px,calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)'}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}>{mode==='add'?<><Plus size={16}/> Tambah Jenis Training</>:<><Pencil size={15}/> Edit Jenis Training</>}</div>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}>{mode==='add'?<><Plus size={16}/> Tambah Jenis Training</>:<><Pencil size={15}/> Edit Jenis Training</>}</div>
           <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
         </div>
         <form onSubmit={submit}>
           <div style={{padding:'18px 20px',display:'flex',flexDirection:'column',gap:13}}>
-            {error&&<div style={{background:'rgba(224,69,69,.1)',border:'1px solid rgba(224,69,69,.2)',borderRadius:8,padding:'8px 12px',fontSize:12,color:'#E04545',display:'flex',alignItems:'center',gap:6}}><TriangleAlert size={14}/> {error}</div>}
+            {error&&<div style={{background:'rgba(220,38,38,.1)',border:'1px solid rgba(220,38,38,.2)',borderRadius:8,padding:'8px 12px',fontSize:12,color:'#DC2626',display:'flex',alignItems:'center',gap:6}}><TriangleAlert size={14}/> {error}</div>}
             <div>
               <label style={{fontSize:10.5,color:'var(--muted)',marginBottom:4,display:'block'}}>Nama Training *</label>
-              <input type="text" style={{...inp,borderColor:error?'#E04545':'var(--border)'}}
+              <input type="text" style={{...inp,borderColor:error?'#DC2626':'var(--border)'}}
                 value={form.nama} onChange={e=>setForm(p=>({...p,nama:e.target.value}))}
                 placeholder="cth: SWP Hot Work" autoFocus />
             </div>
@@ -205,15 +205,15 @@ function TrainingTypeModal({ mode, item, onClose }) {
             </div>
             <div style={{display:'flex',alignItems:'center',gap:10}}>
               <div onClick={()=>setForm(p=>({...p,has_nilai:!p.has_nilai}))}
-                style={{width:40,height:22,borderRadius:11,background:form.has_nilai?'#22C97A':'var(--bg3)',border:'1px solid var(--border)',position:'relative',cursor:'pointer',transition:'background .2s'}}>
-                <div style={{position:'absolute',top:2,left:form.has_nilai?20:2,width:16,height:16,borderRadius:'50%',background:'#fff',boxShadow:'0 1px 3px rgba(0,0,0,.3)',transition:'left .2s'}}/>
+                style={{width:40,height:22,borderRadius:11,background:form.has_nilai?'#16A34A':'var(--bg3)',border:'1px solid var(--border)',position:'relative',cursor:'pointer',transition:'background .2s'}}>
+                <div style={{position:'absolute',top:2,left:form.has_nilai?20:2,width:16,height:16,borderRadius:'50%',background:'#fff',boxShadow:'0 1px 3px rgba(15,23,42,.12)',transition:'left .2s'}}/>
               </div>
               <label style={{fontSize:12.5,cursor:'pointer'}} onClick={()=>setForm(p=>({...p,has_nilai:!p.has_nilai}))}>Ada nilai / post test</label>
             </div>
           </div>
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
-            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loading?.7:1,display:'inline-flex',alignItems:'center',gap:6}}>
+            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+            <button type="submit" disabled={loading} style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:loading?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:loading?.7:1,display:'inline-flex',alignItems:'center',gap:6}}>
               {loading ? <><Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/> ...</> : mode==='add' ? <><Plus size={14}/> Tambah</> : <><Save size={14}/> Simpan</>}
             </button>
           </div>
@@ -248,9 +248,9 @@ export default function TrainingIndex({ trainings=[], types=[], filters={}, stat
   }
 
   const statCards = [
-    { label:'Expired',      val: stats.expiredCount  || 0, color:'#E04545',        key:'expired'  },
+    { label:'Expired',      val: stats.expiredCount  || 0, color:'#DC2626',        key:'expired'  },
     { label:'< 30 Hari',    val: stats.warningCount  || 0, color:'var(--accent)',   key:'warning'  },
-    { label:'Valid',        val: stats.validCount    || 0, color:'#22C97A',         key:'valid'    },
+    { label:'Valid',        val: stats.validCount    || 0, color:'#16A34A',         key:'valid'    },
     { label:'Seumur Hidup', val: stats.lifetimeCount || 0, color:'var(--blue)',     key:'lifetime' },
     { label:'Tgl Kosong',   val: stats.noDeteCount   || 0, color:'var(--muted2)',   key:'no_date'  },
   ];
@@ -307,13 +307,13 @@ export default function TrainingIndex({ trainings=[], types=[], filters={}, stat
               padding:'8px 18px',borderRadius:8,cursor:'pointer',
               fontSize:13,fontWeight:600,transition:'all .15s',
               display:'flex',alignItems:'center',gap:8,
-              background:mainTab===t.key?'linear-gradient(135deg,#E8A020,#A06010)':'var(--card)',
-              color:mainTab===t.key?'#0C0F14':'var(--muted)',
+              background:mainTab===t.key?'#B45309':'var(--card)',
+              color:mainTab===t.key?'#FFFFFF':'var(--muted)',
               border:`1px solid ${mainTab===t.key?'transparent':'var(--border)'}`,
             }}>
             <t.icon size={14}/> {t.label}
             {t.count!==undefined&&(
-              <span style={{background:mainTab===t.key?'rgba(0,0,0,.2)':'var(--bg3)',color:mainTab===t.key?'#0C0F14':'var(--muted2)',fontSize:10.5,fontWeight:700,padding:'1px 7px',borderRadius:99}}>
+              <span style={{background:mainTab===t.key?'rgba(0,0,0,.2)':'var(--bg3)',color:mainTab===t.key?'#FFFFFF':'var(--muted2)',fontSize:10.5,fontWeight:700,padding:'1px 7px',borderRadius:99}}>
                 {t.count}
               </span>
             )}
@@ -332,11 +332,11 @@ export default function TrainingIndex({ trainings=[], types=[], filters={}, stat
               style={{
                 borderRadius:10, padding:'14px 16px', textAlign:'center',
                 cursor:'pointer', transition:'all .15s',
-                background: isActive ? `rgba(${s.color==='#E04545'?'224,69,69':s.color==='var(--accent)'?'232,160,32':s.color==='#22C97A'?'34,201,122':s.color==='var(--muted2)'?'128,128,128':'58,143,224'},.1)` : 'var(--card)',
+                background: isActive ? `rgba(${s.color==='#DC2626'?'220,38,38':s.color==='var(--accent)'?'217,119,6':s.color==='#16A34A'?'22,163,74':s.color==='var(--muted2)'?'128,128,128':'37,99,235'},.1)` : 'var(--card)',
                 border: `1px solid ${isActive ? s.color : 'var(--border)'}`,
                 boxShadow: isActive ? `0 0 0 1px ${s.color}` : 'none',
               }}>
-              <div style={{ fontFamily:'Syne,sans-serif', fontSize:28, fontWeight:700, color:s.color }}>{s.val}</div>
+              <div style={{ fontFamily:'Inter,sans-serif', fontSize:28, fontWeight:700, color:s.color }}>{s.val}</div>
               <div style={{ fontSize:10.5, color:isActive?s.color:'var(--muted)', marginTop:3, fontWeight:isActive?600:400 }}>{s.label}</div>
               {isActive && <div style={{ width:20, height:3, borderRadius:99, background:s.color, margin:'5px auto 0' }}/>}
             </div>
@@ -347,13 +347,13 @@ export default function TrainingIndex({ trainings=[], types=[], filters={}, stat
       {/* Filter by Training Type */}
       <div style={{ display:'flex', gap:8, marginBottom:16, flexWrap:'wrap' }}>
         <div onClick={()=>{ setTypeFilter(''); doFilter(search,'',statusFilter); }}
-          style={{ padding:'6px 14px', borderRadius:7, cursor:'pointer', fontSize:12, fontWeight:600, transition:'all .15s', background:typeFilter===''?'linear-gradient(135deg,#E8A020,#A06010)':'var(--card)', color:typeFilter===''?'#0C0F14':'var(--muted)', border:`1px solid ${typeFilter===''?'transparent':'var(--border)'}` }}>
+          style={{ padding:'6px 14px', borderRadius:7, cursor:'pointer', fontSize:12, fontWeight:600, transition:'all .15s', background:typeFilter===''?'#B45309':'var(--card)', color:typeFilter===''?'#FFFFFF':'var(--muted)', border:`1px solid ${typeFilter===''?'transparent':'var(--border)'}` }}>
           Semua ({trainings.length})
         </div>
         {types.map((t,i) => (
           <div key={i}
             onClick={()=>{ setTypeFilter(String(t.id)); doFilter(search, String(t.id), statusFilter); }}
-            style={{ padding:'6px 14px', borderRadius:7, cursor:'pointer', fontSize:12, fontWeight:600, transition:'all .15s', background:typeFilter===String(t.id)?'linear-gradient(135deg,#E8A020,#A06010)':'var(--card)', color:typeFilter===String(t.id)?'#0C0F14':'var(--muted)', border:`1px solid ${typeFilter===String(t.id)?'transparent':'var(--border)'}` }}>
+            style={{ padding:'6px 14px', borderRadius:7, cursor:'pointer', fontSize:12, fontWeight:600, transition:'all .15s', background:typeFilter===String(t.id)?'#B45309':'var(--card)', color:typeFilter===String(t.id)?'#FFFFFF':'var(--muted)', border:`1px solid ${typeFilter===String(t.id)?'transparent':'var(--border)'}` }}>
             {t.nama}
             <span style={{ marginLeft:5, fontSize:10.5, opacity:.75 }}>({t.trainings_count})</span>
           </div>
@@ -367,7 +367,7 @@ export default function TrainingIndex({ trainings=[], types=[], filters={}, stat
             <div style={{ fontSize:11.5, color:'var(--muted)' }}>{trainings.length} record</div>
             {!isViewer && (
               <button onClick={()=>setShowImport(true)}
-                style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(34,201,122,.3)',background:'rgba(34,201,122,.08)',color:'var(--green)',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'inline-flex',alignItems:'center',gap:6}}>
+                style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(22,163,74,.3)',background:'rgba(22,163,74,.08)',color:'var(--green)',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'inline-flex',alignItems:'center',gap:6}}>
                 <Upload size={14}/> Import
               </button>
             )}
@@ -407,13 +407,13 @@ export default function TrainingIndex({ trainings=[], types=[], filters={}, stat
             <tbody>
               {trainings.map((t,i) => (
                 <tr key={i}
-                  onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(232,160,32,.04)')}
+                  onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(217,119,6,.04)')}
                   onMouseLeave={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='')}>
                   <td style={{ fontFamily:'monospace', fontSize:11, color:'var(--accent)', paddingLeft:16 }}>{t.no_ktp || '—'}</td>
                   <td style={{ fontWeight:500 }}>{t.nama_lengkap}</td>
                   <td style={{ fontSize:11.5, color:'var(--muted2)' }}>{t.jabatan}</td>
                   <td>
-                    <span style={{ background:'rgba(232,160,32,.08)', color:'var(--accent)', padding:'2px 8px', borderRadius:6, fontSize:11, fontWeight:600 }}>
+                    <span style={{ background:'rgba(217,119,6,.08)', color:'var(--accent)', padding:'2px 8px', borderRadius:6, fontSize:11, fontWeight:600 }}>
                       {t.jenis}
                     </span>
                   </td>
@@ -421,12 +421,12 @@ export default function TrainingIndex({ trainings=[], types=[], filters={}, stat
                   <td style={{ fontSize:11.5, color:'var(--muted2)' }}>{t.nama_trainer || '—'}</td>
                   <td style={{ textAlign:'center' }}>
                     {t.nilai
-                      ? <span style={{ background:'rgba(58,143,224,.1)', color:'var(--blue)', padding:'2px 8px', borderRadius:99, fontSize:11.5, fontWeight:700 }}>{t.nilai}</span>
+                      ? <span style={{ background:'rgba(37,99,235,.1)', color:'var(--blue)', padding:'2px 8px', borderRadius:99, fontSize:11.5, fontWeight:700 }}>{t.nilai}</span>
                       : <span style={{ color:'var(--muted)' }}>—</span>}
                   </td>
                   <td style={{ textAlign:'center' }}>
                     {t.status
-                      ? <span style={{ background:t.status==='PASS'?'rgba(34,201,122,.1)':'rgba(224,69,69,.1)', color:t.status==='PASS'?'#22C97A':'#E04545', padding:'2px 8px', borderRadius:99, fontSize:11, fontWeight:600 }}>{t.status}</span>
+                      ? <span style={{ background:t.status==='PASS'?'rgba(22,163,74,.1)':'rgba(220,38,38,.1)', color:t.status==='PASS'?'#16A34A':'#DC2626', padding:'2px 8px', borderRadius:99, fontSize:11, fontWeight:600 }}>{t.status}</span>
                       : <span style={{ color:'var(--muted)' }}>—</span>}
                   </td>
                   <td style={{ textAlign:'center', fontSize:11, color:'var(--muted2)', whiteSpace:'nowrap' }}>
@@ -438,7 +438,7 @@ export default function TrainingIndex({ trainings=[], types=[], filters={}, stat
                       : t.status_expired === 'no_date'
                       ? <span style={{ fontSize:11, color:'var(--muted)' }}>—</span>
                       : t.sisa_hari !== null
-                        ? <span style={{ fontSize:11, fontWeight:600, color: t.sisa_hari < 0 ? '#E04545' : t.sisa_hari <= 30 ? 'var(--accent)' : '#22C97A' }}>
+                        ? <span style={{ fontSize:11, fontWeight:600, color: t.sisa_hari < 0 ? '#DC2626' : t.sisa_hari <= 30 ? 'var(--accent)' : '#16A34A' }}>
                             {t.sisa_hari < 0 ? `${Math.abs(t.sisa_hari)}hr lalu` : `${t.sisa_hari}hr`}
                           </span>
                         : <span style={{ color:'var(--muted)' }}>—</span>}
@@ -449,7 +449,7 @@ export default function TrainingIndex({ trainings=[], types=[], filters={}, stat
                   <td style={{textAlign:'center'}}>
                     {!isViewer && (
                       <a href={`/employees/${t.employee_id}/edit`}
-                        style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(232,160,32,.12)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.25)',textDecoration:'none',display:'inline-flex',alignItems:'center',gap:5}}>
+                        style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(217,119,6,.12)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.25)',textDecoration:'none',display:'inline-flex',alignItems:'center',gap:5}}>
                         <Pencil size={12}/> Edit
                       </a>
                     )}
@@ -471,7 +471,7 @@ export default function TrainingIndex({ trainings=[], types=[], filters={}, stat
             <div className="panel-title" style={{display:'flex',alignItems:'center',gap:8}}><Settings size={14}/> Jenis Training</div>
             {!isViewer && (
               <button onClick={()=>setTrainingTypeModal({mode:'add'})}
-                style={{padding:'6px 14px',borderRadius:7,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'inline-flex',alignItems:'center',gap:6}}>
+                style={{padding:'6px 14px',borderRadius:7,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'inline-flex',alignItems:'center',gap:6}}>
                 <Plus size={14}/> Tambah Jenis
               </button>
             )}
@@ -490,26 +490,26 @@ export default function TrainingIndex({ trainings=[], types=[], filters={}, stat
               <tbody>
                 {types.map((t,i)=>(
                   <tr key={i}
-                    onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(232,160,32,.04)')}
+                    onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(217,119,6,.04)')}
                     onMouseLeave={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='')}>
                     <td style={{fontWeight:500}}>{t.nama}</td>
                     <td style={{textAlign:'center'}}>
-                      <span style={{background:t.masa_berlaku_tahun?'rgba(232,160,32,.1)':'rgba(58,143,224,.1)',color:t.masa_berlaku_tahun?'var(--accent)':'var(--blue)',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>
+                      <span style={{background:t.masa_berlaku_tahun?'rgba(217,119,6,.1)':'rgba(37,99,235,.1)',color:t.masa_berlaku_tahun?'var(--accent)':'var(--blue)',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>
                         {t.masa_berlaku_tahun?`${t.masa_berlaku_tahun} Tahun`:'∞ Seumur Hidup'}
                       </span>
                     </td>
-                    <td style={{textAlign:'center',fontSize:13}}>{t.has_nilai?<Check size={14} color="#22C97A"/>:'—'}</td>
+                    <td style={{textAlign:'center',fontSize:13}}>{t.has_nilai?<Check size={14} color="#16A34A"/>:'—'}</td>
                     <td style={{textAlign:'center'}}>
-                      <span style={{background:'rgba(58,143,224,.1)',color:'var(--blue)',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{t.trainings_count} karyawan</span>
+                      <span style={{background:'rgba(37,99,235,.1)',color:'var(--blue)',padding:'2px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{t.trainings_count} karyawan</span>
                     </td>
                     {!isViewer && (
                       <td>
                         <div style={{display:'flex',gap:5,justifyContent:'center'}}>
                           <button onClick={()=>setTrainingTypeModal({mode:'edit',item:t})}
-                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(232,160,32,.12)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'inline-flex',alignItems:'center'}}><Pencil size={12}/></button>
+                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(217,119,6,.12)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'inline-flex',alignItems:'center'}}><Pencil size={12}/></button>
                           <button disabled={t.trainings_count>0}
                             onClick={()=>{ if(t.trainings_count>0) return; handleDeleteType(t); }}
-                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:t.trainings_count>0?'rgba(128,128,128,.08)':'rgba(224,69,69,.1)',color:t.trainings_count>0?'var(--muted)':'#E04545',border:`1px solid ${t.trainings_count>0?'var(--border)':'rgba(224,69,69,.2)'}`,cursor:t.trainings_count>0?'not-allowed':'pointer',fontFamily:"'Outfit',sans-serif",opacity:t.trainings_count>0?.5:1,display:'inline-flex',alignItems:'center'}}><Trash2 size={12}/></button>
+                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:t.trainings_count>0?'rgba(128,128,128,.08)':'rgba(220,38,38,.1)',color:t.trainings_count>0?'var(--muted)':'#DC2626',border:`1px solid ${t.trainings_count>0?'var(--border)':'rgba(220,38,38,.2)'}`,cursor:t.trainings_count>0?'not-allowed':'pointer',fontFamily:"'Inter',sans-serif",opacity:t.trainings_count>0?.5:1,display:'inline-flex',alignItems:'center'}}><Trash2 size={12}/></button>
                         </div>
                       </td>
                     )}

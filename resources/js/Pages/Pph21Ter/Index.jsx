@@ -13,7 +13,7 @@ const card = { background: 'var(--card)', border: '1px solid var(--border)', bor
 const inp = {
   background: 'var(--bg3)', border: '1px solid var(--border)', color: 'var(--text)',
   borderRadius: 7, padding: '6px 9px', fontSize: 12.5,
-  fontFamily: "'Outfit',sans-serif", outline: 'none', boxSizing: 'border-box',
+  fontFamily: "'Inter',sans-serif", outline: 'none', boxSizing: 'border-box',
 };
 
 const KATEGORI_LABEL = {
@@ -87,15 +87,15 @@ function BracketRow({ bracket, canEdit, onSaved, onDeleted }) {
         <td style={{ padding: '7px 10px', textAlign: 'center', width: 90 }}>
           <div style={{ display: 'flex', gap: 4, justifyContent: 'center' }}>
             {saving ? <Loader2 size={13} style={{ animation: 'spin .8s linear infinite', color: 'var(--muted)' }} /> : dirty && (
-              <button onClick={save} title="Simpan" style={{ padding: 4, borderRadius: 6, border: '1px solid rgba(58,143,224,.3)', background: 'rgba(58,143,224,.1)', color: 'var(--blue)', cursor: 'pointer', display: 'flex' }}><Save size={12} /></button>
+              <button onClick={save} title="Simpan" style={{ padding: 4, borderRadius: 6, border: '1px solid rgba(37,99,235,.3)', background: 'rgba(37,99,235,.1)', color: 'var(--blue)', cursor: 'pointer', display: 'flex' }}><Save size={12} /></button>
             )}
             {!isInfinite && (
-              <button onClick={del} title="Hapus" style={{ padding: 4, borderRadius: 6, border: '1px solid rgba(224,69,69,.2)', background: 'rgba(224,69,69,.08)', color: '#E04545', cursor: 'pointer', display: 'flex' }}><Trash2 size={12} /></button>
+              <button onClick={del} title="Hapus" style={{ padding: 4, borderRadius: 6, border: '1px solid rgba(220,38,38,.2)', background: 'rgba(220,38,38,.08)', color: '#DC2626', cursor: 'pointer', display: 'flex' }}><Trash2 size={12} /></button>
             )}
           </div>
         </td>
       )}
-      {error && <td colSpan={4} style={{ color: '#E04545', fontSize: 10.5, padding: '0 10px 6px' }}>{error}</td>}
+      {error && <td colSpan={4} style={{ color: '#DC2626', fontSize: 10.5, padding: '0 10px 6px' }}>{error}</td>}
     </tr>
   );
 }
@@ -141,11 +141,11 @@ function AddRow({ kategori, onAdded }) {
         </div>
       </td>
       <td style={{ padding: '7px 10px', textAlign: 'center' }}>
-        <button onClick={submit} disabled={saving} type="button" style={{ padding: '4px 10px', borderRadius: 6, border: 'none', background: 'linear-gradient(135deg,#E8A020,#A06010)', color: '#0C0F14', fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: "'Outfit',sans-serif" }}>
+        <button onClick={submit} disabled={saving} type="button" style={{ padding: '4px 10px', borderRadius: 6, border: 'none', background: '#B45309', color: '#FFFFFF', fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: "'Inter',sans-serif" }}>
           {saving ? '...' : 'Tambah'}
         </button>
       </td>
-      {error && <td colSpan={4} style={{ color: '#E04545', fontSize: 10.5, padding: '0 10px 6px' }}>{error}</td>}
+      {error && <td colSpan={4} style={{ color: '#DC2626', fontSize: 10.5, padding: '0 10px 6px' }}>{error}</td>}
     </tr>
   );
 }
@@ -165,13 +165,13 @@ export default function Pph21TerIndex({ brackets = {} }) {
       </Link>
 
       <div style={{ marginBottom: 18 }}>
-        <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 20, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 20, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
           <Percent size={19} /> Konfigurasi Tarif TER PPh21
         </div>
         <div style={{ fontSize: 12.5, color: 'var(--muted)', marginTop: 3 }}>Tabel tarif efektif rata-rata (PP 58/2023 & PMK 168/2023) — dipakai otomatis untuk menghitung estimasi PPh21 di semua slip gaji.</div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '10px 14px', borderRadius: 8, background: 'rgba(232,160,32,.08)', border: '1px solid rgba(232,160,32,.2)', marginBottom: 18, fontSize: 12, color: 'var(--accent)' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '10px 14px', borderRadius: 8, background: 'rgba(217,119,6,.08)', border: '1px solid rgba(217,119,6,.2)', marginBottom: 18, fontSize: 12, color: 'var(--accent)' }}>
         <Info size={15} style={{ flexShrink: 0, marginTop: 1 }} />
         <div>PPh21 di sistem ini sifatnya <b>catatan saja</b> (ditanggung penuh perusahaan) — mengubah tarif di sini tidak memotong gaji karyawan, cuma mengubah angka estimasi yang tampil di slip gaji. "Batas atas" adalah batas penghasilan bruto bulanan; baris "tak terhingga" (terakhir tiap kategori) tidak bisa dihapus/diubah batasnya.</div>
       </div>

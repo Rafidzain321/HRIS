@@ -43,7 +43,7 @@ function EditPpeModal({ employee, onClose }) {
   const inp = {
     background:'var(--bg3)', border:'1px solid var(--border)',
     color:'var(--text)', borderRadius:8, padding:'8px 11px',
-    fontSize:12.5, fontFamily:"'Outfit',sans-serif",
+    fontSize:12.5, fontFamily:"'Inter',sans-serif",
     outline:'none', width:'100%', boxSizing:'border-box',
   };
 
@@ -76,9 +76,9 @@ function EditPpeModal({ employee, onClose }) {
         <div onClick={()=>setForm(f=>({...f,[k]:!f[k]}))}
           style={{
             padding:'6px 14px',borderRadius:7,cursor:'pointer',fontSize:12,fontWeight:600,
-            background: form[k] ? 'rgba(34,201,122,.15)' : 'rgba(128,128,128,.08)',
+            background: form[k] ? 'rgba(22,163,74,.15)' : 'rgba(128,128,128,.08)',
             color: form[k] ? 'var(--green)' : 'var(--muted)',
-            border: `1px solid ${form[k] ? 'rgba(34,201,122,.3)' : 'var(--border)'}`,
+            border: `1px solid ${form[k] ? 'rgba(22,163,74,.3)' : 'var(--border)'}`,
             userSelect:'none', display:'flex', alignItems:'center', gap:6,
             transition:'all .15s',
           }}>
@@ -97,12 +97,12 @@ function EditPpeModal({ employee, onClose }) {
   );
 
   return (
-    <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(560px, calc(100vw - 24px))',maxHeight:'90vh',overflow:'auto',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(560px, calc(100vw - 24px))',maxHeight:'90vh',overflow:'auto',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         {/* Header */}
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)',position:'sticky',top:0,background:'var(--bg2)',zIndex:10}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700}}>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700}}>
             <HardHat size={15} style={{verticalAlign:-2}}/> Edit PPE — {employee.nama_lengkap}
           </div>
           <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
@@ -179,11 +179,11 @@ function EditPpeModal({ employee, onClose }) {
 
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)',position:'sticky',bottom:0,background:'var(--bg2)'}}>
             <button type="button" onClick={onClose}
-              style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+              style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
               Batal
             </button>
             <button type="submit"
-              style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+              style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
               <Save size={13} style={{verticalAlign:-2}}/> Simpan
             </button>
           </div>
@@ -227,7 +227,7 @@ export default function PpePage({ employees={data:[],total:0,links:[],current_pa
       {/* Stats FRC size — clickable cards, warna fix untuk light & dark */}
       <div className="stat-grid-6" style={{display:'grid',gridTemplateColumns:'repeat(6,1fr)',gap:10,marginBottom:16}}>
         {frcSizes.map((s,i)=>{
-          const COLORS = ['#3A8FE0','#22C97A','#E8A020','#E06A20','#9B59B6','#E04545'];
+          const COLORS = ['#2563EB','#16A34A','#D97706','#EA580C','#7C3AED','#DC2626'];
           const frcFilterMap = {
             'frc_L':'L','frc_M':'M','frc_XL':'XL','frc_XXL':'XXL','frc_XXXL':'XXXL','has_frc':'has_frc'
           };
@@ -248,7 +248,7 @@ export default function PpePage({ employees={data:[],total:0,links:[],current_pa
               <div style={{fontSize:10,color:isActive?col:'var(--muted)',marginBottom:4,fontWeight:isActive?600:400}}>
                 {s.label}
               </div>
-              <div style={{fontFamily:'Syne,sans-serif',fontSize:22,fontWeight:700,color:col}}>
+              <div style={{fontFamily:'Inter,sans-serif',fontSize:22,fontWeight:700,color:col}}>
                 {stats[s.k] ?? 0}
               </div>
               {isActive && <div style={{width:20,height:3,borderRadius:99,background:col,margin:'5px auto 0'}}/>}
@@ -261,7 +261,7 @@ export default function PpePage({ employees={data:[],total:0,links:[],current_pa
         <div className="panel-head">
           <div className="panel-title" style={{display:'flex',alignItems:'center',gap:6}}><HardHat size={14}/> Data PPE & Atribut Keselamatan</div>
           <div style={{display:'flex',gap:10,alignItems:'center'}}>
-            <a href="/export/ppe" style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(58,143,224,.3)',background:'rgba(58,143,224,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,cursor:'pointer',textDecoration:'none',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:5}}><Download size={13}/> Export</a>
+            <a href="/export/ppe" style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(37,99,235,.3)',background:'rgba(37,99,235,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,cursor:'pointer',textDecoration:'none',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:5}}><Download size={13}/> Export</a>
           </div>
         </div>
 
@@ -300,25 +300,25 @@ export default function PpePage({ employees={data:[],total:0,links:[],current_pa
                 const isTerminated = e.status && e.status !== 'AKTIF';
                 return (
                   <tr key={i}
-                    style={isTerminated ? {background:'rgba(224,69,69,.04)',opacity:.7} : {}}
-                    onMouseEnter={ev=>{Array.from(ev.currentTarget.cells).forEach(c=>c.style.background=isTerminated?'rgba(224,69,69,.08)':'rgba(232,160,32,.04)');}}
+                    style={isTerminated ? {background:'rgba(220,38,38,.04)',opacity:.7} : {}}
+                    onMouseEnter={ev=>{Array.from(ev.currentTarget.cells).forEach(c=>c.style.background=isTerminated?'rgba(220,38,38,.08)':'rgba(217,119,6,.04)');}}
                     onMouseLeave={ev=>{Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='');}}>
-                    <td style={{fontFamily:'monospace',fontSize:11.5,color:isTerminated?'#E04545':'var(--accent)',paddingLeft:16}}>
+                    <td style={{fontFamily:'monospace',fontSize:11.5,color:isTerminated?'#DC2626':'var(--accent)',paddingLeft:16}}>
                       {e.no_ktp || '—'}
-                      {isTerminated && <div style={{fontSize:9,color:'#E04545',fontWeight:700,letterSpacing:'.05em'}}>TERMINATED</div>}
+                      {isTerminated && <div style={{fontSize:9,color:'#DC2626',fontWeight:700,letterSpacing:'.05em'}}>TERMINATED</div>}
                     </td>
                     <td style={{fontWeight:500,paddingLeft:8}}>{e.nama_lengkap}</td>
                     <td style={{fontSize:12,color:'var(--muted2)'}}>{e.jabatan}</td>
                     <td style={{textAlign:'center'}}>
                       {e.frc
-                        ? <span style={{background:'rgba(58,143,224,.1)',color:'var(--blue)',padding:'2px 10px',borderRadius:99,fontSize:12,fontWeight:700}}>{e.frc}</span>
+                        ? <span style={{background:'rgba(37,99,235,.1)',color:'var(--blue)',padding:'2px 10px',borderRadius:99,fontSize:12,fontWeight:700}}>{e.frc}</span>
                         : <span style={{color:'var(--muted)'}}>—</span>}
                     </td>
                     <td style={{textAlign:'center',fontSize:11,color:'var(--muted2)'}}>{e.tgl_frc_fmt||'—'}</td>
                     <td style={{textAlign:'center',fontSize:11,color:'var(--muted2)'}}>{e.tgl_frc_2_fmt||'—'}</td>
                     <td style={{textAlign:'center'}}>
                       {e.safety_shoes
-                        ? <span style={{background:'rgba(232,160,32,.1)',color:'var(--accent)',padding:'2px 10px',borderRadius:99,fontSize:12,fontWeight:700}}>{e.safety_shoes}</span>
+                        ? <span style={{background:'rgba(217,119,6,.1)',color:'var(--accent)',padding:'2px 10px',borderRadius:99,fontSize:12,fontWeight:700}}>{e.safety_shoes}</span>
                         : <span style={{color:'var(--muted)'}}>—</span>}
                     </td>
                     <td style={{textAlign:'center',fontSize:11,color:'var(--muted2)'}}>{e.tgl_sepatu_fmt||'—'}</td>
@@ -331,12 +331,12 @@ export default function PpePage({ employees={data:[],total:0,links:[],current_pa
                         {e.ppe_id
                           ? (
                             <button onClick={()=>setEditEmp(e)}
-                              style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(232,160,32,.12)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                              style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(217,119,6,.12)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                               <Pencil size={11} style={{verticalAlign:-2}}/> Edit
                             </button>
                           ) : (
                             <button onClick={()=>setEditEmp(e)}
-                              style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(34,201,122,.1)',color:'var(--green)',border:'1px solid rgba(34,201,122,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                              style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(22,163,74,.1)',color:'var(--green)',border:'1px solid rgba(22,163,74,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                               <Plus size={11} style={{verticalAlign:-2}}/> Tambah
                             </button>
                           )}
@@ -357,14 +357,14 @@ export default function PpePage({ employees={data:[],total:0,links:[],current_pa
           <div style={{fontSize:11,color:'var(--muted)'}}>Halaman {curPage} dari {lastPage} · {total} karyawan</div>
           <div style={{display:'flex',gap:4}}>
             <button disabled={!prevUrl} onClick={()=>prevUrl&&router.get(prevUrl)}
-              style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:prevUrl?'var(--text)':'var(--muted)',cursor:prevUrl?'pointer':'default',fontFamily:"'Outfit',sans-serif"}}><ChevronLeft size={13} style={{verticalAlign:-2}}/> Prev</button>
+              style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:prevUrl?'var(--text)':'var(--muted)',cursor:prevUrl?'pointer':'default',fontFamily:"'Inter',sans-serif"}}><ChevronLeft size={13} style={{verticalAlign:-2}}/> Prev</button>
             {pageLinks.map((l,i)=>(
               <button key={i} disabled={!l.url} onClick={()=>l.url&&router.get(l.url)}
                 dangerouslySetInnerHTML={{__html:l.label}}
-                style={{padding:'5px 10px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:l.active?'var(--accent)':'var(--card)',color:l.active?'#0C0F14':l.url?'var(--text)':'var(--muted)',cursor:l.url?'pointer':'default',fontFamily:"'Outfit',sans-serif",fontWeight:l.active?700:400,minWidth:34}}/>
+                style={{padding:'5px 10px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:l.active?'var(--accent)':'var(--card)',color:l.active?'#FFFFFF':l.url?'var(--text)':'var(--muted)',cursor:l.url?'pointer':'default',fontFamily:"'Inter',sans-serif",fontWeight:l.active?700:400,minWidth:34}}/>
             ))}
             <button disabled={!nextUrl} onClick={()=>nextUrl&&router.get(nextUrl)}
-              style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:nextUrl?'var(--text)':'var(--muted)',cursor:nextUrl?'pointer':'default',fontFamily:"'Outfit',sans-serif"}}>Next <ChevronRight size={13} style={{verticalAlign:-2}}/></button>
+              style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:nextUrl?'var(--text)':'var(--muted)',cursor:nextUrl?'pointer':'default',fontFamily:"'Inter',sans-serif"}}>Next <ChevronRight size={13} style={{verticalAlign:-2}}/></button>
           </div>
         </div>
       </div>

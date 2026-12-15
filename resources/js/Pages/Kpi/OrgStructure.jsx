@@ -8,7 +8,7 @@ const card = { background: 'var(--card)', border: '1px solid var(--border)', bor
 const inp = {
   background: 'var(--bg3)', border: '1px solid var(--border)', color: 'var(--text)',
   borderRadius: 8, padding: '8px 11px', fontSize: 12.5,
-  fontFamily: "'Outfit',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
+  fontFamily: "'Inter',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
 };
 
 // ── SATU BARIS: dropdown atasan langsung, auto-save begitu dipilih ──
@@ -40,7 +40,7 @@ function AtasanRow({ row, employees, onSaved }) {
           </select>
           {saving && <Loader2 size={14} style={{ animation: 'spin .8s linear infinite', color: 'var(--muted)', flexShrink: 0 }} />}
         </div>
-        {error && <div style={{ fontSize: 10.5, color: '#E04545', marginTop: 4 }}>{error}</div>}
+        {error && <div style={{ fontSize: 10.5, color: '#DC2626', marginTop: 4 }}>{error}</div>}
       </td>
     </tr>
   );
@@ -100,21 +100,21 @@ function DocumentSection({ orgDoc }) {
       <input ref={fileRef} type="file" accept=".jpg,.jpeg,.png,.pdf" onChange={handleFile} style={{ display: 'none' }} />
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: orgDoc ? 12 : 0 }}>
-        <div style={{ fontFamily: 'Syne,sans-serif', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ fontFamily: 'Inter,sans-serif', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
           <FileText size={15} style={{ color: 'var(--accent)' }} /> Bagan Struktur Organisasi (Dokumen)
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <button onClick={pickFile} disabled={uploading} style={{ padding: '7px 14px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--card)', color: 'var(--text)', fontSize: 12, fontWeight: 700, cursor: uploading ? 'not-allowed' : 'pointer', fontFamily: "'Outfit',sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}>
+          <button onClick={pickFile} disabled={uploading} style={{ padding: '7px 14px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--card)', color: 'var(--text)', fontSize: 12, fontWeight: 700, cursor: uploading ? 'not-allowed' : 'pointer', fontFamily: "'Inter',sans-serif", display: 'flex', alignItems: 'center', gap: 6 }}>
             {uploading ? <Loader2 size={13} style={{ animation: 'spin .8s linear infinite' }} /> : <Upload size={13} />}
             {orgDoc ? 'Ganti File' : 'Upload File'}
           </button>
           {orgDoc && (
-            <button onClick={() => setConfirmDelete(true)} style={{ padding: '7px 10px', borderRadius: 8, border: '1px solid rgba(224,69,69,.25)', background: 'rgba(224,69,69,.08)', color: '#E04545', cursor: 'pointer', display: 'flex' }}><Trash2 size={13} /></button>
+            <button onClick={() => setConfirmDelete(true)} style={{ padding: '7px 10px', borderRadius: 8, border: '1px solid rgba(220,38,38,.25)', background: 'rgba(220,38,38,.08)', color: '#DC2626', cursor: 'pointer', display: 'flex' }}><Trash2 size={13} /></button>
           )}
         </div>
       </div>
 
-      {error && <div style={{ fontSize: 11.5, color: '#E04545', marginTop: 6 }}>{error}</div>}
+      {error && <div style={{ fontSize: 11.5, color: '#DC2626', marginTop: 6 }}>{error}</div>}
 
       {!orgDoc ? (
         <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10 }}>
@@ -128,7 +128,7 @@ function DocumentSection({ orgDoc }) {
             ) : (
               <iframe src={previewUrl} style={{ width: '100%', height: 520, border: 'none', display: 'block' }} />
             )}
-            <button onClick={() => setLightbox(true)} title="Perbesar" style={{ position: 'absolute', top: 10, right: 10, padding: 8, borderRadius: 8, border: 'none', background: 'rgba(0,0,0,.55)', color: '#fff', cursor: 'pointer', display: 'flex' }}>
+            <button onClick={() => setLightbox(true)} title="Perbesar" style={{ position: 'absolute', top: 10, right: 10, padding: 8, borderRadius: 8, border: 'none', background: 'rgba(15,23,42,.5)', color: '#fff', cursor: 'pointer', display: 'flex' }}>
               <Maximize2 size={14} />
             </button>
           </div>
@@ -220,9 +220,9 @@ export default function OrgStructure({ employees = [], document: orgDoc = null }
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', padding: '10px 14px', borderTop: '1px solid var(--border)' }}>
             <span style={{ fontSize: 11.5, color: 'var(--muted)' }}>Menampilkan {rangeStart}–{rangeEnd} dari {totalRows} karyawan</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={pageSafe <= 1} style={{ padding: '5px 10px', borderRadius: 7, border: '1px solid var(--border)', background: 'var(--bg3)', color: pageSafe <= 1 ? 'var(--muted)' : 'var(--text)', fontSize: 11.5, cursor: pageSafe <= 1 ? 'not-allowed' : 'pointer', fontFamily: "'Outfit',sans-serif" }}><ChevronLeft size={13} /></button>
+              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={pageSafe <= 1} style={{ padding: '5px 10px', borderRadius: 7, border: '1px solid var(--border)', background: 'var(--bg3)', color: pageSafe <= 1 ? 'var(--muted)' : 'var(--text)', fontSize: 11.5, cursor: pageSafe <= 1 ? 'not-allowed' : 'pointer', fontFamily: "'Inter',sans-serif" }}><ChevronLeft size={13} /></button>
               <span style={{ fontSize: 11.5, color: 'var(--muted2)' }}>Halaman {pageSafe} / {totalPages}</span>
-              <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={pageSafe >= totalPages} style={{ padding: '5px 10px', borderRadius: 7, border: '1px solid var(--border)', background: 'var(--bg3)', color: pageSafe >= totalPages ? 'var(--muted)' : 'var(--text)', fontSize: 11.5, cursor: pageSafe >= totalPages ? 'not-allowed' : 'pointer', fontFamily: "'Outfit',sans-serif" }}><ChevronRight size={13} /></button>
+              <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={pageSafe >= totalPages} style={{ padding: '5px 10px', borderRadius: 7, border: '1px solid var(--border)', background: 'var(--bg3)', color: pageSafe >= totalPages ? 'var(--muted)' : 'var(--text)', fontSize: 11.5, cursor: pageSafe >= totalPages ? 'not-allowed' : 'pointer', fontFamily: "'Inter',sans-serif" }}><ChevronRight size={13} /></button>
             </div>
           </div>
         )}

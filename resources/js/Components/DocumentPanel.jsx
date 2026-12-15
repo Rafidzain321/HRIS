@@ -7,16 +7,16 @@ import {
 } from 'lucide-react';
 
 const TIPE_CONFIG = {
-  foto:           { label:'Foto Karyawan',        color:'#E8A020', icon:Camera },
-  ktp:            { label:'KTP',                  color:'#3A8FE0', icon:CreditCard },
-  kk:             { label:'Kartu Keluarga',       color:'#22C97A', icon:Users },
-  bpjs:           { label:'BPJS Ketenagakerjaan', color:'#9B59B6', icon:Stethoscope },
+  foto:           { label:'Foto Karyawan',        color:'#D97706', icon:Camera },
+  ktp:            { label:'KTP',                  color:'#2563EB', icon:CreditCard },
+  kk:             { label:'Kartu Keluarga',       color:'#16A34A', icon:Users },
+  bpjs:           { label:'BPJS Ketenagakerjaan', color:'#7C3AED', icon:Stethoscope },
   bpjs_kesehatan: { label:'BPJS Kesehatan',       color:'#3ABCDE', icon:Pill },
-  cv:             { label:'CV / Curriculum Vitae',color:'#22C97A', icon:ClipboardList },
-  skck:           { label:'SKCK',                 color:'#E04545', icon:ShieldCheck },
-  sio:            { label:'Sertifikat SIO',       color:'#E06A20', icon:ScrollText },
-  k3u:            { label:'Sertifikat K3U',       color:'#E8A020', icon:HardHat },
-  lainnya:        { label:'Dokumen Lainnya',      color:'#6B7494', icon:FileText },
+  cv:             { label:'CV / Curriculum Vitae',color:'#16A34A', icon:ClipboardList },
+  skck:           { label:'SKCK',                 color:'#DC2626', icon:ShieldCheck },
+  sio:            { label:'Sertifikat SIO',       color:'#EA580C', icon:ScrollText },
+  k3u:            { label:'Sertifikat K3U',       color:'#D97706', icon:HardHat },
+  lainnya:        { label:'Dokumen Lainnya',      color:'#64748B', icon:FileText },
 };
 
 export default function DocumentPanel({ employeeId, employeeName, readOnly = false }) {
@@ -82,7 +82,7 @@ export default function DocumentPanel({ employeeId, employeeName, readOnly = fal
   const inp = {
     background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
     borderRadius:8, padding:'8px 11px', fontSize:12.5,
-    fontFamily:"'Outfit',sans-serif", outline:'none',
+    fontFamily:"'Inter',sans-serif", outline:'none',
   };
 
   return (
@@ -95,7 +95,7 @@ export default function DocumentPanel({ employeeId, employeeName, readOnly = fal
             <div style={{fontSize:13,fontWeight:600,display:'flex',alignItems:'center',gap:6}}><FileText size={15}/> {preview.nama}</div>
             <div style={{display:'flex',gap:8}}>
               <a href={preview.url.replace('/preview','/download')} download
-                style={{padding:'6px 14px',borderRadius:7,background:'linear-gradient(135deg,#22C97A,#148050)',color:'#fff',fontSize:12,fontWeight:600,textDecoration:'none',display:'flex',alignItems:'center',gap:6}}>
+                style={{padding:'6px 14px',borderRadius:7,background:'#16A34A',color:'#fff',fontSize:12,fontWeight:600,textDecoration:'none',display:'flex',alignItems:'center',gap:6}}>
                 <Upload size={14}/> Download
               </a>
               <button type="button" onClick={()=>setPreview(null)}
@@ -132,7 +132,7 @@ export default function DocumentPanel({ employeeId, employeeName, readOnly = fal
           </select>
           <label style={{
             padding:'8px 16px', borderRadius:8, cursor:'pointer', fontSize:12.5, fontWeight:600,
-            background:'linear-gradient(135deg,#E8A020,#A06010)', color:'#0C0F14',
+            background:'#B45309', color:'#FFFFFF',
             display:'flex', alignItems:'center', gap:6,
             opacity: uploading ? .6 : 1,
           }}>
@@ -185,16 +185,16 @@ export default function DocumentPanel({ employeeId, employeeName, readOnly = fal
                       <div style={{display:'flex', gap:6, flexShrink:0}}>
                         <button
                           type="button" onClick={()=>setPreview({url:`/employees/documents/${doc.id}/preview`, nama:doc.nama_file})}
-                          style={{padding:'4px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(58,143,224,.1)',color:'var(--blue)',border:'1px solid rgba(58,143,224,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                          style={{padding:'4px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(37,99,235,.1)',color:'var(--blue)',border:'1px solid rgba(37,99,235,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                           <Eye size={11}/> Lihat
                         </button>
                         <a href={`/employees/documents/${doc.id}/download`}
-                          style={{padding:'4px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(34,201,122,.1)',color:'#22C97A',border:'1px solid rgba(34,201,122,.25)',textDecoration:'none',display:'inline-flex',alignItems:'center'}}>
+                          style={{padding:'4px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(22,163,74,.1)',color:'#16A34A',border:'1px solid rgba(22,163,74,.25)',textDecoration:'none',display:'inline-flex',alignItems:'center'}}>
                           <Download size={11}/>
                         </a>
                         {!readOnly && <button
                           type="button" onClick={()=>handleDelete(doc.id, doc.nama_file)}
-                          style={{padding:'4px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(224,69,69,.1)',color:'#E04545',border:'1px solid rgba(224,69,69,.2)',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                          style={{padding:'4px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(220,38,38,.1)',color:'#DC2626',border:'1px solid rgba(220,38,38,.2)',cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                           <Trash2 size={11}/>
                         </button>}
                       </div>

@@ -72,21 +72,21 @@ function TttConfigModal({ items, onSave, onClose }) {
   const inp = {
     background: 'var(--bg3)', border: '1px solid var(--border)', color: 'var(--text)',
     borderRadius: 7, padding: '6px 10px', fontSize: 12.5,
-    fontFamily: "'Outfit',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
+    fontFamily: "'Inter',sans-serif", outline: 'none', width: '100%', boxSizing: 'border-box',
   };
 
   return (
-    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(540px,calc(100vw - 24px))',maxHeight:'90vh',overflow:'auto',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(540px,calc(100vw - 24px))',maxHeight:'90vh',overflow:'auto',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
 
         {/* Header */}
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)',position:'sticky',top:0,background:'var(--bg2)',zIndex:1}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Settings size={15}/> Konfigurasi Tunjangan Tidak Tetap</div>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Settings size={15}/> Konfigurasi Tunjangan Tidak Tetap</div>
           <div onClick={onClose} style={{cursor:'pointer',fontSize:18,color:'var(--muted)',display:'flex'}}><X size={18}/></div>
         </div>
 
-        <div style={{padding:'12px 20px',fontSize:11.5,color:'var(--muted)',background:'rgba(232,160,32,.06)',borderBottom:'1px solid var(--border)'}}>
+        <div style={{padding:'12px 20px',fontSize:11.5,color:'var(--muted)',background:'rgba(217,119,6,.06)',borderBottom:'1px solid var(--border)'}}>
           Aktifkan/nonaktifkan kolom TTT, rename label, atau tambah item baru. Perubahan langsung tersimpan ke database.
         </div>
 
@@ -95,18 +95,18 @@ function TttConfigModal({ items, onSave, onClose }) {
           {draft.map((c, i) => (
             <div key={c.id || c.key} style={{
               display:'flex',alignItems:'center',gap:10,padding:'10px 14px',borderRadius:9,
-              background:c.aktif?'rgba(34,201,122,.06)':'var(--bg3)',
-              border:`1px solid ${c.aktif?'rgba(34,201,122,.2)':'var(--border)'}`,
+              background:c.aktif?'rgba(22,163,74,.06)':'var(--bg3)',
+              border:`1px solid ${c.aktif?'rgba(22,163,74,.2)':'var(--border)'}`,
               opacity: loadingId === c.id ? 0.6 : 1,
               transition:'all .15s',
             }}>
               {/* Toggle */}
               <div onClick={()=>toggleAktif(i)}
                 style={{width:38,height:21,borderRadius:99,flexShrink:0,cursor:'pointer',
-                  background:c.aktif?'#22C97A':'var(--bg3)',border:'1px solid var(--border)',
+                  background:c.aktif?'#16A34A':'var(--bg3)',border:'1px solid var(--border)',
                   position:'relative',transition:'background .2s'}}>
                 <div style={{position:'absolute',top:2,left:c.aktif?18:2,width:15,height:15,
-                  borderRadius:'50%',background:'#fff',boxShadow:'0 1px 3px rgba(0,0,0,.3)',transition:'left .2s'}}/>
+                  borderRadius:'50%',background:'#fff',boxShadow:'0 1px 3px rgba(15,23,42,.12)',transition:'left .2s'}}/>
               </div>
 
               {/* Key label */}
@@ -125,17 +125,17 @@ function TttConfigModal({ items, onSave, onClose }) {
 
               {/* Status badge */}
               <div style={{fontSize:10,fontWeight:700,padding:'2px 8px',borderRadius:99,flexShrink:0,minWidth:52,textAlign:'center',
-                background:c.aktif?'rgba(34,201,122,.12)':'rgba(128,128,128,.1)',
-                color:c.aktif?'#22C97A':'var(--muted)'}}>
+                background:c.aktif?'rgba(22,163,74,.12)':'rgba(128,128,128,.1)',
+                color:c.aktif?'#16A34A':'var(--muted)'}}>
                 {c.aktif?'Aktif':'Nonaktif'}
               </div>
 
               {/* Hapus — hanya untuk item custom */}
               {!c.is_default && (
                 <button onClick={()=>deleteItem(i)}
-                  style={{padding:'3px 8px',borderRadius:6,border:'1px solid rgba(224,69,69,.2)',
-                    background:'rgba(224,69,69,.08)',color:'#E04545',fontSize:11,cursor:'pointer',
-                    fontFamily:"'Outfit',sans-serif",flexShrink:0,display:'flex'}}>
+                  style={{padding:'3px 8px',borderRadius:6,border:'1px solid rgba(220,38,38,.2)',
+                    background:'rgba(220,38,38,.08)',color:'#DC2626',fontSize:11,cursor:'pointer',
+                    fontFamily:"'Inter',sans-serif",flexShrink:0,display:'flex'}}>
                   <Trash2 size={13}/>
                 </button>
               )}
@@ -152,10 +152,10 @@ function TttConfigModal({ items, onSave, onClose }) {
                 placeholder="Nama tunjangan, misal: Tunj. Proyek" />
               <button onClick={addItem} disabled={adding||!newLabel.trim()}
                 style={{padding:'7px 16px',borderRadius:8,border:'none',
-                  background:newLabel.trim()?'linear-gradient(135deg,#E8A020,#A06010)':'var(--bg3)',
-                  color:newLabel.trim()?'#0C0F14':'var(--muted)',
+                  background:newLabel.trim()?'#B45309':'var(--bg3)',
+                  color:newLabel.trim()?'#FFFFFF':'var(--muted)',
                   fontSize:12,fontWeight:700,cursor:newLabel.trim()?'pointer':'not-allowed',
-                  fontFamily:"'Outfit',sans-serif",flexShrink:0,
+                  fontFamily:"'Inter',sans-serif",flexShrink:0,
                   display:'flex',alignItems:'center',gap:5,
                   opacity:adding?0.7:1}}>
                 {adding?<Loader2 size={13} style={{animation:'spin .8s linear infinite'}}/>:null}Tambah
@@ -168,8 +168,8 @@ function TttConfigModal({ items, onSave, onClose }) {
         <div style={{display:'flex',justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)',position:'sticky',bottom:0,background:'var(--bg2)'}}>
           <button type="button" onClick={()=>{onSave(draft);onClose();}}
             style={{padding:'9px 22px',borderRadius:8,border:'none',
-              background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',
-              fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",
+              background:'#B45309',color:'#FFFFFF',
+              fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",
               display:'flex',alignItems:'center',gap:6}}>
             <Check size={14}/> Selesai
           </button>
@@ -233,21 +233,21 @@ function BpjsTtdConfigModal({ onClose, onSaved }) {
   const inp = {
     background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
     borderRadius:7, padding:'6px 10px', fontSize:12.5,
-    fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
+    fontFamily:"'Inter',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
   };
   const th = {padding:'5px 8px',fontSize:10.5,fontWeight:700,textAlign:'left',color:'var(--muted)',borderBottom:'1px solid var(--border)'};
   const td = {padding:'5px 8px',fontSize:11.5,borderBottom:'1px solid var(--border)'};
 
   return (
-    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}}
+    <div style={{position:'fixed',inset:0,zIndex:400,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}
       onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(680px,calc(100vw - 24px))',maxHeight:'90vh',overflow:'auto',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(680px,calc(100vw - 24px))',maxHeight:'90vh',overflow:'auto',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)',position:'sticky',top:0,background:'var(--bg2)',zIndex:1}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Settings size={15}/> Konfigurasi BPJS & TTD</div>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><Settings size={15}/> Konfigurasi BPJS & TTD</div>
           <div onClick={onClose} style={{cursor:'pointer',fontSize:18,color:'var(--muted)',display:'flex'}}><X size={18}/></div>
         </div>
 
-        <div style={{padding:'12px 20px',fontSize:11.5,color:'var(--muted)',background:'rgba(232,160,32,.06)',borderBottom:'1px solid var(--border)'}}>
+        <div style={{padding:'12px 20px',fontSize:11.5,color:'var(--muted)',background:'rgba(217,119,6,.06)',borderBottom:'1px solid var(--border)'}}>
           BPJS: perubahan berlaku mulai bulan yang dipilih ke depan — periode gaji sebelumnya tetap pakai versi lama. Hanya versi terbaru yang bisa dihapus. TTD: cukup 1 konfigurasi aktif, langsung berubah di semua slip begitu disimpan.
         </div>
 
@@ -272,7 +272,7 @@ function BpjsTtdConfigModal({ onClose, onSaved }) {
                         <td style={td}>{h.pct_kes}%</td>
                         <td style={{...td,textAlign:'right'}}>
                           {i===0 && (
-                            <button onClick={()=>deleteBpjs(h.id)} style={{padding:'2px 8px',borderRadius:5,border:'1px solid rgba(224,69,69,.2)',background:'rgba(224,69,69,.08)',color:'#E04545',fontSize:10.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex'}}><Trash2 size={12}/></button>
+                            <button onClick={()=>deleteBpjs(h.id)} style={{padding:'2px 8px',borderRadius:5,border:'1px solid rgba(220,38,38,.2)',background:'rgba(220,38,38,.08)',color:'#DC2626',fontSize:10.5,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex'}}><Trash2 size={12}/></button>
                           )}
                         </td>
                       </tr>
@@ -292,7 +292,7 @@ function BpjsTtdConfigModal({ onClose, onSaved }) {
                   <input type="number" min="0" max="100" step="0.5" style={inp} value={bpjsForm[f.k]} onChange={e=>setBpjsForm(p=>({...p,[f.k]:parseFloat(e.target.value)||0}))} />
                 </div>
               ))}
-              <button type="submit" disabled={savingBpjs} style={{padding:'7px 16px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",opacity:savingBpjs?0.7:1,display:'flex',alignItems:'center',gap:5}}>
+              <button type="submit" disabled={savingBpjs} style={{padding:'7px 16px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",opacity:savingBpjs?0.7:1,display:'flex',alignItems:'center',gap:5}}>
                 {savingBpjs?<Loader2 size={13} style={{animation:'spin .8s linear infinite'}}/>:null}{savingBpjs?'...':'+ Tambah'}
               </button>
             </form>
@@ -313,7 +313,7 @@ function BpjsTtdConfigModal({ onClose, onSaved }) {
                 ))}
               </div>
               <div style={{fontSize:10.5,color:'var(--muted)'}}>Kolom "Diterima Oleh," untuk nama karyawan otomatis ditambahkan — tidak perlu diisi di sini.</div>
-              <button type="submit" disabled={savingTtd} style={{alignSelf:'flex-start',padding:'7px 16px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",opacity:savingTtd?0.7:1,display:'flex',alignItems:'center',gap:5}}>
+              <button type="submit" disabled={savingTtd} style={{alignSelf:'flex-start',padding:'7px 16px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",opacity:savingTtd?0.7:1,display:'flex',alignItems:'center',gap:5}}>
                 {savingTtd?<Loader2 size={13} style={{animation:'spin .8s linear infinite'}}/>:<Save size={13}/>} Simpan
               </button>
             </form>
@@ -324,7 +324,7 @@ function BpjsTtdConfigModal({ onClose, onSaved }) {
 
         <div style={{display:'flex',justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)',position:'sticky',bottom:0,background:'var(--bg2)'}}>
           <button type="button" onClick={onClose}
-            style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}>
+            style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}>
             <Check size={14}/> Selesai
           </button>
         </div>
@@ -348,7 +348,7 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
     </pre>
   );
   const H = ({ children }) => (
-    <div style={{fontFamily:'Syne,sans-serif',fontSize:13,fontWeight:700,color:'var(--accent)',margin:'18px 0 8px',borderBottom:'1px solid var(--border)',paddingBottom:4}}>
+    <div style={{fontFamily:'Inter,sans-serif',fontSize:13,fontWeight:700,color:'var(--accent)',margin:'18px 0 8px',borderBottom:'1px solid var(--border)',paddingBottom:4}}>
       {children}
     </div>
   );
@@ -359,7 +359,7 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
     <div style={{fontSize:12,color:'var(--muted2)',lineHeight:1.7,marginBottom:6}}>{children}</div>
   );
   const Pill = ({ children, color='var(--accent)', bg }) => (
-    <span style={{display:'inline-block',background:bg||'rgba(232,160,32,.15)',color,padding:'1px 8px',borderRadius:99,fontSize:10.5,fontWeight:700,margin:'0 2px'}}>{children}</span>
+    <span style={{display:'inline-block',background:bg||'rgba(217,119,6,.15)',color,padding:'1px 8px',borderRadius:99,fontSize:10.5,fontWeight:700,margin:'0 2px'}}>{children}</span>
   );
   const Box = ({ title, color, children }) => (
     <div style={{border:`1px solid ${color}33`,borderRadius:10,overflow:'hidden',marginBottom:14}}>
@@ -403,8 +403,8 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
         {tabs.map(t=>(
           <button key={t.key} onClick={()=>setSection(t.key)}
             style={{padding:'8px 12px',borderRadius:7,border:'none',textAlign:'left',cursor:'pointer',fontSize:12,fontWeight:section===t.key?700:400,
-              background:section===t.key?'linear-gradient(135deg,#E8A020,#A06010)':'transparent',
-              color:section===t.key?'#0C0F14':'var(--muted2)',fontFamily:"'Outfit',sans-serif",transition:'all .15s',
+              background:section===t.key?'#B45309':'transparent',
+              color:section===t.key?'#FFFFFF':'var(--muted2)',fontFamily:"'Inter',sans-serif",transition:'all .15s',
               display:'flex',alignItems:'center',gap:8}}>
             <t.icon size={13}/> {t.label}
           </button>
@@ -421,14 +421,14 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
 
         <div className="form-grid-2" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,margin:'12px 0'}}>
           {showGiam && (
-            <Box title={<><Timer size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Sistem 7 Jam — {projLabel(isGiamStrict&&'GIAM', showPurnama&&'Purnama')} (6:1)</>} color="#22C97A">
+            <Box title={<><Timer size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Sistem 7 Jam — {projLabel(isGiamStrict&&'GIAM', showPurnama&&'Purnama')} (6:1)</>} color="#16A34A">
               <P>Hari kerja <b>Senin–Sabtu</b> (6 hari kerja, 1 hari libur = Minggu).</P>
               <P>Jam reguler per hari = <b>7 jam</b>.</P>
               <P>Lembur dihitung <b>per jam</b> berdasarkan jam aktual di timesheet.</P>
             </Box>
           )}
           {showMd && (
-            <Box title={<><AlarmClock size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Sistem 8 Jam — MD (5:2)</>} color="#3A8FE0">
+            <Box title={<><AlarmClock size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Sistem 8 Jam — MD (5:2)</>} color="#2563EB">
               <P>Hari kerja <b>Senin–Jumat</b> (5 hari kerja, 2 hari libur = Sabtu & Minggu).</P>
               <P>Jam reguler per hari = <b>8 jam</b>.</P>
               <P>Gaji dihitung berdasarkan <b>H.Basic, U.Basic, U.Kerja</b>.</P>
@@ -445,8 +445,8 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
         </div>
 
         {showFlat && (
-          <Box title={<><ClipboardList size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Sistem Flat — Kelompok Khusus</>} color="#9B59B6">
-            <P>Berlaku untuk jabatan: <Pill color="#9B59B6" bg="rgba(155,89,182,.1)">SPOTTER</Pill> <Pill color="#9B59B6" bg="rgba(155,89,182,.1)">HELPER</Pill> <Pill color="#9B59B6" bg="rgba(155,89,182,.1)">FLAGMAN</Pill> <Pill color="#9B59B6" bg="rgba(155,89,182,.1)">SWAMPER</Pill> dan variannya.</P>
+          <Box title={<><ClipboardList size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Sistem Flat — Kelompok Khusus</>} color="#7C3AED">
+            <P>Berlaku untuk jabatan: <Pill color="#7C3AED" bg="rgba(124,58,237,.1)">SPOTTER</Pill> <Pill color="#7C3AED" bg="rgba(124,58,237,.1)">HELPER</Pill> <Pill color="#7C3AED" bg="rgba(124,58,237,.1)">FLAGMAN</Pill> <Pill color="#7C3AED" bg="rgba(124,58,237,.1)">SWAMPER</Pill> dan variannya.</P>
             <P>Lembur <b>tidak dihitung per jam</b>, melainkan menggunakan tarif flat per hari.</P>
             {showKhawista && <P>Untuk Piling Khawista: tarif per orang berbeda, diinput via tab <AlarmClock size={12} style={{verticalAlign:'-2px'}}/> Overtime.</P>}
           </Box>
@@ -553,7 +553,7 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
 
       Nilai OT/jam = Upah Penuh / 173`}</S>
 
-        <Box title={<><HardHat size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Lembur MD — Khusus Helper (semua jenis Helper)</>} color="#9B59B6">
+        <Box title={<><HardHat size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Lembur MD — Khusus Helper (semua jenis Helper)</>} color="#7C3AED">
           <P>Jabatan apapun yang mengandung kata <b>"Helper"</b> (Helper Piping, Helper Lokal, Helper Welder, Helper Coating, Helper Electric, Helper Civil, Helper Piling, dll) memiliki aturan lembur sendiri.</P>
           <H2 style={{marginTop:8}}>Hari Reguler (Senin–Jumat)</H2>
           <S>{`Sama persis dengan karyawan non-Helper:
@@ -615,13 +615,13 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
           <P>Kelompok jabatan tertentu tidak dihitung lemburnya per jam:</P>
           <div style={{display:'flex',flexWrap:'wrap',gap:6,margin:'8px 0 16px'}}>
             {['SPOTTER','HELPER','HELPER SURVEY','FLAGMAN','SWAMPER','SWAMPER FUEL TANK','SWAMPER LOW BOY','SWAMPER WATER TRUCK','SWAMPER FT'].map(j=>(
-              <span key={j} style={{background:'rgba(155,89,182,.1)',color:'#9B59B6',padding:'3px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{j}</span>
+              <span key={j} style={{background:'rgba(124,58,237,.1)',color:'#7C3AED',padding:'3px 10px',borderRadius:99,fontSize:11,fontWeight:600}}>{j}</span>
             ))}
           </div>
 
           {/* GIAM / Purnama / NK — tarif standar */}
           {(showGiam || showNk) && !showKhawista && (
-            <Box title={<><Wallet size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Tarif Lembur Flat — {projLabel(isGiamStrict&&'GIAM', showPurnama&&'Purnama', showNk&&'NK')}</>} color="#22C97A">
+            <Box title={<><Wallet size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Tarif Lembur Flat — {projLabel(isGiamStrict&&'GIAM', showPurnama&&'Purnama', showNk&&'NK')}</>} color="#16A34A">
               <S>Lembur Sabtu      = Rp  75.000 / hari{'\n'}Lembur Libur      = Rp 200.000 / hari{'\n'}Lembur Biasa      = Rp  20.000 / hari</S>
               <P>Input jumlah hari di tab <b><AlarmClock size={12} style={{verticalAlign:'-2px'}}/> Overtime</b>. Nilai total dihitung otomatis.</P>
             </Box>
@@ -630,11 +630,11 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
           {/* Khawista — ada 2 sub-group */}
           {showKhawista && (
             <div className="form-grid-2" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,margin:'8px 0'}}>
-              <Box title={<><Construction size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Construction — Flat Standar</>} color="#E8A020">
+              <Box title={<><Construction size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Construction — Flat Standar</>} color="#D97706">
                 <S>Lembur Sabtu  = Rp  75.000 / hari{'\n'}Lembur Libur  = Rp 200.000 / hari{'\n'}Lembur Biasa  = Rp  20.000 / hari</S>
                 <P>Input di tab <b><AlarmClock size={12} style={{verticalAlign:'-2px'}}/> Overtime</b> sama seperti GIAM.</P>
               </Box>
-              <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Piling — Flat Custom per Orang</>} color="#3A8FE0">
+              <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Piling — Flat Custom per Orang</>} color="#2563EB">
                 <S>Upah Lembur = (Tarif Sabtu × H.Sabtu){'\n'}             + (Tarif Minggu × H.Minggu)</S>
                 <P>Tarif <b>berbeda per karyawan</b>. Input via tab <b><AlarmClock size={12} style={{verticalAlign:'-2px'}}/> Overtime</b> — kolom Tarif/Hari bisa diisi manual.</P>
               </Box>
@@ -643,7 +643,7 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
 
           {/* Jika ada keduanya (super admin) */}
           {showGiam && showKhawista && (
-            <Box title={<><Wallet size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Tarif Flat Standar ({projLabel(isGiamStrict&&'GIAM', showPurnama&&'Purnama', showNk&&'NK Construction')})</>} color="#22C97A">
+            <Box title={<><Wallet size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Tarif Flat Standar ({projLabel(isGiamStrict&&'GIAM', showPurnama&&'Purnama', showNk&&'NK Construction')})</>} color="#16A34A">
               <S>Lembur Sabtu = Rp  75.000 / hari{'\n'}Lembur Libur = Rp 200.000 / hari{'\n'}Lembur Biasa = Rp  20.000 / hari</S>
             </Box>
           )}
@@ -657,7 +657,7 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
           <H><AlarmClock size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Alur Tab Overtime per Project</H>
           <div className="form-grid-2" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,margin:'8px 0'}}>
             {(showGiam || showNk) && !showKhawista && (
-              <Box title={<><ClipboardList size={13} style={{verticalAlign:'-2px',marginRight:4}}/>{projLabel(isGiamStrict&&'GIAM', showPurnama&&'Purnama', showNk&&'NK')} — Overtime Standar</>} color="#22C97A">
+              <Box title={<><ClipboardList size={13} style={{verticalAlign:'-2px',marginRight:4}}/>{projLabel(isGiamStrict&&'GIAM', showPurnama&&'Purnama', showNk&&'NK')} — Overtime Standar</>} color="#16A34A">
                 <P>Input: jumlah hari <b>L Sabtu</b>, <b>L Libur</b>, <b>Lembur Biasa</b>.</P>
                 <S>{`Total = (L.Sabtu × 75.000)
               + (L.Libur × 200.000)
@@ -668,7 +668,7 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
               </Box>
             )}
             {showKhawista && (
-              <Box title={<><Construction size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Khawista Construction — Overtime Standar</>} color="#E8A020">
+              <Box title={<><Construction size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Khawista Construction — Overtime Standar</>} color="#D97706">
                 <P>Input: jumlah hari <b>L Sabtu</b>, <b>L Libur</b>, <b>Lembur Biasa</b>.</P>
                 <S>{`Total = (L.Sabtu × 75.000)
               + (L.Libur × 200.000)
@@ -679,7 +679,7 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
               </Box>
             )}
             {showKhawista && (
-              <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Khawista Piling — Overtime Custom per Orang</>} color="#3A8FE0">
+              <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Khawista Piling — Overtime Custom per Orang</>} color="#2563EB">
                 <P>Input: <b>Tarif/Hari Sabtu</b> + <b>Jml Hari Sabtu</b>, <b>Tarif/Hari Minggu</b> + <b>Jml Hari Minggu</b>.</P>
                 <P>Tarif <b>berbeda tiap karyawan</b> — tidak ada tarif standar.</P>
                 <S>{`Subtotal Sabtu  = Tarif Sabtu  × H.Sabtu
@@ -693,7 +693,7 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
               </Box>
             )}
             {showNk && showKhawista && (
-              <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>NK — Overtime Custom (sama seperti Khawista)</>} color="#9B59B6">
+              <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>NK — Overtime Custom (sama seperti Khawista)</>} color="#7C3AED">
                 <P>NK menggunakan tampilan overtime custom yang sama dengan Khawista.</P>
                 <S>{`Total = (Tarif Sabtu × H.Sabtu)
               + (Tarif Minggu × H.Minggu)
@@ -706,7 +706,7 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
           </div>
 
           {showKhawista && (
-          <div style={{marginTop:12,padding:'10px 14px',borderRadius:9,background:'rgba(232,160,32,.06)',border:'1px solid rgba(232,160,32,.2)',fontSize:11.5,color:'var(--muted2)'}}>
+          <div style={{marginTop:12,padding:'10px 14px',borderRadius:9,background:'rgba(217,119,6,.06)',border:'1px solid rgba(217,119,6,.2)',fontSize:11.5,color:'var(--muted2)'}}>
             <Lightbulb size={12} style={{verticalAlign:'-2px'}}/> <b>Ringkasan perbedaan:</b> {projLabel(isGiamStrict&&'GIAM', showPurnama&&'Purnama', 'Construction')} input <i>jumlah hari</i> dengan tarif tetap. {projLabel('Piling', showNk&&'NK')} input <i>tarif per orang</i> yang bisa berbeda-beda.
           </div>
           )}
@@ -718,10 +718,10 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
 
           <P>Semua potongan dihitung dari <b>Upah Penuh</b> (Gaji Pokok + Tunjangan Tetap), bukan dari Gaji Kotor.</P>
 
-          <Box title={<><BarChart3 size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Tabel Potongan BPJS</>} color="#E04545">
+          <Box title={<><BarChart3 size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Tabel Potongan BPJS</>} color="#DC2626">
             <table style={{width:'100%',borderCollapse:'collapse',fontSize:12}}>
               <thead>
-                <tr style={{background:'rgba(224,69,69,.1)'}}>
+                <tr style={{background:'rgba(220,38,38,.1)'}}>
                   {['Jenis','Persentase','Dasar Hitung','Keterangan'].map(h=>(
                     <th key={h} style={{padding:'6px 10px',textAlign:'left',fontWeight:700,fontSize:11,borderBottom:'1px solid var(--border)'}}>{h}</th>
                   ))}
@@ -735,7 +735,7 @@ function TabPanduan({ projectIds=[], isSuperAdmin=false }) {
                 ].map(([j,p,d,k],i)=>(
                   <tr key={i} style={{borderBottom:'1px solid var(--border)'}}>
                     <td style={{padding:'7px 10px',fontWeight:600}}>{j}</td>
-                    <td style={{padding:'7px 10px',color:'#E04545',fontWeight:700}}>{p}</td>
+                    <td style={{padding:'7px 10px',color:'#DC2626',fontWeight:700}}>{p}</td>
                     <td style={{padding:'7px 10px',color:'var(--accent)'}}>{d}</td>
                     <td style={{padding:'7px 10px',color:'var(--muted2)',fontSize:11}}>{k}</td>
                   </tr>
@@ -881,7 +881,7 @@ Helper:
         Com Day = Com Day/hari × H.Sabtu`}</S>
           </>)}
 
-          <div style={{marginTop:16,padding:'12px 16px',borderRadius:10,background:'rgba(232,160,32,.08)',border:'1px solid rgba(232,160,32,.2)',fontSize:11.5,color:'var(--muted2)',lineHeight:1.7}}>
+          <div style={{marginTop:16,padding:'12px 16px',borderRadius:10,background:'rgba(217,119,6,.08)',border:'1px solid rgba(217,119,6,.2)',fontSize:11.5,color:'var(--muted2)',lineHeight:1.7}}>
             <Lightbulb size={12} style={{verticalAlign:'-2px'}}/> Semua perhitungan dilakukan otomatis dari data timesheet. Klik sel <span style={{background:'rgba(255,252,200,.6)',padding:'0 4px',borderRadius:3,border:'1px solid #E8C030',fontSize:11}}>kuning</span> di tabel untuk edit manual. Perubahan tersimpan otomatis ke database.
           </div>
         </div>);
@@ -890,13 +890,13 @@ Helper:
             {section==='khawista' && (<div>
               <H><Construction size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Khawista — Construction vs Piling</H>
               <div className="form-grid-2" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,margin:'12px 0'}}>
-                <Box title={<><Construction size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Sub-Group: Construction</>} color="#E8A020">
+                <Box title={<><Construction size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Sub-Group: Construction</>} color="#D97706">
                   <P>Sistem <b>7 jam</b> standar. Lembur dihitung per jam.</P>
                   <P>Kelompok Flat: lembur menggunakan tarif standar.</P>
                   <P>Potongan insentif:</P>
                   <S>Pot. Insentif = Insentif / 25 × (Izin + Sakit + Cuti)</S>
                 </Box>
-                <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Sub-Group: Piling</>} color="#3A8FE0">
+                <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Sub-Group: Piling</>} color="#2563EB">
                   <P>Sistem <b>7 jam</b>. Lembur menggunakan <b>tarif flat custom</b> per orang.</P>
                   <P>Potongan insentif:</P>
                   <S>Pot. Insentif = Tunj. Lapangan / 25 × Izin</S>
@@ -909,12 +909,12 @@ Helper:
 
               <H2>Komponen Gaji Kotor — Khawista</H2>
               <div className="form-grid-2" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,margin:'8px 0'}}>
-                <Box title={<><Construction size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Construction — Per Jam</>} color="#E8A020">
+                <Box title={<><Construction size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Construction — Per Jam</>} color="#D97706">
                   <S>{`Gaji Kotor = Gapok + Tunj + KompPWT
                       + TTT + Upah Lembur`}</S>
                   <P>Upah Lembur dihitung dari jam timesheet × nilai OT/jam.</P>
                 </Box>
-                <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Piling — Flat Custom</>} color="#3A8FE0">
+                <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Piling — Flat Custom</>} color="#2563EB">
                   <S>{`Gaji Kotor = Gapok + Tunj + KompPWT
                       + TTT + Upah Lembur Custom
 
@@ -926,7 +926,7 @@ Helper:
 
               <H><AlarmClock size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Tab Overtime — Detail per Sub-Group</H>
               <div className="form-grid-2" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,margin:'8px 0'}}>
-                <Box title={<><Construction size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Construction — Tab Overtime Standar</>} color="#E8A020">
+                <Box title={<><Construction size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Construction — Tab Overtime Standar</>} color="#D97706">
                   <P>Tampilan: input <b>L Sabtu</b>, <b>L Libur</b>, <b>Lembur Biasa</b> (jumlah hari).</P>
                   <S>{`Total Flat = (L.Sabtu  × 75.000)
                       + (L.Libur  × 200.000)
@@ -935,7 +935,7 @@ Helper:
             Disimpan ke → total_lembur_flat
             Masuk Gaji Kotor sebagai Total Lembur Flat`}</S>
                 </Box>
-                <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Piling — Tab Overtime Custom</>} color="#3A8FE0">
+                <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Piling — Tab Overtime Custom</>} color="#2563EB">
                   <P>Tampilan berbeda — setiap baris punya kolom <b>Tarif/Hari</b> yang bisa berbeda per orang.</P>
                   <S>{`Kolom input:
               Tarif Sabtu/Hari (edit) | Jml Hari Sabtu (edit)
@@ -952,7 +952,7 @@ Helper:
                 </Box>
               </div>
 
-              <div style={{marginTop:12,padding:'10px 14px',borderRadius:9,background:'rgba(58,143,224,.06)',border:'1px solid rgba(58,143,224,.2)',fontSize:11.5,color:'var(--muted2)'}}>
+              <div style={{marginTop:12,padding:'10px 14px',borderRadius:9,background:'rgba(37,99,235,.06)',border:'1px solid rgba(37,99,235,.2)',fontSize:11.5,color:'var(--muted2)'}}>
                 <TriangleAlert size={12} style={{verticalAlign:'-2px'}}/> <b>Penting:</b> Di tab Semua/Flat, kolom Lembur untuk Piling tampil <b>—</b> (tidak tampil) karena lembur disimpan ke <code>upah_lembur</code> bukan ke <code>total_lembur_flat</code> yang ditampilkan di kolom tabel. Nilai sudah masuk ke Gaji Kotor via Upah Lembur.
               </div>
             </div>)}
@@ -962,7 +962,7 @@ Helper:
           <P>Sistem <b>7 jam</b> standar. Lembur dihitung per jam (Per Jam) atau flat custom (Flat).</P>
 
           <H2>Komponen Khusus NK</H2>
-          <Box title={<><Pause size={13} style={{verticalAlign:'-2px',marginRight:4}}/>STB (Standby)</>} color="#9B59B6">
+          <Box title={<><Pause size={13} style={{verticalAlign:'-2px',marginRight:4}}/>STB (Standby)</>} color="#7C3AED">
             <P>STB = karyawan standby, tidak hadir kerja aktif tapi tetap dihitung untuk potongan insentif.</P>
             <S>Pot. Insentif = Insentif / 25 × (Izin + Sakit + Cuti + STB)</S>
           </Box>
@@ -972,12 +972,12 @@ Helper:
 
           <H2>Komponen Gaji Kotor — NK</H2>
           <div className="form-grid-2" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,margin:'8px 0'}}>
-            <Box title={<><Timer size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Per Jam</>} color="#22C97A">
+            <Box title={<><Timer size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Per Jam</>} color="#16A34A">
               <S>{`Gaji Kotor = Gapok + Tunj + KompPWT
                   + TTT + Upah Lembur`}</S>
               <P>Upah Lembur dihitung dari jam timesheet × nilai OT/jam.</P>
             </Box>
-            <Box title={<><ClipboardList size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Flat (Spotter, Helper, dll)</>} color="#9B59B6">
+            <Box title={<><ClipboardList size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Flat (Spotter, Helper, dll)</>} color="#7C3AED">
               <S>{`Gaji Kotor = Gapok + Tunj + KompPWT
                   + TTT + Total Lembur Custom
 
@@ -988,7 +988,7 @@ Helper:
           </div>
 
           <H><AlarmClock size={13} style={{verticalAlign:'-2px',marginRight:4}}/>Tab Overtime — NK</H>
-          <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>NK Flat — Overtime Custom</>} color="#9B59B6">
+          <Box title={<><Wrench size={13} style={{verticalAlign:'-2px',marginRight:4}}/>NK Flat — Overtime Custom</>} color="#7C3AED">
             <P>NK menggunakan <b>TabelOvertimeCustom</b> untuk input tarif per karyawan.</P>
             <S>{`Kolom input per karyawan:
           Tarif Sabtu/Hari (edit) | Jml Hari Sabtu (edit)
@@ -1005,7 +1005,7 @@ Helper:
           </Box>
 
           {showKhawista && (
-          <div style={{marginTop:12,padding:'10px 14px',borderRadius:9,background:'rgba(155,89,182,.06)',border:'1px solid rgba(155,89,182,.2)',fontSize:11.5,color:'var(--muted2)'}}>
+          <div style={{marginTop:12,padding:'10px 14px',borderRadius:9,background:'rgba(124,58,237,.06)',border:'1px solid rgba(124,58,237,.2)',fontSize:11.5,color:'var(--muted2)'}}>
             <Lightbulb size={12} style={{verticalAlign:'-2px'}}/> <b>Ringkasan NK vs Khawista Piling:</b> Alur overtime dan penyimpanan sama persis. Bedanya NK tidak ada sub-group, dan potongan insentif NK memperhitungkan STB sedangkan Khawista tidak.
           </div>
           )}
@@ -1157,19 +1157,19 @@ function EditCell({ val, onSave, width=80 }) {
     setDraft(val||0); setEditing(true); setTimeout(()=>ref.current?.select(),20);
   }
   function save(){ setEditing(false); onSave(parseFloat(draft)||0); }
-  if(editing) return <input ref={ref} type="number" value={draft} onChange={e=>setDraft(e.target.value)} onBlur={save} onKeyDown={e=>{if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();save();}if(e.key==='Escape')setEditing(false);}} style={{width,border:'2px solid var(--accent)',background:'var(--bg2)',color:'var(--text)',textAlign:'right',fontSize:10.5,outline:'none',padding:'1px 3px',fontFamily:"'Outfit',sans-serif"}}/>;
+  if(editing) return <input ref={ref} type="number" value={draft} onChange={e=>setDraft(e.target.value)} onBlur={save} onKeyDown={e=>{if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();save();}if(e.key==='Escape')setEditing(false);}} style={{width,border:'2px solid var(--accent)',background:'var(--bg2)',color:'var(--text)',textAlign:'right',fontSize:10.5,outline:'none',padding:'1px 3px',fontFamily:"'Inter',sans-serif"}}/>;
   return <div onClick={start} title={isViewer ? '' : 'Klik untuk edit'} style={{cursor:isViewer?'default':'pointer',padding:'1px 3px',borderRadius:3,textAlign:'right',minWidth:width,color:val>0?'var(--text)':'var(--muted)'}}>{val>0?rp(val):<span style={{fontSize:8.5,opacity:.4}}>edit</span>}</div>;
 }
 
 function BpjsCell({ val, overridden, onToggle }) {
-  if(overridden) return <div style={{display:'flex',alignItems:'center',gap:3,justifyContent:'flex-end'}}><span style={{fontSize:9,color:'var(--muted)',textDecoration:'line-through'}}>{rp(val)}</span><button onClick={onToggle} style={{fontSize:9,padding:'1px 5px',borderRadius:4,border:'1px solid rgba(34,201,122,.3)',background:'rgba(34,201,122,.1)',color:'#22C97A',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}><RotateCcw size={10} style={{verticalAlign:-1}}/></button></div>;
-  return <div style={{display:'flex',alignItems:'center',gap:3,justifyContent:'flex-end'}}><span style={{color:'#E04545',fontSize:10}}>{rp(val)}</span><button onClick={onToggle} style={{fontSize:8,padding:'1px 4px',borderRadius:4,border:'1px solid rgba(224,69,69,.2)',background:'rgba(224,69,69,.06)',color:'#E04545',cursor:'pointer',opacity:.7,fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}><X size={9}/></button></div>;
+  if(overridden) return <div style={{display:'flex',alignItems:'center',gap:3,justifyContent:'flex-end'}}><span style={{fontSize:9,color:'var(--muted)',textDecoration:'line-through'}}>{rp(val)}</span><button onClick={onToggle} style={{fontSize:9,padding:'1px 5px',borderRadius:4,border:'1px solid rgba(22,163,74,.3)',background:'rgba(22,163,74,.1)',color:'#16A34A',cursor:'pointer',fontFamily:"'Inter',sans-serif"}}><RotateCcw size={10} style={{verticalAlign:-1}}/></button></div>;
+  return <div style={{display:'flex',alignItems:'center',gap:3,justifyContent:'flex-end'}}><span style={{color:'#DC2626',fontSize:10}}>{rp(val)}</span><button onClick={onToggle} style={{fontSize:8,padding:'1px 4px',borderRadius:4,border:'1px solid rgba(220,38,38,.2)',background:'rgba(220,38,38,.06)',color:'#DC2626',cursor:'pointer',opacity:.7,fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}><X size={9}/></button></div>;
 }
 
 function TabelPerJam({ data, activeTTT, onEdit, onScheduleSave, isDark, projectKode='', isMd=false, bpjsPct={jht:2,pensiun:1,kes:1} }) {
   const solidBg0=isDark?'#121620':'#FFFFFF', solidBg1=isDark?'#181E2A':'#F8F9FC';
   const thB={padding:'5px 5px',fontSize:8.5,fontWeight:700,textAlign:'center',border:'1px solid #BDBDBD',whiteSpace:'nowrap'};
-  const th1={...thB,background:'#F4A010',color:'#1A0A00'}, th2={...thB,background:'#FFF2CC',color:'#7B5E00'};
+  const th1={...thB,background:'#F59E0B',color:'#1A0A00'}, th2={...thB,background:'#FFF2CC',color:'#7B5E00'};
   const th3={...thB,background:'#E2EFDA',color:'#276221'}, th4={...thB,background:'#FCE4D6',color:'#9C0006'};
   const th5={...thB,background:'#DAEEF3',color:'#0C4B6E'}, thE={...thB,background:'#FFFACD',color:'#7B5E00'};
   function td(c,b,bg){return{padding:'3px 5px',fontSize:10,textAlign:'right',border:'1px solid var(--border)',color:c||'var(--text)',fontWeight:b?700:400,background:bg||'transparent',whiteSpace:'nowrap'};}
@@ -1187,8 +1187,8 @@ function TabelPerJam({ data, activeTTT, onEdit, onScheduleSave, isDark, projectK
       <table style={{borderCollapse:'collapse',fontSize:10.5,whiteSpace:'nowrap',width:'100%'}}>
         <thead style={{position:'sticky',top:0,zIndex:20}}>
           <tr>
-            <th style={{...th1,width:30,minWidth: 30, position:'sticky',left:0,zIndex:30,background:'#F4A010'}} rowSpan={2}>#</th>
-            <th style={{...th1,minWidth:160,textAlign:'left',position:'sticky',left:25,zIndex:30,background:'#F4A010'}} rowSpan={2}>NAMA KARYAWAN</th>
+            <th style={{...th1,width:30,minWidth: 30, position:'sticky',left:0,zIndex:30,background:'#F59E0B'}} rowSpan={2}>#</th>
+            <th style={{...th1,minWidth:160,textAlign:'left',position:'sticky',left:25,zIndex:30,background:'#F59E0B'}} rowSpan={2}>NAMA KARYAWAN</th>
             <th style={{...th1,minWidth:90,textAlign:'left'}} rowSpan={2}>JABATAN</th>
             <th style={th1} rowSpan={2}>PTKP</th>
             <th style={thE} rowSpan={2}>GAJI POKOK <Pencil size={9} style={{verticalAlign:2}}/></th>
@@ -1215,7 +1215,7 @@ function TabelPerJam({ data, activeTTT, onEdit, onScheduleSave, isDark, projectK
         <tbody>
           {data.map((r,idx)=>{
             const isSel=selectedRow===r.employee_id;
-            const bg=isSel?'rgba(58,143,224,.16)':(idx%2===0?'':'rgba(0,0,0,.025)');
+            const bg=isSel?'rgba(37,99,235,.16)':(idx%2===0?'':'rgba(0,0,0,.025)');
             const stickyBg=isSel?(isDark?'#1B3A5C':'#DCEBFB'):(idx%2===0?solidBg0:solidBg1);
             return (<tr key={r.employee_id} onClick={()=>setSelectedRow(r.employee_id)} style={{cursor:'pointer',boxShadow:isSel?'inset 0 0 0 1.5px var(--blue)':'none'}}>
               <td style={{...td(),textAlign:'center',color:'var(--muted)',background:stickyBg,position:'sticky',left:0,zIndex:5}}>{idx+1}</td>
@@ -1244,8 +1244,8 @@ function TabelPerJam({ data, activeTTT, onEdit, onScheduleSave, isDark, projectK
                 <td style={{...td(),textAlign:'center',background:bg}}>{r.h_kerja||0}</td>
                 <td style={{...td(),textAlign:'right',background:bg}}>{rp(r.u_kerja||0)}</td>
               </>}
-              <td style={td('#22C97A',true,bg)}>{(r.jml_jam_lembur||0).toFixed(1)} jam</td>
-              <td style={td('#22C97A',true,bg)}>{rp(r.upah_lembur)}</td>
+              <td style={td('#16A34A',true,bg)}>{(r.jml_jam_lembur||0).toFixed(1)} jam</td>
+              <td style={td('#16A34A',true,bg)}>{rp(r.upah_lembur)}</td>
               <td style={{...td(),textAlign:'center',fontWeight:700,background:bg}}>{r.h_kerja||0}</td>
               {isMd && <td style={{...td(),background:'rgba(255,252,180,.25)',border:'1px solid rgba(200,160,0,.2)'}}><EditCell val={r.kekurangan_bulan_lalu||0} onSave={v=>handleEdit(r.employee_id,'kekurangan_bulan_lalu',v)}/></td>}
               <td style={td('var(--accent)',true,bg)}>{rp(r.gaji_kotor)}</td>
@@ -1253,13 +1253,13 @@ function TabelPerJam({ data, activeTTT, onEdit, onScheduleSave, isDark, projectK
               <td style={{...td(),padding:'2px 4px',background:bg}}><BpjsCell val={r.potongan_pensiun} overridden={r._no_pensiun} onToggle={()=>handleEdit(r.employee_id,'_no_pensiun',!r._no_pensiun)}/></td>
               <td style={{...td(),padding:'2px 4px',background:bg}}><BpjsCell val={r.potongan_kes} overridden={r._no_kes} onToggle={()=>handleEdit(r.employee_id,'_no_kes',!r._no_kes)}/></td>
               <td style={{...td(),padding:'2px 4px',background:r.potongan_alpa>0?'rgba(255,205,205,.15)':bg}}><BpjsCell val={r.potongan_alpa} overridden={r._no_alpa} onToggle={()=>handleEdit(r.employee_id,'_no_alpa',!r._no_alpa)}/></td>
-              <td style={{...td(),textAlign:'right',background:r.potongan_insentif>0?'rgba(255,205,205,.15)':bg,color:'#E04545'}}>{r.potongan_insentif>0?rp(r.potongan_insentif):'—'}</td>
+              <td style={{...td(),textAlign:'right',background:r.potongan_insentif>0?'rgba(255,205,205,.15)':bg,color:'#DC2626'}}>{r.potongan_insentif>0?rp(r.potongan_insentif):'—'}</td>
               {isKhawistaPiling&&<td style={{...td(),background:'rgba(255,252,180,.25)',border:'1px solid rgba(200,160,0,.2)'}}><EditCell val={r.pot_tabung_oksigen||0} onSave={v=>handleEdit(r.employee_id,'pot_tabung_oksigen',v)}/></td>}
-              <td style={td('#22C97A',true,bg)}>{rp(r.gaji_bersih)}</td>
+              <td style={td('#16A34A',true,bg)}>{rp(r.gaji_bersih)}</td>
               <td style={{...td(),textAlign:'center',color:r.izin>0?'var(--blue)':'var(--muted)',background:bg}}>{r.izin||''}</td>
               <td style={{...td(),textAlign:'center',color:r.sakit>0?'var(--accent)':'var(--muted)',background:bg}}>{r.sakit||''}</td>
-              <td style={{...td(),textAlign:'center',color:r.alpa>0?'#E04545':'var(--muted)',fontWeight:r.alpa>0?700:400,background:bg}}>{r.alpa||''}</td>
-              <td style={{...td(),textAlign:'center',color:r.cuti>0?'#22C97A':'var(--muted)',background:bg}}>{r.cuti||''}</td>
+              <td style={{...td(),textAlign:'center',color:r.alpa>0?'#DC2626':'var(--muted)',fontWeight:r.alpa>0?700:400,background:bg}}>{r.alpa||''}</td>
+              <td style={{...td(),textAlign:'center',color:r.cuti>0?'#16A34A':'var(--muted)',background:bg}}>{r.cuti||''}</td>
             </tr>);
           })}
         </tbody>
@@ -1297,7 +1297,7 @@ function TabelPerJam({ data, activeTTT, onEdit, onScheduleSave, isDark, projectK
 function TabelFlat({ data, activeTTT, onEdit, onScheduleSave, isDark, projectKode='', bpjsPct={jht:2,pensiun:1,kes:1} }) {
   const solidBg0=isDark?'#121620':'#FFFFFF', solidBg1=isDark?'#181E2A':'#F8F9FC';
   const thB={padding:'5px 5px',fontSize:8.5,fontWeight:700,textAlign:'center',border:'1px solid #BDBDBD',whiteSpace:'nowrap'};
-  const th1={...thB,background:'#F4A010',color:'#1A0A00'}, th2={...thB,background:'#FFF2CC',color:'#7B5E00'};
+  const th1={...thB,background:'#F59E0B',color:'#1A0A00'}, th2={...thB,background:'#FFF2CC',color:'#7B5E00'};
   const th3={...thB,background:'#E2EFDA',color:'#276221'}, th4={...thB,background:'#FCE4D6',color:'#9C0006'};
   const th5={...thB,background:'#DAEEF3',color:'#0C4B6E'}, thE={...thB,background:'#FFFACD',color:'#7B5E00'};
   function td(c,b,bg){return{padding:'3px 5px',fontSize:10,textAlign:'right',border:'1px solid var(--border)',color:c||'var(--text)',fontWeight:b?700:400,background:bg||'transparent',whiteSpace:'nowrap'};}
@@ -1315,8 +1315,8 @@ function TabelFlat({ data, activeTTT, onEdit, onScheduleSave, isDark, projectKod
       <table style={{borderCollapse:'collapse',fontSize:10.5,whiteSpace:'nowrap',width:'100%'}}>
         <thead style={{position:'sticky',top:0,zIndex:20}}>
           <tr>
-            <th style={{...th1,width:30,minWidth: 30, position:'sticky',left:0,zIndex:30,background:'#F4A010'}} rowSpan={2}>#</th>
-            <th style={{...th1,minWidth:160,textAlign:'left',position:'sticky',left:25,zIndex:30,background:'#F4A010'}} rowSpan={2}>NAMA KARYAWAN</th>
+            <th style={{...th1,width:30,minWidth: 30, position:'sticky',left:0,zIndex:30,background:'#F59E0B'}} rowSpan={2}>#</th>
+            <th style={{...th1,minWidth:160,textAlign:'left',position:'sticky',left:25,zIndex:30,background:'#F59E0B'}} rowSpan={2}>NAMA KARYAWAN</th>
             <th style={{...th1,minWidth:90,textAlign:'left'}} rowSpan={2}>JABATAN</th>
             <th style={th1} rowSpan={2}>PTKP</th>
             <th style={thE} rowSpan={2}>GAJI POKOK <Pencil size={9} style={{verticalAlign:2}}/></th>
@@ -1340,7 +1340,7 @@ function TabelFlat({ data, activeTTT, onEdit, onScheduleSave, isDark, projectKod
         <tbody>
           {data.map((r,idx)=>{
             const isSel=selectedRow===r.employee_id;
-            const bg=isSel?'rgba(58,143,224,.16)':(idx%2===0?'':'rgba(0,0,0,.025)');
+            const bg=isSel?'rgba(37,99,235,.16)':(idx%2===0?'':'rgba(0,0,0,.025)');
             const stickyBg=isSel?(isDark?'#1B3A5C':'#DCEBFB'):(idx%2===0?solidBg0:solidBg1);
             return (<tr key={r.employee_id} onClick={()=>setSelectedRow(r.employee_id)} style={{cursor:'pointer',boxShadow:isSel?'inset 0 0 0 1.5px var(--blue)':'none'}}>
               <td style={{...td(),textAlign:'center',color:'var(--muted)',background:stickyBg,position:'sticky',left:0,zIndex:5}}>{idx+1}</td>
@@ -1364,9 +1364,9 @@ function TabelFlat({ data, activeTTT, onEdit, onScheduleSave, isDark, projectKod
                 </td>
               ))}
               {!isKhawista && <>
-                <td style={{...td(),textAlign:'center',color:'#22C97A',fontWeight:700,background:bg}}>{r.l_sabtu||0}</td>
-                <td style={{...td(),textAlign:'center',color:'#22C97A',fontWeight:700,background:bg}}>{r.l_libur||0}</td>
-                <td style={td('#22C97A',true,bg)}>{rp(r.total_lembur_flat)}</td>
+                <td style={{...td(),textAlign:'center',color:'#16A34A',fontWeight:700,background:bg}}>{r.l_sabtu||0}</td>
+                <td style={{...td(),textAlign:'center',color:'#16A34A',fontWeight:700,background:bg}}>{r.l_libur||0}</td>
+                <td style={td('#16A34A',true,bg)}>{rp(r.total_lembur_flat)}</td>
               </>}
               <td style={{...td(),background:'rgba(255,252,180,.25)',border:'1px solid rgba(200,160,0,.2)'}}><EditCell val={r.uang_hadir||0} onSave={v=>handleEdit(r.employee_id,'uang_hadir',v)}/></td>
               <td style={{...td(),textAlign:'center',fontWeight:700,background:bg}}>{r.h_kerja||0}</td>
@@ -1375,12 +1375,12 @@ function TabelFlat({ data, activeTTT, onEdit, onScheduleSave, isDark, projectKod
               <td style={{...td(),padding:'2px 4px',background:bg}}><BpjsCell val={r.potongan_pensiun} overridden={r._no_pensiun} onToggle={()=>handleEdit(r.employee_id,'_no_pensiun',!r._no_pensiun)}/></td>
               <td style={{...td(),padding:'2px 4px',background:bg}}><BpjsCell val={r.potongan_kes} overridden={r._no_kes} onToggle={()=>handleEdit(r.employee_id,'_no_kes',!r._no_kes)}/></td>
               <td style={{...td(),padding:'2px 4px',background:r.potongan_alpa>0?'rgba(255,205,205,.15)':bg}}><BpjsCell val={r.potongan_alpa} overridden={r._no_alpa} onToggle={()=>handleEdit(r.employee_id,'_no_alpa',!r._no_alpa)}/></td>
-              <td style={{...td(),textAlign:'right',background:r.potongan_insentif>0?'rgba(255,205,205,.15)':bg,color:'#E04545'}}>{r.potongan_insentif>0?rp(r.potongan_insentif):'—'}</td>
-              <td style={td('#22C97A',true,bg)}>{rp(r.gaji_bersih)}</td>
+              <td style={{...td(),textAlign:'right',background:r.potongan_insentif>0?'rgba(255,205,205,.15)':bg,color:'#DC2626'}}>{r.potongan_insentif>0?rp(r.potongan_insentif):'—'}</td>
+              <td style={td('#16A34A',true,bg)}>{rp(r.gaji_bersih)}</td>
               <td style={{...td(),textAlign:'center',color:r.izin>0?'var(--blue)':'var(--muted)',background:bg}}>{r.izin||''}</td>
               <td style={{...td(),textAlign:'center',color:r.sakit>0?'var(--accent)':'var(--muted)',background:bg}}>{r.sakit||''}</td>
-              <td style={{...td(),textAlign:'center',color:r.alpa>0?'#E04545':'var(--muted)',fontWeight:r.alpa>0?700:400,background:bg}}>{r.alpa||''}</td>
-              <td style={{...td(),textAlign:'center',color:r.cuti>0?'#22C97A':'var(--muted)',background:bg}}>{r.cuti||''}</td>
+              <td style={{...td(),textAlign:'center',color:r.alpa>0?'#DC2626':'var(--muted)',fontWeight:r.alpa>0?700:400,background:bg}}>{r.alpa||''}</td>
+              <td style={{...td(),textAlign:'center',color:r.cuti>0?'#16A34A':'var(--muted)',background:bg}}>{r.cuti||''}</td>
             </tr>);
           })}
         </tbody>
@@ -1438,13 +1438,13 @@ function TabelHo({ data, activeTTT, onEdit, onScheduleSave, onEditInfo, isDark, 
   const isViewer = auth?.user?.can?.is_viewer || auth?.user?.can?.is_project_readonly || false;
   const solidBg0=isDark?'#121620':'#FFFFFF', solidBg1=isDark?'#181E2A':'#F8F9FC';
   const thB={padding:'5px 5px',fontSize:8.5,fontWeight:700,textAlign:'center',border:'1px solid #BDBDBD',whiteSpace:'nowrap'};
-  const th1={...thB,background:'#F4A010',color:'#1A0A00'}, th2={...thB,background:'#FFF2CC',color:'#7B5E00'};
+  const th1={...thB,background:'#F59E0B',color:'#1A0A00'}, th2={...thB,background:'#FFF2CC',color:'#7B5E00'};
   const th3={...thB,background:'#EAEAEA',color:'#333'}, th4={...thB,background:'#FCE4D6',color:'#9C0006'}, thE={...thB,background:'#FFFACD',color:'#7B5E00'};
   const thHist={...thB,background:'#F0F0F0',color:'#555',fontWeight:600,maxWidth:90,overflow:'hidden',textOverflow:'ellipsis'};
   function td(c,b,bg){return{padding:'3px 5px',fontSize:10,textAlign:'right',border:'1px solid var(--border)',color:c||'var(--text)',fontWeight:b?700:400,background:bg||'transparent',whiteSpace:'nowrap'};}
   function tdEdit(){return{...td(),background:'rgba(255,252,180,.25)',border:'1px solid rgba(200,160,0,.2)'};}
   function handleEdit(id,f,v){onEdit(id,f,v);onScheduleSave(id);}
-  const inpStyle={width:'100%',minWidth:82,border:'1px solid var(--border)',background:'var(--bg2)',color:'var(--text)',fontSize:9,textAlign:'center',outline:'none',padding:'2px 3px',borderRadius:3,fontFamily:"'Outfit',sans-serif"};
+  const inpStyle={width:'100%',minWidth:82,border:'1px solid var(--border)',background:'var(--bg2)',color:'var(--text)',fontSize:9,textAlign:'center',outline:'none',padding:'2px 3px',borderRadius:3,fontFamily:"'Inter',sans-serif"};
   const selStyle={...inpStyle,minWidth:64,cursor:'pointer'};
 
   const [histValues, setHistValues] = useState(()=>JSON.parse(JSON.stringify(salaryMatrix?.values||{})));
@@ -1480,8 +1480,8 @@ function TabelHo({ data, activeTTT, onEdit, onScheduleSave, onEditInfo, isDark, 
         <table style={{borderCollapse:'collapse',fontSize:10.5,whiteSpace:'nowrap',width:'100%'}}>
           <thead style={{position:'sticky',top:0,zIndex:20}}>
             <tr>
-              <th style={{...th1,width:30,minWidth:30,position:'sticky',left:0,zIndex:30,background:'#F4A010'}} rowSpan={2}>#</th>
-              <th style={{...th1,minWidth:160,textAlign:'left',position:'sticky',left:25,zIndex:30,background:'#F4A010'}} rowSpan={2}>NAMA KARYAWAN</th>
+              <th style={{...th1,width:30,minWidth:30,position:'sticky',left:0,zIndex:30,background:'#F59E0B'}} rowSpan={2}>#</th>
+              <th style={{...th1,minWidth:160,textAlign:'left',position:'sticky',left:25,zIndex:30,background:'#F59E0B'}} rowSpan={2}>NAMA KARYAWAN</th>
               <th style={th3} rowSpan={2}>UNIT</th>
               <th style={{...th1,minWidth:90,textAlign:'left'}} rowSpan={2}>JABATAN</th>
               <th style={th3} rowSpan={2}>STATUS</th>
@@ -1507,7 +1507,7 @@ function TabelHo({ data, activeTTT, onEdit, onScheduleSave, onEditInfo, isDark, 
           <tbody>
             {rows.map((r,idx)=>{
               const isSel=selectedRow===r.employee_id;
-              const bg=isSel?'rgba(58,143,224,.16)':(idx%2===0?'':'rgba(0,0,0,.025)');
+              const bg=isSel?'rgba(37,99,235,.16)':(idx%2===0?'':'rgba(0,0,0,.025)');
               const stickyBg=isSel?(isDark?'#1B3A5C':'#DCEBFB'):(idx%2===0?solidBg0:solidBg1);
               const rowValues = histValues[r.employee_id] || {};
               return (<tr key={r.employee_id} onClick={()=>setSelectedRow(r.employee_id)} style={{cursor:'pointer',boxShadow:isSel?'inset 0 0 0 1.5px var(--blue)':'none'}}>
@@ -1564,7 +1564,7 @@ function TabelHo({ data, activeTTT, onEdit, onScheduleSave, onEditInfo, isDark, 
                 <td style={{...td(),padding:'2px 4px',background:bg}}><BpjsCell val={r.potongan_jht} overridden={r._no_jht} onToggle={()=>handleEdit(r.employee_id,'_no_jht',!r._no_jht)}/></td>
                 <td style={{...td(),padding:'2px 4px',background:bg}}><BpjsCell val={r.potongan_pensiun} overridden={r._no_pensiun} onToggle={()=>handleEdit(r.employee_id,'_no_pensiun',!r._no_pensiun)}/></td>
                 <td style={{...td(),padding:'2px 4px',background:bg}}><BpjsCell val={r.potongan_kes} overridden={r._no_kes} onToggle={()=>handleEdit(r.employee_id,'_no_kes',!r._no_kes)}/></td>
-                <td style={td('#22C97A',true,bg)}>{rp(r.gaji_bersih)}</td>
+                <td style={td('#16A34A',true,bg)}>{rp(r.gaji_bersih)}</td>
               </tr>);
             })}
           </tbody>
@@ -1599,7 +1599,7 @@ function TabelHo({ data, activeTTT, onEdit, onScheduleSave, onEditInfo, isDark, 
 function TabelGabung({ data, activeTTT, onEdit, onScheduleSave, isDark, projectKode='', isMd=false, bpjsPct={jht:2,pensiun:1,kes:1} }) {
   const solidBg0=isDark?'#121620':'#FFFFFF', solidBg1=isDark?'#181E2A':'#F8F9FC';
   const thB={padding:'5px 5px',fontSize:8.5,fontWeight:700,textAlign:'center',border:'1px solid #BDBDBD',whiteSpace:'nowrap'};
-  const th1={...thB,background:'#F4A010',color:'#1A0A00'}, th2={...thB,background:'#FFF2CC',color:'#7B5E00'};
+  const th1={...thB,background:'#F59E0B',color:'#1A0A00'}, th2={...thB,background:'#FFF2CC',color:'#7B5E00'};
   const th3={...thB,background:'#E2EFDA',color:'#276221'}, th4={...thB,background:'#FCE4D6',color:'#9C0006'};
   const th5={...thB,background:'#DAEEF3',color:'#0C4B6E'}, thE={...thB,background:'#FFFACD',color:'#7B5E00'};
   function td(c,b,bg){return{padding:'3px 5px',fontSize:10,textAlign:'right',border:'1px solid var(--border)',color:c||'var(--text)',fontWeight:b?700:400,background:bg||'transparent',whiteSpace:'nowrap'};}
@@ -1624,8 +1624,8 @@ function TabelGabung({ data, activeTTT, onEdit, onScheduleSave, isDark, projectK
       <table style={{borderCollapse:'collapse',fontSize:10.5,whiteSpace:'nowrap',width:'100%'}}>
         <thead style={{position:'sticky',top:0,zIndex:20}}>
           <tr>
-            <th style={{...th1,width:30,minWidth: 30, position:'sticky',left:0,zIndex:30,background:'#F4A010'}} rowSpan={2}>#</th>
-            <th style={{...th1,minWidth:160,textAlign:'left',position:'sticky',left:25,zIndex:30,background:'#F4A010'}} rowSpan={2}>NAMA KARYAWAN</th>
+            <th style={{...th1,width:30,minWidth: 30, position:'sticky',left:0,zIndex:30,background:'#F59E0B'}} rowSpan={2}>#</th>
+            <th style={{...th1,minWidth:160,textAlign:'left',position:'sticky',left:25,zIndex:30,background:'#F59E0B'}} rowSpan={2}>NAMA KARYAWAN</th>
             <th style={{...th1,minWidth:85,textAlign:'left'}} rowSpan={2}>JABATAN</th>
             <th style={th1} rowSpan={2}>PTKP</th>
             <th style={thE} rowSpan={2}>GAJI POKOK <Pencil size={9} style={{verticalAlign:2}}/></th>
@@ -1653,7 +1653,7 @@ function TabelGabung({ data, activeTTT, onEdit, onScheduleSave, isDark, projectK
           {data.map((r,idx)=>{
             const isFlat=r.kelompok==='flat';
             const isSel=selectedRow===r.employee_id;
-            const bg=isSel?'rgba(58,143,224,.16)':(idx%2===0?'':'rgba(0,0,0,.025)');
+            const bg=isSel?'rgba(37,99,235,.16)':(idx%2===0?'':'rgba(0,0,0,.025)');
             const stickyBg=isSel?(isDark?'#1B3A5C':'#DCEBFB'):(idx%2===0?solidBg0:solidBg1);
             return (<tr key={r.employee_id} onClick={()=>setSelectedRow(r.employee_id)} style={{cursor:'pointer',boxShadow:isSel?'inset 0 0 0 1.5px var(--blue)':'none'}}>
               <td style={{...td(),textAlign:'center',color:'var(--muted)',background:stickyBg,position:'sticky',left:0,zIndex:5}}>{idx+1}</td>
@@ -1670,8 +1670,8 @@ function TabelGabung({ data, activeTTT, onEdit, onScheduleSave, isDark, projectK
                 <td style={{...td(),textAlign:'center',background:bg}}>{r.h_kerja||0}</td>
                 <td style={{...td(),textAlign:'right',background:bg}}>{rp(r.u_kerja||0)}</td>
               </>}
-              <td style={{...td('#22C97A',true,bg),fontSize:9}}>{isFlat?(isKhawista?'—':fmtFlatLembur(r)):((r.jml_jam_lembur||0)===0?'—':`${(r.jml_jam_lembur||0).toFixed(1)} jam`)}</td>
-              <td style={td('#22C97A',true,bg)}>{isFlat&&isKhawista?'—':rp(isFlat?r.total_lembur_flat:r.upah_lembur)}</td>
+              <td style={{...td('#16A34A',true,bg),fontSize:9}}>{isFlat?(isKhawista?'—':fmtFlatLembur(r)):((r.jml_jam_lembur||0)===0?'—':`${(r.jml_jam_lembur||0).toFixed(1)} jam`)}</td>
+              <td style={td('#16A34A',true,bg)}>{isFlat&&isKhawista?'—':rp(isFlat?r.total_lembur_flat:r.upah_lembur)}</td>
               <td style={{...td(),textAlign:'center',fontWeight:700,background:bg}}>{r.h_kerja||0}</td>
               {isMd && <td style={{...td(),background:'rgba(255,252,180,.25)',border:'1px solid rgba(200,160,0,.2)'}}><EditCell val={r.kekurangan_bulan_lalu||0} onSave={v=>handleEdit(r.employee_id,'kekurangan_bulan_lalu',v)}/></td>}
               <td style={td('var(--accent)',true,bg)}>{rp(r.gaji_kotor)}</td>
@@ -1679,12 +1679,12 @@ function TabelGabung({ data, activeTTT, onEdit, onScheduleSave, isDark, projectK
               <td style={{...td(),padding:'2px 4px',background:bg}}><BpjsCell val={r.potongan_pensiun} overridden={r._no_pensiun} onToggle={()=>handleEdit(r.employee_id,'_no_pensiun',!r._no_pensiun)}/></td>
               <td style={{...td(),padding:'2px 4px',background:bg}}><BpjsCell val={r.potongan_kes} overridden={r._no_kes} onToggle={()=>handleEdit(r.employee_id,'_no_kes',!r._no_kes)}/></td>
               <td style={{...td(),padding:'2px 4px',background:r.potongan_alpa>0?'rgba(255,205,205,.15)':bg}}><BpjsCell val={r.potongan_alpa} overridden={r._no_alpa} onToggle={()=>handleEdit(r.employee_id,'_no_alpa',!r._no_alpa)}/></td>
-              <td style={{...td(),textAlign:'right',background:r.potongan_insentif>0?'rgba(255,205,205,.15)':bg,color:'#E04545'}}>{r.potongan_insentif>0?rp(r.potongan_insentif):'—'}</td>
-              <td style={td('#22C97A',true,bg)}>{rp(r.gaji_bersih)}</td>
+              <td style={{...td(),textAlign:'right',background:r.potongan_insentif>0?'rgba(255,205,205,.15)':bg,color:'#DC2626'}}>{r.potongan_insentif>0?rp(r.potongan_insentif):'—'}</td>
+              <td style={td('#16A34A',true,bg)}>{rp(r.gaji_bersih)}</td>
               <td style={{...td(),textAlign:'center',color:r.izin>0?'var(--blue)':'var(--muted)',background:bg}}>{r.izin||''}</td>
               <td style={{...td(),textAlign:'center',color:r.sakit>0?'var(--accent)':'var(--muted)',background:bg}}>{r.sakit||''}</td>
-              <td style={{...td(),textAlign:'center',color:r.alpa>0?'#E04545':'var(--muted)',fontWeight:r.alpa>0?700:400,background:bg}}>{r.alpa||''}</td>
-              <td style={{...td(),textAlign:'center',color:r.cuti>0?'#22C97A':'var(--muted)',background:bg}}>{r.cuti||''}</td>
+              <td style={{...td(),textAlign:'center',color:r.alpa>0?'#DC2626':'var(--muted)',fontWeight:r.alpa>0?700:400,background:bg}}>{r.alpa||''}</td>
+              <td style={{...td(),textAlign:'center',color:r.cuti>0?'#16A34A':'var(--muted)',background:bg}}>{r.cuti||''}</td>
             </tr>);
           })}
         </tbody>
@@ -1752,7 +1752,7 @@ function TarifInput({ val, onChange, color='#276221' }) {
         style={{
           width:'100%', textAlign:'right', fontSize:11, fontWeight:700,
           background:'transparent', border:'none', outline:'none',
-          fontFamily:"'Outfit',sans-serif", color, padding:'2px 4px',
+          fontFamily:"'Inter',sans-serif", color, padding:'2px 4px',
         }}
       />
     );
@@ -1763,7 +1763,7 @@ function TarifInput({ val, onChange, color='#276221' }) {
       style={{
         textAlign:'right', fontSize:11, fontWeight:700, cursor:'pointer',
         color: val > 0 ? color : 'var(--muted)', padding:'2px 4px',
-        fontFamily:"'Outfit',sans-serif",
+        fontFamily:"'Inter',sans-serif",
       }}>
       {val > 0 ? rp(val) : <span style={{fontSize:8.5, opacity:.4}}>edit</span>}
     </div>
@@ -1799,7 +1799,7 @@ function HariInput({ val, onChange, color='#276221' }) {
         style={{
           width:'100%', textAlign:'right', fontSize:11, fontWeight:700,
           background:'transparent', border:'none', outline:'none',
-          fontFamily:"'Outfit',sans-serif", color, padding:'2px 4px',
+          fontFamily:"'Inter',sans-serif", color, padding:'2px 4px',
         }}
       />
     );
@@ -1810,7 +1810,7 @@ function HariInput({ val, onChange, color='#276221' }) {
       style={{
         textAlign:'right', fontSize:11, fontWeight:700, cursor:'pointer',
         color: val > 0 ? color : 'var(--muted)', padding:'2px 4px',
-        fontFamily:"'Outfit',sans-serif",
+        fontFamily:"'Inter',sans-serif",
       }}>
       {val > 0 ? val : <span style={{fontSize:8.5, opacity:.4}}>edit</span>}
     </div>
@@ -1933,13 +1933,13 @@ function TabelOvertimeCustom({ tahun, bulan, token, isViewer=false, subGroup='al
   const totalAll    = totalSabtu + totalMinggu;
 
   const thB = {padding:'5px 8px',fontSize:8.5,fontWeight:700,textAlign:'center',border:'1px solid #BDBDBD',whiteSpace:'nowrap'};
-  const th1 = {...thB,background:'#F4A010',color:'#1A0A00'};
+  const th1 = {...thB,background:'#F59E0B',color:'#1A0A00'};
   const th3 = {...thB,background:'#E2EFDA',color:'#276221'};
   const thE = {...thB,background:'#FFFACD',color:'#7B5E00'};
   const inpStyle = {
     width:'100%',textAlign:'right',fontSize:11,fontWeight:700,
     background:'transparent',border:'none',outline:'none',
-    fontFamily:"'Outfit',sans-serif",color:'#22C97A',padding:'2px 4px',
+    fontFamily:"'Inter',sans-serif",color:'#16A34A',padding:'2px 4px',
   };
 
   if (loading) return (
@@ -1949,7 +1949,7 @@ function TabelOvertimeCustom({ tahun, bulan, token, isViewer=false, subGroup='al
   return (
     <div>
       {/* Header */}
-      <div style={{padding:'10px 16px',background:'rgba(232,160,32,.06)',borderBottom:'1px solid var(--border)',display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}>
+      <div style={{padding:'10px 16px',background:'rgba(217,119,6,.06)',borderBottom:'1px solid var(--border)',display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}>
         <div style={{fontSize:11.5,color:'var(--muted2)'}}>
           <b style={{color:'var(--accent)'}}><AlarmClock size={12} style={{verticalAlign:'-2px'}}/> Overtime Custom — KHAWISTA</b>
           <span style={{marginLeft:10}}>Tarif per orang bisa berbeda · Hari otomatis dari timesheet</span>
@@ -1958,7 +1958,7 @@ function TabelOvertimeCustom({ tahun, bulan, token, isViewer=false, subGroup='al
           <span style={{fontSize:11,color:'var(--muted)'}}>{displayed.length} dari {members.length} anggota</span>
           {!isViewer && (
             <button onClick={()=>setShowAdd(v=>!v)}
-              style={{padding:'5px 12px',borderRadius:7,border:'1px solid rgba(34,201,122,.3)',background:'rgba(34,201,122,.08)',color:'var(--green)',fontSize:11.5,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:5}}>
+              style={{padding:'5px 12px',borderRadius:7,border:'1px solid rgba(22,163,74,.3)',background:'rgba(22,163,74,.08)',color:'var(--green)',fontSize:11.5,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:5}}>
               <Plus size={12}/> Tambah
             </button>
           )}
@@ -1974,7 +1974,7 @@ function TabelOvertimeCustom({ tahun, bulan, token, isViewer=false, subGroup='al
               ? <span style={{fontSize:11,color:'var(--muted)'}}>Semua karyawan sudah ada di daftar</span>
               : notAdded.map(r => (
                 <button key={r.employee_id} onClick={() => addMember(r.employee_id)}
-                  style={{padding:'4px 10px',borderRadius:99,border:'1px solid var(--border)',background:'var(--card)',color:'var(--text)',fontSize:11,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                  style={{padding:'4px 10px',borderRadius:99,border:'1px solid var(--border)',background:'var(--card)',color:'var(--text)',fontSize:11,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                   + {r.nama_lengkap} <span style={{fontSize:9,color:'var(--muted)'}}>({r.jabatan})</span>
                 </button>
               ))
@@ -2046,7 +2046,7 @@ function TabelOvertimeCustom({ tahun, bulan, token, isViewer=false, subGroup='al
                     {subtotalSabtu>0?rp(subtotalSabtu):'—'}
                   </td>
                   {/* Minggu tarif - input */}
-                  <td style={{border:'1px solid rgba(58,143,224,.25)',background:'rgba(218,238,243,.2)',padding:'2px 4px'}}>
+                  <td style={{border:'1px solid rgba(37,99,235,.25)',background:'rgba(218,238,243,.2)',padding:'2px 4px'}}>
                     {isViewer
                       ? <span style={{padding:'1px 4px',fontSize:11,color:'var(--blue)'}}>{rp(r.minggu_tarif||0)}</span>
                       : <TarifInput val={r.minggu_tarif||0} color='var(--blue)'
@@ -2054,7 +2054,7 @@ function TabelOvertimeCustom({ tahun, bulan, token, isViewer=false, subGroup='al
                     }
                   </td>
                   {/* Minggu hari - editable, auto dari timesheet */}
-                  <td style={{border:'1px solid rgba(58,143,224,.25)',background:'rgba(218,238,243,.2)',padding:'2px 4px'}}>
+                  <td style={{border:'1px solid rgba(37,99,235,.25)',background:'rgba(218,238,243,.2)',padding:'2px 4px'}}>
                     <div style={{display:'flex',alignItems:'center',gap:3}}>
                       {isViewer
                         ? <span style={{fontSize:11,fontWeight:700,color:'var(--blue)',padding:'2px 4px'}}>{r.minggu_hari||0}</span>
@@ -2077,13 +2077,13 @@ function TabelOvertimeCustom({ tahun, bulan, token, isViewer=false, subGroup='al
                   <td style={{padding:'5px 10px',textAlign:'right',fontWeight:700,fontSize:12,
                     color:total>0?'var(--accent)':'var(--muted)',
                     border:'1px solid var(--border)',
-                    background:total>0?'rgba(232,160,32,.08)':bg}}>
+                    background:total>0?'rgba(217,119,6,.08)':bg}}>
                     {total>0?rp(total):'—'}
                   </td>
                   {!isViewer && (
                     <td style={{padding:'4px',textAlign:'center',border:'1px solid var(--border)',background:bg}}>
                       <button onClick={()=>removeMember(r.employee_id)}
-                        style={{padding:'2px 8px',borderRadius:6,border:'1px solid rgba(224,69,69,.3)',background:'rgba(224,69,69,.08)',color:'#E04545',fontSize:11,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}>
+                        style={{padding:'2px 8px',borderRadius:6,border:'1px solid rgba(220,38,38,.3)',background:'rgba(220,38,38,.08)',color:'#DC2626',fontSize:11,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}>
                         <Trash2 size={11}/>
                       </button>
                     </td>
@@ -2141,20 +2141,20 @@ function TabelOvertime({ dataFlat, allFlat, onOvertimeChange, token, tahun, bula
   const totalBiasa=displayed.reduce((s,r)=>s+(ot[r.employee_id]?.lembur_biasa||0),0);
   const totalLembur=(totalSabtu*75000)+(totalLibur*200000)+(totalBiasa*20000);
   const thB={padding:'6px 8px',fontSize:8.5,fontWeight:700,textAlign:'center',border:'1px solid #BDBDBD',whiteSpace:'nowrap'};
-  const th1={...thB,background:'#F4A010',color:'#1A0A00'}, th3={...thB,background:'#E2EFDA',color:'#276221'}, thE={...thB,background:'#FFFACD',color:'#7B5E00'};
+  const th1={...thB,background:'#F59E0B',color:'#1A0A00'}, th3={...thB,background:'#E2EFDA',color:'#276221'}, thE={...thB,background:'#FFFACD',color:'#7B5E00'};
   return (
     <div>
-      <div style={{padding:'10px 16px',background:'rgba(232,160,32,.06)',borderBottom:'1px solid var(--border)',display:'flex',alignItems:'center',justifyContent:'space-between',gap:12}}>
+      <div style={{padding:'10px 16px',background:'rgba(217,119,6,.06)',borderBottom:'1px solid var(--border)',display:'flex',alignItems:'center',justifyContent:'space-between',gap:12}}>
         <div style={{fontSize:11.5,color:'var(--muted2)'}}><b style={{color:'var(--accent)',display:'inline-flex',alignItems:'center',gap:5}}><AlarmClock size={13}/> Overtime — Kelompok FLAT</b><span style={{marginLeft:10}}>L Sabtu ×75rb · L Libur ×200rb · Lembur Biasa ×20rb</span></div>
         <div style={{display:'flex',gap:8,alignItems:'center'}}>
           <span style={{fontSize:11,color:'var(--muted)'}}>{displayed.length} anggota</span>
-          {!isViewer && <button onClick={()=>setShowAdd(v=>!v)} style={{padding:'5px 12px',borderRadius:7,border:'1px solid rgba(34,201,122,.3)',background:'rgba(34,201,122,.08)',color:'var(--green)',fontSize:11.5,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:5}}><Plus size={12}/> Tambah</button>}
+          {!isViewer && <button onClick={()=>setShowAdd(v=>!v)} style={{padding:'5px 12px',borderRadius:7,border:'1px solid rgba(22,163,74,.3)',background:'rgba(22,163,74,.08)',color:'var(--green)',fontSize:11.5,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:5}}><Plus size={12}/> Tambah</button>}
         </div>
       </div>
       {showAdd&&(<div style={{padding:'10px 16px',background:'var(--bg3)',borderBottom:'1px solid var(--border)'}}>
         <div style={{display:'flex',flexWrap:'wrap',gap:6}}>
           {notAdded.length===0?<span style={{fontSize:11,color:'var(--muted)'}}>Semua karyawan FLAT sudah ada di daftar</span>
-            :notAdded.map(r=>(<button key={r.employee_id} onClick={()=>addMember(r.employee_id)} style={{padding:'4px 10px',borderRadius:99,border:'1px solid var(--border)',background:'var(--card)',color:'var(--text)',fontSize:11,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>+ {r.nama_lengkap} <span style={{fontSize:9,color:'var(--muted)'}}>({r.jabatan})</span></button>))}
+            :notAdded.map(r=>(<button key={r.employee_id} onClick={()=>addMember(r.employee_id)} style={{padding:'4px 10px',borderRadius:99,border:'1px solid var(--border)',background:'var(--card)',color:'var(--text)',fontSize:11,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>+ {r.nama_lengkap} <span style={{fontSize:9,color:'var(--muted)'}}>({r.jabatan})</span></button>))}
         </div>
       </div>)}
       <div style={{overflowX:'auto',overflowY:'auto',maxHeight:'calc(100vh - 200px)'}}>
@@ -2173,7 +2173,7 @@ function TabelOvertime({ dataFlat, allFlat, onOvertimeChange, token, tahun, bula
               const o=ot[r.employee_id]||{l_sabtu:0,l_libur:0,lembur_biasa:0};
               const bs=o.l_sabtu*75000, bl=o.l_libur*200000, bb=o.lembur_biasa*20000, tt=bs+bl+bb;
               const bg=idx%2===0?'var(--card)':'var(--bg3)';
-              const inp={width:'100%',textAlign:'center',fontSize:14,fontWeight:700,background:'transparent',border:'none',outline:'none',fontFamily:"'Outfit',sans-serif",color:'#22C97A',padding:'2px 0'};
+              const inp={width:'100%',textAlign:'center',fontSize:14,fontWeight:700,background:'transparent',border:'none',outline:'none',fontFamily:"'Inter',sans-serif",color:'#16A34A',padding:'2px 0'};
               return (<tr key={r.employee_id}>
                 <td style={{padding:'4px 8px',textAlign:'center',color:'var(--muted)',fontSize:10,border:'1px solid var(--border)',background:bg}}>{idx+1}</td>
                 <td style={{padding:'5px 10px',fontWeight:600,fontSize:12,border:'1px solid var(--border)',background:bg}}>{r.nama_lengkap}</td>
@@ -2182,7 +2182,7 @@ function TabelOvertime({ dataFlat, allFlat, onOvertimeChange, token, tahun, bula
                     onChange={e=>{ if(!isViewer) setField(r.employee_id,'l_sabtu',e.target.value); }}
                     disabled={isViewer}
                     style={{...inp, cursor:isViewer?'default':'text', opacity:isViewer?0.6:1}}/></td>
-                <td style={{padding:'5px 8px',textAlign:'right',fontWeight:600,color:'#22C97A',fontSize:11,border:'1px solid var(--border)',background:bg}}>{bs>0?rp(bs):'—'}</td>
+                <td style={{padding:'5px 8px',textAlign:'right',fontWeight:600,color:'#16A34A',fontSize:11,border:'1px solid var(--border)',background:bg}}>{bs>0?rp(bs):'—'}</td>
                 <td style={{border:'1px solid rgba(200,160,0,.3)',background:'rgba(255,252,180,.3)',padding:'2px 4px'}}><input type="number" min="0" max="10" value={o.l_libur}
                   onChange={e=>{ if(!isViewer) setField(r.employee_id,'l_libur',e.target.value); }}
                   disabled={isViewer}
@@ -2193,8 +2193,8 @@ function TabelOvertime({ dataFlat, allFlat, onOvertimeChange, token, tahun, bula
                   disabled={isViewer}
                   style={{...inp, color:'var(--muted2)', cursor:isViewer?'default':'text', opacity:isViewer?0.6:1}}/></td>
                 <td style={{padding:'5px 8px',textAlign:'right',fontWeight:600,color:'var(--muted2)',fontSize:11,border:'1px solid var(--border)',background:bg}}>{bb>0?rp(bb):'—'}</td>
-                <td style={{padding:'5px 10px',textAlign:'right',fontWeight:700,fontSize:12,color:tt>0?'var(--accent)':'var(--muted)',border:'1px solid var(--border)',background:tt>0?'rgba(232,160,32,.08)':bg}}>{tt>0?rp(tt):'—'}</td>
-                <td style={{padding:'4px',textAlign:'center',border:'1px solid var(--border)',background:bg}}><button onClick={()=>removeMember(r.employee_id)} style={{padding:'2px 8px',borderRadius:6,border:'1px solid rgba(224,69,69,.3)',background:'rgba(224,69,69,.08)',color:'#E04545',fontSize:11,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center'}}><Trash2 size={11}/></button></td>
+                <td style={{padding:'5px 10px',textAlign:'right',fontWeight:700,fontSize:12,color:tt>0?'var(--accent)':'var(--muted)',border:'1px solid var(--border)',background:tt>0?'rgba(217,119,6,.08)':bg}}>{tt>0?rp(tt):'—'}</td>
+                <td style={{padding:'4px',textAlign:'center',border:'1px solid var(--border)',background:bg}}><button onClick={()=>removeMember(r.employee_id)} style={{padding:'2px 8px',borderRadius:6,border:'1px solid rgba(220,38,38,.3)',background:'rgba(220,38,38,.08)',color:'#DC2626',fontSize:11,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center'}}><Trash2 size={11}/></button></td>
               </tr>);
             })}
             {displayed.length===0&&<tr><td colSpan={11} style={{padding:24,textAlign:'center',color:'var(--muted)'}}>Belum ada anggota. Klik <b style={{display:'inline-flex',alignItems:'center',gap:3}}><Plus size={11}/> Tambah</b>.</td></tr>}
@@ -2362,13 +2362,13 @@ export default function DataGaji({ tahun, bulan, bulan_nama, bulan_list, rows=[]
   const isHoProject = (project_info?.tipe_gaji||'') === 'ho';
 
   const TABS = [
-      {key:'semua',    label:`Semua (${dataSemua.length})`,  icon:Users,       bg:'linear-gradient(135deg,#E8A020,#A06010)'},
-      ...(!isHoProject ? [{key:'jam', label:`Per Jam (${dataJam.length})`, icon:Timer, bg:'linear-gradient(135deg,#22C97A,#148050)'}] : []),
+      {key:'semua',    label:`Semua (${dataSemua.length})`,  icon:Users,       bg:'#D97706'},
+      ...(!isHoProject ? [{key:'jam', label:`Per Jam (${dataJam.length})`, icon:Timer, bg:'#16A34A'}] : []),
       ...(!isMdProject && !isHoProject ? [
-          {key:'flat',     label:`Flat (${dataFlat.length})`,    icon:ClipboardList, bg:'linear-gradient(135deg,#3A8FE0,#1A5FA0)'},
-          {key:'overtime', label:`Overtime (${dataFlat.length})`,   icon:AlarmClock, bg:'linear-gradient(135deg,#9B59B6,#6C3483)'},
+          {key:'flat',     label:`Flat (${dataFlat.length})`,    icon:ClipboardList, bg:'#2563EB'},
+          {key:'overtime', label:`Overtime (${dataFlat.length})`,   icon:AlarmClock, bg:'#7C3AED'},
       ] : []),
-      {key:'panduan',  label:'Panduan Perhitungan',           icon:BookOpen, bg:'linear-gradient(135deg,#E04545,#901010)'},
+      {key:'panduan',  label:'Panduan Perhitungan',           icon:BookOpen, bg:'#DC2626'},
   ];
 
   return (
@@ -2378,11 +2378,11 @@ export default function DataGaji({ tahun, bulan, bulan_nama, bulan_list, rows=[]
 
       <div style={{display:'flex',gap:10,marginBottom:16,flexWrap:'wrap',alignItems:'center'}}>
         <select value={selBulan} onChange={e=>{setSelBulan(+e.target.value);navigate(selTahun,e.target.value);}}
-          style={{padding:'7px 11px',borderRadius:8,border:'1px solid var(--border)',background:'var(--card)',color:'var(--text)',fontSize:12.5,fontFamily:"'Outfit',sans-serif"}}>
+          style={{padding:'7px 11px',borderRadius:8,border:'1px solid var(--border)',background:'var(--card)',color:'var(--text)',fontSize:12.5,fontFamily:"'Inter',sans-serif"}}>
           {Object.entries(bulan_list).map(([k,v])=><option key={k} value={k}>{v}</option>)}
         </select>
         <select value={selTahun} onChange={e=>{setSelTahun(+e.target.value);navigate(e.target.value,selBulan);}}
-          style={{padding:'7px 11px',borderRadius:8,border:'1px solid var(--border)',background:'var(--card)',color:'var(--text)',fontSize:12.5,fontFamily:"'Outfit',sans-serif"}}>
+          style={{padding:'7px 11px',borderRadius:8,border:'1px solid var(--border)',background:'var(--card)',color:'var(--text)',fontSize:12.5,fontFamily:"'Inter',sans-serif"}}>
           {tahunList.map(y=><option key={y} value={y}>{y}</option>)}
         </select>
         <div style={{position:'relative',flex:1,minWidth:180,maxWidth:280}}>
@@ -2393,7 +2393,7 @@ export default function DataGaji({ tahun, bulan, bulan_nama, bulan_list, rows=[]
         </div>
         <div style={{marginLeft:'auto',display:'flex',gap:8,alignItems:'center'}}>
         <a href={`/timesheet/data-gaji/export?tahun=${tahun}&bulan=${bulan}`}
-          style={{padding:'8px 14px',borderRadius:8,border:'1px solid rgba(34,201,122,.3)',background:'rgba(34,201,122,.08)',color:'var(--green)',fontSize:12,fontWeight:600,textDecoration:'none',display:'flex',alignItems:'center',gap:6}}>
+          style={{padding:'8px 14px',borderRadius:8,border:'1px solid rgba(22,163,74,.3)',background:'rgba(22,163,74,.08)',color:'var(--green)',fontSize:12,fontWeight:600,textDecoration:'none',display:'flex',alignItems:'center',gap:6}}>
           <Download size={13}/> Export Excel
         </a>
         <a href={`/timesheet/slip-gaji?tahun=${tahun}&bulan=${bulan}`}
@@ -2407,12 +2407,12 @@ export default function DataGaji({ tahun, bulan, bulan_nama, bulan_list, rows=[]
         {[
           {l:'Total Karyawan',    v:`${aktif.length} orang`, c:'var(--blue)'},
           {l:'Total Gaji Kotor',  v:rpFmt(totalKotor),       c:'var(--accent)'},
-          {l:'Total Potongan',    v:rpFmt(totalPot),          c:'#E04545'},
-          {l:'Total Gaji Bersih', v:rpFmt(totalBersih),       c:'#22C97A'},
+          {l:'Total Potongan',    v:rpFmt(totalPot),          c:'#DC2626'},
+          {l:'Total Gaji Bersih', v:rpFmt(totalBersih),       c:'#16A34A'},
         ].map((s,i)=>(
           <div key={i} className="panel" style={{padding:'12px 16px'}}>
             <div style={{fontSize:10,color:'var(--muted)',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:4}}>{s.l}</div>
-            <div style={{fontFamily:'Syne,sans-serif',fontSize:16,fontWeight:700,color:s.c}}>{s.v}</div>
+            <div style={{fontFamily:'Inter,sans-serif',fontSize:16,fontWeight:700,color:s.c}}>{s.v}</div>
           </div>
         ))}
       </div>
@@ -2424,7 +2424,7 @@ export default function DataGaji({ tahun, bulan, bulan_nama, bulan_list, rows=[]
             <div style={{display:'flex',gap:4,marginLeft:16,flexWrap:'wrap'}}>
               {TABS.map(t=>(
                 <button key={t.key} onClick={()=>setActiveTab(t.key)}
-                  style={{padding:'5px 14px',borderRadius:99,border:'none',fontSize:11.5,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",
+                  style={{padding:'5px 14px',borderRadius:99,border:'none',fontSize:11.5,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",
                     display:'flex',alignItems:'center',gap:6,
                     background:activeTab===t.key?t.bg:'var(--bg3)',
                     color:activeTab===t.key?'#fff':'var(--muted2)'}}>
@@ -2437,25 +2437,25 @@ export default function DataGaji({ tahun, bulan, bulan_nama, bulan_list, rows=[]
             <div style={{display:'flex',alignItems:'center',gap:10}}>
               <button onClick={()=>setShowTttModal(true)}
                 style={{padding:'5px 12px',borderRadius:7,border:'1px solid var(--border)',background:'var(--card)',
-                  color:'var(--muted2)',fontSize:11.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif",
+                  color:'var(--muted2)',fontSize:11.5,cursor:'pointer',fontFamily:"'Inter',sans-serif",
                   display:'flex',alignItems:'center',gap:5}}>
                 TTT
-                <span style={{fontSize:10,background:'rgba(232,160,32,.15)',color:'var(--accent)',padding:'1px 6px',borderRadius:99,fontWeight:700}}>
+                <span style={{fontSize:10,background:'rgba(217,119,6,.15)',color:'var(--accent)',padding:'1px 6px',borderRadius:99,fontWeight:700}}>
                   {activeTTT.length} aktif
                 </span>
               </button>
               <button onClick={()=>setShowBpjsTtdModal(true)}
                 style={{padding:'5px 12px',borderRadius:7,border:'1px solid var(--border)',background:'var(--card)',
-                  color:'var(--muted2)',fontSize:11.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif",
+                  color:'var(--muted2)',fontSize:11.5,cursor:'pointer',fontFamily:"'Inter',sans-serif",
                   display:'flex',alignItems:'center',gap:5}}>
                 BPJS & TTD
-                <span style={{fontSize:10,background:'rgba(232,160,32,.15)',color:'var(--accent)',padding:'1px 6px',borderRadius:99,fontWeight:700}}>
+                <span style={{fontSize:10,background:'rgba(217,119,6,.15)',color:'var(--accent)',padding:'1px 6px',borderRadius:99,fontWeight:700}}>
                   JHT {bpjsPct.jht}% P {bpjsPct.pensiun}% Kes {bpjsPct.kes}%
                 </span>
               </button>
               <button onClick={()=>router.visit('/pph21-ter-config')}
                 style={{padding:'5px 12px',borderRadius:7,border:'1px solid var(--border)',background:'var(--card)',
-                  color:'var(--muted2)',fontSize:11.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif",
+                  color:'var(--muted2)',fontSize:11.5,cursor:'pointer',fontFamily:"'Inter',sans-serif",
                   display:'flex',alignItems:'center',gap:5}}>
                 PPh21 (TER)
               </button>
@@ -2469,10 +2469,10 @@ export default function DataGaji({ tahun, bulan, bulan_nama, bulan_list, rows=[]
         {hasSubGroup && (() => {
           const subGroupOpts = SUB_GROUP_OPTIONS[(project_info?.kode||'').toLowerCase()] || [];
           const SG_GRADIENTS = [
-            'linear-gradient(135deg,#E8A020,#A06010)',
-            'linear-gradient(135deg,#3A8FE0,#1A5FA0)',
-            'linear-gradient(135deg,#22C97A,#148050)',
-            'linear-gradient(135deg,#9B59B6,#6B3D80)',
+            '#D97706',
+            '#2563EB',
+            '#16A34A',
+            '#7C3AED',
           ];
           const tabs = [
             { key:'all', label:'Semua', icon:null },
@@ -2486,7 +2486,7 @@ export default function DataGaji({ tahun, bulan, bulan_nama, bulan_list, rows=[]
                   style={{
                     padding:'4px 12px', borderRadius:99,
                     fontSize:11.5, fontWeight:600, cursor:'pointer',
-                    fontFamily:"'Outfit',sans-serif",
+                    fontFamily:"'Inter',sans-serif",
                     display:'inline-flex', alignItems:'center', gap:5,
                     background: subGroupTab===t.key ? (t.gradient || 'var(--bg2)') : 'var(--bg3)',
                     color: subGroupTab===t.key && t.key!=='all' ? '#fff' : subGroupTab===t.key ? 'var(--text)' : 'var(--muted2)',

@@ -6,25 +6,25 @@ import { User, Camera, Trash2, Save, Loader2, Lock, Eye, EyeOff, TriangleAlert, 
 const INP = {
   background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
   borderRadius:8, padding:'8px 11px', fontSize:12.5,
-  fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
+  fontFamily:"'Inter',sans-serif", outline:'none', width:'100%', boxSizing:'border-box',
 };
 const LBL = { fontSize:10.5, color:'var(--muted)', marginBottom:4, display:'block' };
 const BTN = {
   padding:'8px 18px', borderRadius:8, border:'none', fontSize:12.5, fontWeight:700, cursor:'pointer',
-  fontFamily:"'Outfit',sans-serif", display:'inline-flex', alignItems:'center', gap:6,
+  fontFamily:"'Inter',sans-serif", display:'inline-flex', alignItems:'center', gap:6,
 };
 const MAKS_FOTO_MB = 2;
 
 function ErrorText({ children }) {
   if (!children) return null;
-  return <div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#E04545',marginTop:4}}><TriangleAlert size={12}/>{children}</div>;
+  return <div style={{display:'flex',alignItems:'center',gap:4,fontSize:10.5,color:'#DC2626',marginTop:4}}><TriangleAlert size={12}/>{children}</div>;
 }
 
 function PasswordInput({ value, onChange, placeholder, hasError }) {
   const [show, setShow] = useState(false);
   return (
     <div style={{position:'relative'}}>
-      <input type={show?'text':'password'} style={{...INP,paddingRight:32,borderColor:hasError?'#E04545':'var(--border)'}}
+      <input type={show?'text':'password'} style={{...INP,paddingRight:32,borderColor:hasError?'#DC2626':'var(--border)'}}
         value={value} placeholder={placeholder} onChange={onChange} autoComplete="new-password" />
       <button type="button" onClick={()=>setShow(s=>!s)} tabIndex={-1}
         style={{position:'absolute',right:8,top:'50%',transform:'translateY(-50%)',background:'none',border:'none',padding:2,color:'var(--muted)',cursor:'pointer',display:'flex'}}>
@@ -115,11 +115,11 @@ export default function AkunIndex({ akun, project_kantor = [] }) {
       `}</style>
       <ConfirmModal open={confirmHapus} onCancel={()=>setConfirmHapus(false)} onConfirm={hapusFoto}
         title="Hapus Foto Profil" message="Foto profil akan dihapus dan diganti inisial nama. Lanjutkan?"
-        confirmLabel="Ya, Hapus" icon={<Trash2 size={28} color="#E04545"/>} />
+        confirmLabel="Ya, Hapus" icon={<Trash2 size={28} color="#DC2626"/>} />
       <ConfirmModal open={confirmEmail} onCancel={()=>setConfirmEmail(false)} onConfirm={()=>simpanAkun()} type="warning"
         title="Ganti Email Login"
         message={<>Email login akan diganti dari <b>{akun.email}</b> menjadi <b>{emailBaru}</b>. Pastikan sudah benar — login berikutnya wajib pakai email baru ini.</>}
-        confirmLabel="Ya, Ganti Email" icon={<Mail size={28} color="#E8A020"/>} />
+        confirmLabel="Ya, Ganti Email" icon={<Mail size={28} color="#D97706"/>} />
 
       {/* ── Kartu profil ── */}
       <div className="panel" style={{maxWidth:980,marginBottom:16}}>
@@ -127,15 +127,15 @@ export default function AkunIndex({ akun, project_kantor = [] }) {
           <div style={{position:'relative',flexShrink:0}}>
             {fotoUrl
               ? <img src={fotoUrl} alt={akun.name} style={{width:84,height:84,borderRadius:'50%',objectFit:'cover',border:'2px solid var(--border)'}} />
-              : <div style={{width:84,height:84,borderRadius:'50%',background:'linear-gradient(135deg,#E8A020,#A06010)',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Syne,sans-serif',fontSize:28,fontWeight:700,color:'#0C0F14'}}>{initials}</div>}
+              : <div style={{width:84,height:84,borderRadius:'50%',background:'#B45309',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Inter,sans-serif',fontSize:28,fontWeight:700,color:'#FFFFFF'}}>{initials}</div>}
             <button type="button" title="Ganti foto" onClick={()=>fileRef.current?.click()} disabled={fotoLoading}
-              style={{position:'absolute',right:-2,bottom:-2,width:30,height:30,borderRadius:'50%',border:'2px solid var(--bg2)',background:'var(--accent)',color:'#0C0F14',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center'}}>
+              style={{position:'absolute',right:-2,bottom:-2,width:30,height:30,borderRadius:'50%',border:'2px solid var(--bg2)',background:'var(--accent)',color:'#FFFFFF',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center'}}>
               {fotoLoading ? <Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/> : <Camera size={14}/>}
             </button>
             <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={pilihFoto} style={{display:'none'}} />
           </div>
           <div style={{minWidth:0,flex:1}}>
-            <div style={{fontFamily:'Syne,sans-serif',fontSize:18,fontWeight:700}}>{akun.name}</div>
+            <div style={{fontFamily:'Inter,sans-serif',fontSize:18,fontWeight:700}}>{akun.name}</div>
             <div style={{fontSize:12.5,color:'var(--muted2)',marginTop:2}}>{akun.email}</div>
             <div style={{display:'flex',gap:6,marginTop:8,flexWrap:'wrap'}}>
               {akun.kantor_utama && <span style={{fontSize:11,fontWeight:600,padding:'3px 10px',borderRadius:99,background:'var(--bg3)',color:'var(--muted2)'}}>{akun.kantor_utama}</span>}
@@ -148,7 +148,7 @@ export default function AkunIndex({ akun, project_kantor = [] }) {
             </button>
             {fotoUrl && (
               <button type="button" onClick={()=>setConfirmHapus(true)}
-                style={{...BTN,padding:'7px 14px',fontSize:12,background:'rgba(224,69,69,.06)',color:'#E04545',border:'1px solid rgba(224,69,69,.2)'}}>
+                style={{...BTN,padding:'7px 14px',fontSize:12,background:'rgba(220,38,38,.06)',color:'#DC2626',border:'1px solid rgba(220,38,38,.2)'}}>
                 <Trash2 size={13}/> Hapus Foto
               </button>
             )}
@@ -167,13 +167,13 @@ export default function AkunIndex({ akun, project_kantor = [] }) {
           <form onSubmit={simpanAkun} style={{padding:'16px 20px',display:'flex',flexDirection:'column',gap:12}}>
             <div>
               <label style={LBL}>Nama Tampilan *</label>
-              <input style={{...INP,borderColor:errors.name?'#E04545':'var(--border)'}} value={form.name} maxLength={100}
+              <input style={{...INP,borderColor:errors.name?'#DC2626':'var(--border)'}} value={form.name} maxLength={100}
                 onChange={e=>{setForm(f=>({...f,name:e.target.value})); setErrors(er=>({...er,name:null}));}} />
               <ErrorText>{errors.name}</ErrorText>
             </div>
             <div>
               <label style={LBL}><Mail size={10} style={{verticalAlign:'-1px'}}/> Email Login</label>
-              <input type="email" style={{...INP,borderColor:errors.email?'#E04545':'var(--border)'}} value={form.email} maxLength={255} autoComplete="email"
+              <input type="email" style={{...INP,borderColor:errors.email?'#DC2626':'var(--border)'}} value={form.email} maxLength={255} autoComplete="email"
                 onChange={e=>{setForm(f=>({...f,email:e.target.value})); setErrors(er=>({...er,email:null}));}} />
               <ErrorText>{errors.email}</ErrorText>
               <div style={{fontSize:10,color:emailBerubah?'var(--accent)':'var(--muted)',marginTop:4}}>
@@ -182,13 +182,13 @@ export default function AkunIndex({ akun, project_kantor = [] }) {
             </div>
             <div>
               <label style={LBL}><Phone size={10} style={{verticalAlign:'-1px'}}/> Nomor WhatsApp</label>
-              <input style={{...INP,borderColor:errors.no_wa?'#E04545':'var(--border)'}} value={form.no_wa} inputMode="tel" maxLength={20}
+              <input style={{...INP,borderColor:errors.no_wa?'#DC2626':'var(--border)'}} value={form.no_wa} inputMode="tel" maxLength={20}
                 placeholder="cth: 081234567890" onChange={e=>{setForm(f=>({...f,no_wa:e.target.value.replace(/[^\d+]/g,'')})); setErrors(er=>({...er,no_wa:null}));}} />
               <ErrorText>{errors.no_wa}</ErrorText>
             </div>
             <div>
               <button type="submit" disabled={loading || !berubah}
-                style={{...BTN,background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',opacity:(loading||!berubah)?.55:1,cursor:(loading||!berubah)?'not-allowed':'pointer'}}>
+                style={{...BTN,background:'#B45309',color:'#FFFFFF',opacity:(loading||!berubah)?.55:1,cursor:(loading||!berubah)?'not-allowed':'pointer'}}>
                 {loading ? <Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/> : <Save size={14}/>} Simpan
               </button>
             </div>
@@ -213,7 +213,7 @@ export default function AkunIndex({ akun, project_kantor = [] }) {
               </div>
               <div>
                 <button type="submit" disabled={pwLoading || !pw.password}
-                  style={{...BTN,background:'linear-gradient(135deg,#3A8FE0,#1A5FA0)',color:'#fff',opacity:(pwLoading||!pw.password)?.55:1,cursor:(pwLoading||!pw.password)?'not-allowed':'pointer'}}>
+                  style={{...BTN,background:'#2563EB',color:'#fff',opacity:(pwLoading||!pw.password)?.55:1,cursor:(pwLoading||!pw.password)?'not-allowed':'pointer'}}>
                   {pwLoading ? <Loader2 size={14} style={{animation:'spin .8s linear infinite'}}/> : <Save size={14}/>} Simpan Password
                 </button>
               </div>
@@ -244,7 +244,7 @@ export default function AkunIndex({ akun, project_kantor = [] }) {
                   {k.projects.length ? (
                     <div style={{display:'flex',flexWrap:'wrap',gap:5}}>
                       {k.projects.map(kode => (
-                        <span key={kode} style={{fontSize:11,fontWeight:600,padding:'3px 9px',borderRadius:99,background:'rgba(232,160,32,.12)',color:'var(--accent)'}}>{kode}</span>
+                        <span key={kode} style={{fontSize:11,fontWeight:600,padding:'3px 9px',borderRadius:99,background:'rgba(217,119,6,.12)',color:'var(--accent)'}}>{kode}</span>
                       ))}
                     </div>
                   ) : <div style={{fontSize:11.5,color:'var(--muted)'}}>Belum ada project.</div>}
@@ -263,3 +263,4 @@ export default function AkunIndex({ akun, project_kantor = [] }) {
     </AppLayout>
   );
 }
+ 

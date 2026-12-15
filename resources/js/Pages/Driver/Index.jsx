@@ -74,15 +74,15 @@ function DriverModal({ mode, data, onClose, onSave }) {
   const inp = {
     background:'var(--bg3)', border:'1px solid var(--border)', color:'var(--text)',
     borderRadius:8, padding:'8px 11px', fontSize:12.5,
-    fontFamily:"'Outfit',sans-serif", outline:'none', width:'100%',
+    fontFamily:"'Inter',sans-serif", outline:'none', width:'100%',
   };
 
   return (
-    <div style={{ position:'fixed', inset:0, zIndex:300, background:'rgba(0,0,0,.65)', display:'flex', alignItems:'center', justifyContent:'center' }}
+    <div style={{ position:'fixed', inset:0, zIndex:300, background:'rgba(15,23,42,.5)', display:'flex', alignItems:'center', justifyContent:'center' }}
       onClick={e => e.target===e.currentTarget && onClose()}>
-      <div style={{ background:'var(--bg2)', border:'1px solid var(--border2)', borderRadius:16, width:'min(660px, calc(100vw - 24px))', maxHeight:'90vh', overflow:'auto', boxShadow:'0 24px 80px rgba(0,0,0,.5)' }}>
+      <div style={{ background:'var(--bg2)', border:'1px solid var(--border2)', borderRadius:12, width:'min(660px, calc(100vw - 24px))', maxHeight:'90vh', overflow:'auto', boxShadow:'0 24px 80px rgba(15,23,42,.18)' }}>
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'16px 20px', borderBottom:'1px solid var(--border)' }}>
-          <div style={{ fontFamily:'Syne,sans-serif', fontSize:15, fontWeight:700, color:'var(--text)' }}>
+          <div style={{ fontFamily:'Inter,sans-serif', fontSize:15, fontWeight:700, color:'var(--text)' }}>
             {mode==='add' ? <span style={{display:'inline-flex',alignItems:'center',gap:8}}><Plus size={15}/>Tambah Driver</span> : <span style={{display:'inline-flex',alignItems:'center',gap:8}}><Pencil size={15}/>Edit Driver</span>}
           </div>
           <div onClick={onClose} style={{ cursor:'pointer', color:'var(--muted)', display:'flex' }}><X size={18}/></div>
@@ -171,11 +171,11 @@ function DriverModal({ mode, data, onClose, onSave }) {
 
         <div style={{ display:'flex', gap:10, justifyContent:'flex-end', padding:'12px 20px', borderTop:'1px solid var(--border)' }}>
           <button onClick={onClose}
-            style={{ padding:'9px 18px', borderRadius:8, border:'1px solid var(--border)', background:'var(--bg3)', color:'var(--muted2)', fontSize:12.5, cursor:'pointer', fontFamily:"'Outfit',sans-serif" }}>
+            style={{ padding:'9px 18px', borderRadius:8, border:'1px solid var(--border)', background:'var(--bg3)', color:'var(--muted2)', fontSize:12.5, cursor:'pointer', fontFamily:"'Inter',sans-serif" }}>
             Batal
           </button>
           <button onClick={() => { if(!form.name.trim()){alert('Nama wajib diisi!');return;} onSave(form); }}
-            style={{ padding:'9px 22px', borderRadius:8, border:'none', background:'linear-gradient(135deg,#E8A020,#A06010)', color:'#0C0F14', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:"'Outfit',sans-serif" }}>
+            style={{ padding:'9px 22px', borderRadius:8, border:'none', background:'#B45309', color:'#FFFFFF', fontSize:12.5, fontWeight:700, cursor:'pointer', fontFamily:"'Inter',sans-serif" }}>
             {mode==='add' ? <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Plus size={14}/>Tambah</span> : <span style={{display:'inline-flex',alignItems:'center',gap:6}}><Save size={14}/>Simpan</span>}
           </button>
         </div>
@@ -273,11 +273,11 @@ export default function DriverIndex({ drivers = {data:[],total:0,stats:{}}, filt
               style={{
                 borderRadius:10, padding:'14px 16px', textAlign:'center',
                 cursor:'pointer', transition:'all .15s',
-                background: isActive ? `${st.c==='var(--blue)'?'rgba(58,143,224':st.c==='var(--green)'?'rgba(34,201,122':st.c==='var(--red)'?'rgba(224,69,69':'rgba(232,160,32'},.1)` : 'var(--card)',
+                background: isActive ? `${st.c==='var(--blue)'?'rgba(37,99,235':st.c==='var(--green)'?'rgba(22,163,74':st.c==='var(--red)'?'rgba(220,38,38':'rgba(217,119,6'},.1)` : 'var(--card)',
                 border: `1px solid ${isActive ? st.c : 'var(--border)'}`,
                 boxShadow: isActive ? `0 0 0 1px ${st.c}` : 'none',
               }}>
-              <div style={{fontFamily:'Syne,sans-serif',fontSize:32,fontWeight:700,color:st.c,lineHeight:1.1,margin:'6px 0 4px'}}>{st.v}</div>
+              <div style={{fontFamily:'Inter,sans-serif',fontSize:32,fontWeight:700,color:st.c,lineHeight:1.1,margin:'6px 0 4px'}}>{st.v}</div>
               <div style={{fontSize:10.5,color:isActive?st.c:'var(--muted)',textTransform:'uppercase',letterSpacing:'.07em',fontWeight:isActive?700:600}}>{st.l}</div>
               {isActive && <div style={{width:20,height:3,borderRadius:99,background:st.c,margin:'6px auto 0'}}/>}
             </div>
@@ -307,18 +307,18 @@ export default function DriverIndex({ drivers = {data:[],total:0,stats:{}}, filt
             </select>
             {!isViewer && (
               <button onClick={()=>setModal({mode:'add'})}
-                style={{padding:'6px 14px',borderRadius:7,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                style={{padding:'6px 14px',borderRadius:7,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                 <Plus size={13} style={{verticalAlign:-2}}/> Tambah
               </button>
             )}
 
             {!isViewer && (
               <button onClick={()=>setShowImport(true)}
-                style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(34,201,122,.3)',background:'rgba(34,201,122,.08)',color:'var(--green)',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(22,163,74,.3)',background:'rgba(22,163,74,.08)',color:'var(--green)',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                 <Upload size={13} style={{verticalAlign:-2}}/> Import
               </button>
             )}
-            <a href="/export/driver" style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(58,143,224,.3)',background:'rgba(58,143,224,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,cursor:'pointer',textDecoration:'none',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:5}}><Download size={13}/> Export</a>
+            <a href="/export/driver" style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(37,99,235,.3)',background:'rgba(37,99,235,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,cursor:'pointer',textDecoration:'none',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:5}}><Download size={13}/> Export</a>
           </div>
         </div>
 
@@ -362,7 +362,7 @@ export default function DriverIndex({ drivers = {data:[],total:0,stats:{}}, filt
                       {stripDotZero(d.id_card) || '—'}
                     </td>
                     <td>
-                      <span style={{background:'rgba(58,143,224,.12)',color:'var(--blue)',padding:'2px 8px',borderRadius:99,fontSize:11,fontWeight:600}}>
+                      <span style={{background:'rgba(37,99,235,.12)',color:'var(--blue)',padding:'2px 8px',borderRadius:99,fontSize:11,fontWeight:600}}>
                         {d.license_type||'—'}
                       </span>
                     </td>
@@ -389,11 +389,11 @@ export default function DriverIndex({ drivers = {data:[],total:0,stats:{}}, filt
                       <td>
                         <div style={{display:'flex',gap:5,justifyContent:'center'}}>
                           <button onClick={()=>setModal({mode:'edit',data:{...d}})}
-                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(232,160,32,.12)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(217,119,6,.12)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                             <Pencil size={11} style={{verticalAlign:-2}}/> Edit
                           </button>
                           <button onClick={()=>setConfirmHapus(d)}
-                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(224,69,69,.1)',color:'#E04545',border:'1px solid rgba(224,69,69,.2)',cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>
+                            style={{padding:'3px 9px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(220,38,38,.1)',color:'#DC2626',border:'1px solid rgba(220,38,38,.2)',cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
                             <Trash2 size={11} style={{verticalAlign:-2}}/> Hapus
                           </button>
                         </div>
@@ -412,15 +412,15 @@ export default function DriverIndex({ drivers = {data:[],total:0,stats:{}}, filt
             <div style={{fontSize:11,color:'var(--muted)'}}>Menampilkan {data.length} dari {total} driver</div>
             <div style={{display:'flex',gap:4}}>
               <button disabled={!prevUrl} onClick={()=>prevUrl&&router.get(prevUrl)}
-                style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:prevUrl?'var(--text)':'var(--muted)',cursor:prevUrl?'pointer':'default',fontFamily:"'Outfit',sans-serif"}}><ChevronLeft size={13} style={{verticalAlign:-2}}/> Prev</button>
+                style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:prevUrl?'var(--text)':'var(--muted)',cursor:prevUrl?'pointer':'default',fontFamily:"'Inter',sans-serif"}}><ChevronLeft size={13} style={{verticalAlign:-2}}/> Prev</button>
               {links.map((l,i) => (
                 <button key={i} disabled={!l.url} onClick={()=>l.url&&router.get(l.url)}
-                  style={{padding:'5px 10px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:l.active?'var(--accent)':'var(--card)',color:l.active?'#0C0F14':l.url?'var(--text)':'var(--muted)',cursor:l.url?'pointer':'default',fontFamily:"'Outfit',sans-serif",fontWeight:l.active?700:400}}>
+                  style={{padding:'5px 10px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:l.active?'var(--accent)':'var(--card)',color:l.active?'#FFFFFF':l.url?'var(--text)':'var(--muted)',cursor:l.url?'pointer':'default',fontFamily:"'Inter',sans-serif",fontWeight:l.active?700:400}}>
                   {l.label}
                 </button>
               ))}
               <button disabled={!nextUrl} onClick={()=>nextUrl&&router.get(nextUrl)}
-                style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:nextUrl?'var(--text)':'var(--muted)',cursor:nextUrl?'pointer':'default',fontFamily:"'Outfit',sans-serif"}}>Next <ChevronRight size={13} style={{verticalAlign:-2}}/></button>
+                style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:nextUrl?'var(--text)':'var(--muted)',cursor:nextUrl?'pointer':'default',fontFamily:"'Inter',sans-serif"}}>Next <ChevronRight size={13} style={{verticalAlign:-2}}/></button>
             </div>
           </div>
         </div>

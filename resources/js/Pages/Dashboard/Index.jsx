@@ -8,7 +8,7 @@ import {
   CheckCircle2, BarChart3, Users, ClipboardList, FileClock,
 } from 'lucide-react';
 
-const avatarColors = ['#3A8FE0','#22C97A','#E8A020','#E04545','#9B59B6','#E06A20','#3ABCDE','#C97A22'];
+const avatarColors = ['#2563EB','#16A34A','#D97706','#DC2626','#7C3AED','#EA580C','#3ABCDE','#C97A22'];
 function getAv(nama){ return (nama||'?').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase(); }
 function getAvColor(badge){ const i=parseInt((badge||'').replace(/\D/g,''))%avatarColors.length; return avatarColors[i||0]; }
 
@@ -36,7 +36,7 @@ function getSisaUrgent(e) {
   return Math.min(...candidates);
 }
 
-const JABATAN_COLORS = ['#3A8FE0','#22C97A','#E8A020','#9B59B6','#E04545','#3ABCDE','#8A90A8'];
+const JABATAN_COLORS = ['#2563EB','#16A34A','#D97706','#7C3AED','#DC2626','#3ABCDE','#94A3B8'];
 
 export default function Dashboard({
   stats={},
@@ -93,17 +93,17 @@ export default function Dashboard({
 
       {/* BANNER ALERT */}
       {showAlert && hasAlert && (
-        <div style={{display:'flex',alignItems:'center',gap:12,background:'rgba(224,69,69,.1)',border:'1px solid rgba(224,69,69,.25)',borderRadius:10,padding:'11px 16px',marginBottom:20}}>
+        <div style={{display:'flex',alignItems:'center',gap:12,background:'rgba(220,38,38,.1)',border:'1px solid rgba(220,38,38,.25)',borderRadius:10,padding:'11px 16px',marginBottom:20}}>
           <span style={{display:'flex'}}><TriangleAlert size={18}/></span>
-          <div style={{fontSize:12.5,color:'#F09090',flex:1}}>
-            {s.simExp   > 0 && <><b style={{color:'#E04545'}}>{s.simExp} SIM</b> sudah expired · </>}
-            {s.mcuExp   > 0 && <><b style={{color:'#E04545'}}>{s.mcuExp} MCU</b> expired · </>}
-            {s.badgeExp > 0 && <><b style={{color:'#E04545'}}>{s.badgeExp} Badge</b> expired · </>}
-            {s.badgeWarn> 0 && <><b style={{color:'#E04545'}}>{s.badgeWarn} Badge</b> akan expired dalam 30 hari</>}
+          <div style={{fontSize:12.5,color:'var(--red)',flex:1}}>
+            {s.simExp   > 0 && <><b style={{color:'#DC2626'}}>{s.simExp} SIM</b> sudah expired · </>}
+            {s.mcuExp   > 0 && <><b style={{color:'#DC2626'}}>{s.mcuExp} MCU</b> expired · </>}
+            {s.badgeExp > 0 && <><b style={{color:'#DC2626'}}>{s.badgeExp} Badge</b> expired · </>}
+            {s.badgeWarn> 0 && <><b style={{color:'#DC2626'}}>{s.badgeWarn} Badge</b> akan expired dalam 30 hari</>}
           </div>
-          <div onClick={closeAlert} style={{fontSize:11,color:'#6B7494',cursor:'pointer',padding:'4px 10px',borderRadius:6,border:'1px solid rgba(224,69,69,.2)',background:'rgba(224,69,69,.08)',display:'flex',alignItems:'center',gap:4,transition:'all .15s',userSelect:'none'}}
-            onMouseEnter={e=>{e.currentTarget.style.background='rgba(224,69,69,.15)';e.currentTarget.style.color='#E04545';}}
-            onMouseLeave={e=>{e.currentTarget.style.background='rgba(224,69,69,.08)';e.currentTarget.style.color='#6B7494';}}
+          <div onClick={closeAlert} style={{fontSize:11,color:'#64748B',cursor:'pointer',padding:'4px 10px',borderRadius:6,border:'1px solid rgba(220,38,38,.2)',background:'rgba(220,38,38,.08)',display:'flex',alignItems:'center',gap:4,transition:'all .15s',userSelect:'none'}}
+            onMouseEnter={e=>{e.currentTarget.style.background='rgba(220,38,38,.15)';e.currentTarget.style.color='#DC2626';}}
+            onMouseLeave={e=>{e.currentTarget.style.background='rgba(220,38,38,.08)';e.currentTarget.style.color='#64748B';}}
           ><X size={12}/> Tutup</div>
         </div>
       )}
@@ -111,26 +111,27 @@ export default function Dashboard({
       {/* STATS CARDS */}
       <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:14,marginBottom:20}} className="stat-grid-4">
         {(isHo ? [
-          { label:'Total Manpower',  val:s.total,                          sub:'Karyawan aktif — Kantor Pusat',   color:'#3A8FE0', icon:User, pct:100, href:'/employees' },
-          { label:'Karyawan HO-1',   val:stats.ho_unit?.['HO-1'] || 0,     sub:'Karyawan aktif di unit HO-1',     color:'#22C97A', icon:Building2, pct:Math.round((stats.ho_unit?.['HO-1']||0)/Math.max(s.total,1)*100), href:'/employees' },
-          { label:'Karyawan HO-2',   val:stats.ho_unit?.['HO-2'] || 0,     sub:'Karyawan aktif di unit HO-2',     color:'#9B59B6', icon:Building2, pct:Math.round((stats.ho_unit?.['HO-2']||0)/Math.max(s.total,1)*100), href:'/employees' },
-          { label:'Jabatan Terbanyak', val:stats.ho_top_jabatan?.val || 0, sub:stats.ho_top_jabatan?.label || '—', color:'#E8A020', icon:Briefcase, pct:Math.round((stats.ho_top_jabatan?.val||0)/Math.max(s.total,1)*100), href:'/employees' },
+          { label:'Total Manpower',  val:s.total,                          sub:'Karyawan aktif — Kantor Pusat',   color:'#2563EB', icon:User, pct:100, href:'/employees' },
+          { label:'Karyawan HO-1',   val:stats.ho_unit?.['HO-1'] || 0,     sub:'Karyawan aktif di unit HO-1',     color:'#16A34A', icon:Building2, pct:Math.round((stats.ho_unit?.['HO-1']||0)/Math.max(s.total,1)*100), href:'/employees' },
+          { label:'Karyawan HO-2',   val:stats.ho_unit?.['HO-2'] || 0,     sub:'Karyawan aktif di unit HO-2',     color:'#7C3AED', icon:Building2, pct:Math.round((stats.ho_unit?.['HO-2']||0)/Math.max(s.total,1)*100), href:'/employees' },
+          { label:'Jabatan Terbanyak', val:stats.ho_top_jabatan?.val || 0, sub:stats.ho_top_jabatan?.label || '—', color:'#D97706', icon:Briefcase, pct:Math.round((stats.ho_top_jabatan?.val||0)/Math.max(s.total,1)*100), href:'/employees' },
         ] : [
-          { label:'Total Manpower',   val:s.total,      sub:'Semua aktif — GROUP AKM',                              color:'#3A8FE0', icon:User, pct:100,                                                href:'/employees' },
-          { label:'SIM Expired',      val:s.simExp,     sub:'Perlu perpanjangan segera',                             color:'#E04545', icon:CreditCard, pct:Math.round(s.simExp/Math.max(s.total,1)*100),    href:'/compliance/sim' },
-          { label:'MCU Expired',      val:s.mcuExp,     sub:'Medical check-up lewat masa berlaku',                   color:'#E06A20', icon:Stethoscope, pct:Math.round(s.mcuExp/Math.max(s.total,1)*100),    href:'/compliance/mcu' },
-          { label:'Badge & KP Alert', val:s.badgeAlert, sub:`${s.badgeExp} expired + ${s.badgeWarn} dalam 30 hari`, color:'#E8C030', icon:Siren, pct:Math.round(s.badgeAlert/Math.max(s.total,1)*100), href:'/compliance/badge' },
+          { label:'Total Manpower',   val:s.total,      sub:'Semua aktif — GROUP AKM',                              color:'#2563EB', icon:User, pct:100,                                                href:'/employees' },
+          { label:'SIM Expired',      val:s.simExp,     sub:'Perlu perpanjangan segera',                             color:'#DC2626', icon:CreditCard, pct:Math.round(s.simExp/Math.max(s.total,1)*100),    href:'/compliance/sim' },
+          { label:'MCU Expired',      val:s.mcuExp,     sub:'Medical check-up lewat masa berlaku',                   color:'#EA580C', icon:Stethoscope, pct:Math.round(s.mcuExp/Math.max(s.total,1)*100),    href:'/compliance/mcu' },
+          { label:'Badge & KP Alert', val:s.badgeAlert, sub:`${s.badgeExp} expired + ${s.badgeWarn} dalam 30 hari`, color:'#CA8A04', icon:Siren, pct:Math.round(s.badgeAlert/Math.max(s.total,1)*100), href:'/compliance/badge' },
         ]).map((item,i)=>(
           <div key={i} className="stat" onClick={()=>router.visit(item.href)}
             style={{animationDelay:`${i*0.05+0.05}s`,animation:'fadeUp .5s both',cursor:'pointer'}}>
-            <span style={{position:'absolute',top:16,right:16,opacity:.25,display:'flex'}}><item.icon size={22}/></span>
-            <div style={{fontSize:10.5,color:'#6B7494',textTransform:'uppercase',letterSpacing:'.07em',fontWeight:600}}>{item.label}</div>
-            <div style={{fontFamily:'Syne,sans-serif',fontSize:34,fontWeight:700,lineHeight:1.1,margin:'6px 0 4px',color:item.color}}>{item.val}</div>
-            <div style={{fontSize:11,color:'#6B7494'}}>{item.sub}</div>
-            <div style={{height:3,borderRadius:99,background:'rgba(255,255,255,.07)',marginTop:10,overflow:'hidden'}}>
+            <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10}}>
+              <div style={{fontSize:12.5,color:'var(--muted2)',fontWeight:500}}>{item.label}</div>
+              <span style={{width:34,height:34,borderRadius:8,background:`${item.color}14`,color:item.color,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}><item.icon size={17}/></span>
+            </div>
+            <div style={{fontSize:30,fontWeight:700,lineHeight:1.1,margin:'8px 0 4px',color:'var(--text)',letterSpacing:'-.02em'}}>{item.val}</div>
+            <div style={{fontSize:12,color:'var(--muted)'}}>{item.sub}</div>
+            <div style={{height:4,borderRadius:99,background:'var(--bg3)',marginTop:12,overflow:'hidden'}}>
               <div style={{height:'100%',borderRadius:99,background:item.color,width:`${item.pct}%`,transition:'width 1.5s'}}/>
             </div>
-            <div style={{position:'absolute',bottom:0,left:0,right:0,height:2,background:item.color,opacity:.4}}/>
           </div>
         ))}
       </div>
@@ -144,11 +145,11 @@ export default function Dashboard({
           <div className="panel-head" style={{flexShrink:0}}>
             <div className="panel-title">
               <Siren size={13} style={{verticalAlign:-2}}/> Compliance Alerts
-              <span style={{marginLeft:6,background:'rgba(224,69,69,.15)',color:'#E04545',fontSize:10,fontWeight:700,borderRadius:99,padding:'1px 7px',display:'inline-block'}}>
+              <span style={{marginLeft:6,background:'rgba(220,38,38,.15)',color:'#DC2626',fontSize:10,fontWeight:700,borderRadius:99,padding:'1px 7px',display:'inline-block'}}>
                 {filteredAlerts.length}
               </span>
             </div>
-            <a href="/compliance/sim" style={{fontSize:11.5,color:'#E8A020',textDecoration:'none'}}>Lihat Semua →</a>
+            <a href="/compliance/sim" style={{fontSize:11.5,color:'#D97706',textDecoration:'none'}}>Lihat Semua →</a>
           </div>
 
           <div className="table-wrap" style={{overflowY:'auto',overflowX:'auto',flex:1,minHeight:0,maxHeight:560}}>
@@ -181,8 +182,8 @@ export default function Dashboard({
 
                   return (
                     <tr key={i}
-                      style={{...(isExpired?{background:'rgba(224,69,69,.04)'}:{}),cursor:'pointer'}}
-                      onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background=isExpired?'rgba(224,69,69,.08)':'rgba(232,160,32,.04)')}
+                      style={{...(isExpired?{background:'rgba(220,38,38,.04)'}:{}),cursor:'pointer'}}
+                      onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background=isExpired?'rgba(220,38,38,.08)':'rgba(217,119,6,.04)')}
                       onMouseLeave={ev=>Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='')}
                       onClick={handleClick}>
                       <td style={{padding:'10px 16px'}}>
@@ -192,7 +193,7 @@ export default function Dashboard({
                           </div>
                           <div>
                             <div style={{fontSize:12.5,fontWeight:600}}>{e.nama}</div>
-                            <div style={{fontSize:10.5,color:'#6B7494'}}>{e.id_badge}</div>
+                            <div style={{fontSize:10.5,color:'#64748B'}}>{e.id_badge}</div>
                           </div>
                         </div>
                       </td>
@@ -217,16 +218,16 @@ export default function Dashboard({
                         </div>
                       </td>
                       <td style={{padding:'10px 8px',textAlign:'center'}}>
-                        <span style={{fontSize:13,fontWeight:700,color:isExpired?'#E04545':sisaUrgent<=7?'#E04545':'var(--accent)'}}>
+                        <span style={{fontSize:13,fontWeight:700,color:isExpired?'#DC2626':sisaUrgent<=7?'#DC2626':'var(--accent)'}}>
                           {sisaUrgent===0?'Hari ini!':sisaUrgent>0?`${sisaUrgent} hari lagi`:`${Math.abs(sisaUrgent)} hr lalu`}
                         </span>
                       </td>
-                      <td style={{padding:'10px 8px',fontSize:12,color:isExpired?'#E04545':'var(--muted2)',whiteSpace:'nowrap'}}>{tglExp}</td>
+                      <td style={{padding:'10px 8px',fontSize:12,color:isExpired?'#DC2626':'var(--muted2)',whiteSpace:'nowrap'}}>{tglExp}</td>
                     </tr>
                   );
                 })}
                 {filteredAlerts.length===0&&(
-                  <tr><td colSpan={5} style={{padding:'24px 16px',textAlign:'center',color:'#6B7494'}}><CheckCircle2 size={13} style={{verticalAlign:-2}}/> Tidak ada compliance alert</td></tr>
+                  <tr><td colSpan={5} style={{padding:'24px 16px',textAlign:'center',color:'#64748B'}}><CheckCircle2 size={13} style={{verticalAlign:-2}}/> Tidak ada compliance alert</td></tr>
                 )}
               </tbody>
             </table>
@@ -235,7 +236,7 @@ export default function Dashboard({
           {filteredAlerts.length > 0 && (
             <div style={{padding:'8px 16px',borderTop:'1px solid var(--border)',fontSize:11,color:'var(--muted)',display:'flex',justifyContent:'space-between',flexShrink:0}}>
               <span>
-                <b style={{color:'#E04545'}}>{filteredAlerts.filter(e=>getSisaUrgent(e)<0).length}</b> expired
+                <b style={{color:'#DC2626'}}>{filteredAlerts.filter(e=>getSisaUrgent(e)<0).length}</b> expired
                 {' · '}
                 <b style={{color:'var(--accent)'}}>{filteredAlerts.filter(e=>getSisaUrgent(e)>=0).length}</b> akan expired
               </span>
@@ -252,25 +253,25 @@ export default function Dashboard({
             <div className="panel-head"><div className="panel-title" style={{display:'flex',alignItems:'center',gap:6}}><BarChart3 size={13}/> Status Compliance</div></div>
             <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,padding:'14px 16px'}}>
               {[
-                { label:'KP Status',   pct: s.total>0?Math.round((stats.kp_ada||0)/s.total*100):0,    color:'#22C97A' },
-                { label:'SIM Expired', pct: s.total>0?Math.round(s.simExp/s.total*100):0,             color:'#E04545' },
-                { label:'MCU OK',      pct: s.total>0?Math.round((stats.mcu_ok||0)/s.total*100):0,    color:'#3A8FE0' },
-                { label:'SIO Valid',   pct: s.total>0?Math.round((s.total-(stats.sio_expired||0))/s.total*100):0, color:'#E8A020' },
+                { label:'KP Status',   pct: s.total>0?Math.round((stats.kp_ada||0)/s.total*100):0,    color:'#16A34A' },
+                { label:'SIM Expired', pct: s.total>0?Math.round(s.simExp/s.total*100):0,             color:'#DC2626' },
+                { label:'MCU OK',      pct: s.total>0?Math.round((stats.mcu_ok||0)/s.total*100):0,    color:'#2563EB' },
+                { label:'SIO Valid',   pct: s.total>0?Math.round((s.total-(stats.sio_expired||0))/s.total*100):0, color:'#D97706' },
               ].map((c,i)=>{
                 const r=28,circ=2*Math.PI*r,dash=(c.pct/100)*circ;
                 return (
                   <div key={i} style={{textAlign:'center'}}>
                     <div style={{position:'relative',width:72,height:72,margin:'0 auto 8px'}}>
                       <svg width="72" height="72" viewBox="0 0 72 72" style={{transform:'rotate(-90deg)'}}>
-                        <circle cx="36" cy="36" r={r} fill="none" stroke="rgba(255,255,255,.07)" strokeWidth="10"/>
+                        <circle cx="36" cy="36" r={r} fill="none" stroke="#E4E9F0" strokeWidth="10"/>
                         <circle cx="36" cy="36" r={r} fill="none" stroke={c.color} strokeWidth="10"
                           strokeDasharray={`${dash} ${circ-dash}`} strokeLinecap="round"/>
                       </svg>
-                      <div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Syne,sans-serif',fontSize:14,fontWeight:700,color:c.color}}>
+                      <div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Inter,sans-serif',fontSize:14,fontWeight:700,color:c.color}}>
                         {c.pct}%
                       </div>
                     </div>
-                    <div style={{fontSize:10.5,color:'#6B7494',fontWeight:500}}>{c.label}</div>
+                    <div style={{fontSize:10.5,color:'#64748B',fontWeight:500}}>{c.label}</div>
                   </div>
                 );
               })}
@@ -301,7 +302,7 @@ export default function Dashboard({
         <div className="panel" style={{display:'flex',flexDirection:'column'}}>
           <div className="panel-head">
             <div className="panel-title" style={{display:'flex',alignItems:'center',gap:6}}><ClipboardList size={13}/> Komposisi Jabatan</div>
-            <a href="/employees" style={{fontSize:11.5,color:'#E8A020',textDecoration:'none'}}>Detail →</a>
+            <a href="/employees" style={{fontSize:11.5,color:'#D97706',textDecoration:'none'}}>Detail →</a>
           </div>
           <div style={{padding:'18px 20px',flex:1,display:'flex',flexDirection:'column',justifyContent:'center'}}>
             <div style={{display:'flex',height:14,borderRadius:99,overflow:'hidden',marginBottom:8}}>
@@ -309,7 +310,7 @@ export default function Dashboard({
                 <div key={i} title={`${s.label}: ${s.total}`} style={{width:`${(s.total/jabatanTotal)*100}%`,background:s.color,transition:'width 1.2s'}}/>
               ))}
             </div>
-            <div style={{display:'flex',justifyContent:'space-between',fontSize:10,color:'#6B7494',marginBottom:16}}>
+            <div style={{display:'flex',justifyContent:'space-between',fontSize:10,color:'#64748B',marginBottom:16}}>
               <span>0%</span><span>Total {jabatanTotal}</span><span>100%</span>
             </div>
             <div style={{display:'flex',flexDirection:'column',gap:13}}>
@@ -317,11 +318,11 @@ export default function Dashboard({
                 <div key={i} style={{display:'flex',alignItems:'center',gap:9}}>
                   <span style={{width:10,height:10,borderRadius:3,background:s.color,flexShrink:0}}/>
                   <span style={{fontSize:13,color:'var(--text)',flex:1,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{s.label}</span>
-                  <span style={{fontSize:12.5,fontWeight:600,color:'#8A90A8'}}>{s.total}</span>
-                  <span style={{fontSize:11,color:'#6B7494',width:42,textAlign:'right'}}>{((s.total/jabatanTotal)*100).toFixed(1)}%</span>
+                  <span style={{fontSize:12.5,fontWeight:600,color:'#94A3B8'}}>{s.total}</span>
+                  <span style={{fontSize:11,color:'#64748B',width:42,textAlign:'right'}}>{((s.total/jabatanTotal)*100).toFixed(1)}%</span>
                 </div>
               ))}
-              {jabatan_stats.length===0&&<div style={{color:'#6B7494',fontSize:12}}>Belum ada data jabatan</div>}
+              {jabatan_stats.length===0&&<div style={{color:'#64748B',fontSize:12}}>Belum ada data jabatan</div>}
             </div>
           </div>
         </div>
@@ -360,7 +361,7 @@ export default function Dashboard({
         <div className="panel-head">
           <div className="panel-title">
             <FileClock size={13} style={{verticalAlign:-2}}/> Contract & Probation
-            <span style={{marginLeft:6,background:'rgba(232,160,32,.15)',color:'#E8A020',fontSize:10,fontWeight:700,borderRadius:99,padding:'1px 7px',display:'inline-block'}}>
+            <span style={{marginLeft:6,background:'rgba(217,119,6,.15)',color:'#D97706',fontSize:10,fontWeight:700,borderRadius:99,padding:'1px 7px',display:'inline-block'}}>
               {contract_probation_alerts.length}
             </span>
           </div>
@@ -381,8 +382,8 @@ export default function Dashboard({
                 const isOver = c.sisa_hari < 0;
                 return (
                   <tr key={i}
-                    style={{...(isOver?{background:'rgba(224,69,69,.04)'}:{}),cursor:'pointer'}}
-                    onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(cell=>cell.style.background=isOver?'rgba(224,69,69,.08)':'rgba(232,160,32,.04)')}
+                    style={{...(isOver?{background:'rgba(220,38,38,.04)'}:{}),cursor:'pointer'}}
+                    onMouseEnter={ev=>Array.from(ev.currentTarget.cells).forEach(cell=>cell.style.background=isOver?'rgba(220,38,38,.08)':'rgba(217,119,6,.04)')}
                     onMouseLeave={ev=>Array.from(ev.currentTarget.cells).forEach(cell=>cell.style.background='')}
                     onClick={()=>router.visit(`/employees?highlight=${c.id}`)}>
                     <td style={{padding:'10px 16px'}}>
@@ -392,7 +393,7 @@ export default function Dashboard({
                         </div>
                         <div>
                           <div style={{fontSize:12.5,fontWeight:600}}>{c.nama}</div>
-                          <div style={{fontSize:10.5,color:'#6B7494'}}>{c.id_badge}</div>
+                          <div style={{fontSize:10.5,color:'#64748B'}}>{c.id_badge}</div>
                         </div>
                       </div>
                     </td>
@@ -401,16 +402,16 @@ export default function Dashboard({
                       <span className={c.tipe==='Kontrak' ? 'pill pill-blue' : 'pill pill-orange'}>{c.tipe}</span>
                     </td>
                     <td style={{padding:'10px 8px',textAlign:'center'}}>
-                      <span style={{fontSize:13,fontWeight:700,color:isOver?'#E04545':c.sisa_hari<=7?'#E04545':'var(--accent)'}}>
+                      <span style={{fontSize:13,fontWeight:700,color:isOver?'#DC2626':c.sisa_hari<=7?'#DC2626':'var(--accent)'}}>
                         {c.sisa_hari===0?'Hari ini!':c.sisa_hari>0?`${c.sisa_hari} hari lagi`:`${Math.abs(c.sisa_hari)} hr lalu`}
                       </span>
                     </td>
-                    <td style={{padding:'10px 8px',fontSize:12,color:isOver?'#E04545':'var(--muted2)',whiteSpace:'nowrap'}}>{c.tanggal_fmt}</td>
+                    <td style={{padding:'10px 8px',fontSize:12,color:isOver?'#DC2626':'var(--muted2)',whiteSpace:'nowrap'}}>{c.tanggal_fmt}</td>
                   </tr>
                 );
               })}
               {contract_probation_alerts.length===0&&(
-                <tr><td colSpan={5} style={{padding:'24px 16px',textAlign:'center',color:'#6B7494'}}><CheckCircle2 size={13} style={{verticalAlign:-2}}/> Tidak ada kontrak/probation yang mau berakhir</td></tr>
+                <tr><td colSpan={5} style={{padding:'24px 16px',textAlign:'center',color:'#64748B'}}><CheckCircle2 size={13} style={{verticalAlign:-2}}/> Tidak ada kontrak/probation yang mau berakhir</td></tr>
               )}
             </tbody>
           </table>

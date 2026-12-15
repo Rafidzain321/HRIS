@@ -10,8 +10,8 @@ function rp(val) {
 }
 
 function TabelHariPerJam({ details, isDark }) {
-  const thStyle = { padding:'5px 6px', fontSize:9.5, fontWeight:700, textAlign:'center', border:'1px solid #BDBDBD', background:'#F4A010', color:'#1A0A00', whiteSpace:'nowrap' };
-  const tdStyle = (hl, bg) => ({ padding:'4px 6px', fontSize:10, textAlign:'center', border:`1px solid ${isDark?'rgba(255,255,255,.1)':'#E0E0E0'}`, background: bg||(hl?(isDark?'rgba(34,201,122,.15)':'#E8F5E9'):'transparent'), fontWeight: hl ? 700 : 400 });
+  const thStyle = { padding:'5px 6px', fontSize:9.5, fontWeight:700, textAlign:'center', border:'1px solid #BDBDBD', background:'#F59E0B', color:'#1A0A00', whiteSpace:'nowrap' };
+  const tdStyle = (hl, bg) => ({ padding:'4px 6px', fontSize:10, textAlign:'center', border:`1px solid ${isDark?'rgba(255,255,255,.1)':'#E0E0E0'}`, background: bg||(hl?(isDark?'rgba(22,163,74,.15)':'#E8F5E9'):'transparent'), fontWeight: hl ? 700 : 400 });
   return (
     <div style={{overflowX:'auto',borderRadius:8,border:`1px solid ${isDark?'rgba(255,255,255,.1)':'#E0E0E0'}`}}>
       <table style={{borderCollapse:'collapse',fontSize:10.5,minWidth:700,width:'100%'}}>
@@ -20,27 +20,27 @@ function TabelHariPerJam({ details, isDark }) {
           {details.map((d,i)=>{
             const isSun=d.status_hari==='L'&&d.is_sunday,isSat=d.status_hari==='P',isHol=d.is_holiday&&!d.is_sunday;
             const rowBg=isSun?(isDark?'rgba(180,0,0,.15)':'#FFEBEE'):isHol?(isDark?'rgba(150,80,0,.15)':'#FFF8E1'):isSat?(isDark?'rgba(20,80,20,.15)':'#F1F8E9'):i%2===0?'':(isDark?'rgba(255,255,255,.02)':'#FAFAFA');
-            const txtSun=isSun?'#E04545':'';
+            const txtSun=isSun?'#DC2626':'';
             return (<tr key={d.no}>
               <td style={{...tdStyle(false,rowBg),color:'var(--muted)',fontSize:9}}>{d.no}</td>
               <td style={{...tdStyle(false,rowBg),color:txtSun||'var(--text)',fontWeight:isSun?700:400}}>{d.hari}</td>
               <td style={{...tdStyle(false,rowBg),color:txtSun||'var(--text)',whiteSpace:'nowrap'}}>{d.tanggal_fmt}</td>
-              <td style={{...tdStyle(d.jam_kerja>0,rowBg),color:d.jam_kerja>=10?'#22C97A':d.jam_kerja>=8?'#E04545':'var(--text)'}}>{isSun&&d.jam_kerja===0?<span style={{color:'#E04545',fontSize:9}}>L</span>:(d.jam_kerja||'')}</td>
-              <td style={{...tdStyle(false,rowBg),fontSize:9,color:d.status_hari==='L'?'#E04545':d.status_hari==='P'?'#22C97A':'var(--muted)'}}>{d.status_hari}{d.holiday_label&&<div style={{fontSize:8,color:'#F4A010',lineHeight:1}}>{d.holiday_label}</div>}</td>
+              <td style={{...tdStyle(d.jam_kerja>0,rowBg),color:d.jam_kerja>=10?'#16A34A':d.jam_kerja>=8?'#DC2626':'var(--text)'}}>{isSun&&d.jam_kerja===0?<span style={{color:'#DC2626',fontSize:9}}>L</span>:(d.jam_kerja||'')}</td>
+              <td style={{...tdStyle(false,rowBg),fontSize:9,color:d.status_hari==='L'?'#DC2626':d.status_hari==='P'?'#16A34A':'var(--muted)'}}>{d.status_hari}{d.holiday_label&&<div style={{fontSize:8,color:'#F59E0B',lineHeight:1}}>{d.holiday_label}</div>}</td>
               <td style={tdStyle(false,rowBg)}>{d.jam_reguler||''}</td>
               <td style={tdStyle(d.lembur_1_5x>0,rowBg)}>{d.lembur_1_5x||''}</td>
               <td style={tdStyle(d.lembur_2x>0,rowBg)}>{d.lembur_2x||''}</td>
               <td style={tdStyle(d.lembur_3x>0,rowBg)}>{d.lembur_3x||''}</td>
               <td style={tdStyle(d.lembur_4x>0,rowBg)}>{d.lembur_4x||''}</td>
-              <td style={{...tdStyle(d.total_jam_lembur>0,rowBg),color:'#E8A020',fontWeight:d.total_jam_lembur>0?700:400}}>{d.total_jam_lembur>0?d.total_jam_lembur.toFixed(1):''}</td>
-              <td style={{...tdStyle(d.nominal_lembur>0,rowBg),color:'#22C97A',fontWeight:d.nominal_lembur>0?700:400}}>{d.nominal_lembur>0?'Rp '+Math.round(d.nominal_lembur).toLocaleString('id-ID'):''}</td>
+              <td style={{...tdStyle(d.total_jam_lembur>0,rowBg),color:'#D97706',fontWeight:d.total_jam_lembur>0?700:400}}>{d.total_jam_lembur>0?d.total_jam_lembur.toFixed(1):''}</td>
+              <td style={{...tdStyle(d.nominal_lembur>0,rowBg),color:'#16A34A',fontWeight:d.nominal_lembur>0?700:400}}>{d.nominal_lembur>0?'Rp '+Math.round(d.nominal_lembur).toLocaleString('id-ID'):''}</td>
             </tr>);
           })}
-          <tr style={{background:isDark?'rgba(232,160,32,.15)':'#FFF8E1'}}>
-            <td colSpan={5} style={{...thStyle,textAlign:'right',background:'rgba(232,160,32,.2)'}}>TOTAL</td>
-            {['jam_reguler','lembur_1_5x','lembur_2x','lembur_3x','lembur_4x'].map(k=>(<td key={k} style={{...thStyle,background:'rgba(232,160,32,.15)',color:'var(--accent)'}}>{details.reduce((s,d)=>s+(d[k]||0),0).toFixed(k==='jam_reguler'?0:1)}</td>))}
-            <td style={{...thStyle,background:'rgba(232,160,32,.2)',color:'#E8A020',fontWeight:700}}>{details.reduce((s,d)=>s+(d.total_jam_lembur||0),0).toFixed(1)}</td>
-            <td style={{...thStyle,background:'rgba(34,201,122,.2)',color:'#22C97A',fontWeight:700}}>Rp {Math.round(details.reduce((s,d)=>s+(d.nominal_lembur||0),0)).toLocaleString('id-ID')}</td>
+          <tr style={{background:isDark?'rgba(217,119,6,.15)':'#FFF8E1'}}>
+            <td colSpan={5} style={{...thStyle,textAlign:'right',background:'rgba(217,119,6,.2)'}}>TOTAL</td>
+            {['jam_reguler','lembur_1_5x','lembur_2x','lembur_3x','lembur_4x'].map(k=>(<td key={k} style={{...thStyle,background:'rgba(217,119,6,.15)',color:'var(--accent)'}}>{details.reduce((s,d)=>s+(d[k]||0),0).toFixed(k==='jam_reguler'?0:1)}</td>))}
+            <td style={{...thStyle,background:'rgba(217,119,6,.2)',color:'#D97706',fontWeight:700}}>{details.reduce((s,d)=>s+(d.total_jam_lembur||0),0).toFixed(1)}</td>
+            <td style={{...thStyle,background:'rgba(22,163,74,.2)',color:'#16A34A',fontWeight:700}}>Rp {Math.round(details.reduce((s,d)=>s+(d.nominal_lembur||0),0)).toLocaleString('id-ID')}</td>
           </tr>
         </tbody>
       </table>
@@ -58,14 +58,14 @@ function TabelFlat({ slip }) {
   return (
     <div>
       <Row label="Jumlah Sabtu Kerja" val={`${slip.l_sabtu||0} hari`} color="var(--accent)"/>
-      <Row label={`x Tarif Sabtu (Rp ${(slip.tarif_sabtu||0).toLocaleString('id-ID')})`} val={rp((slip.l_sabtu||0)*(slip.tarif_sabtu||0))} color="#22C97A"/>
+      <Row label={`x Tarif Sabtu (Rp ${(slip.tarif_sabtu||0).toLocaleString('id-ID')})`} val={rp((slip.l_sabtu||0)*(slip.tarif_sabtu||0))} color="#16A34A"/>
       <Row label="Jumlah Libur/Minggu Kerja" val={`${slip.l_libur||0} hari`} color="var(--accent)"/>
-      <Row label={`x Tarif Libur (Rp ${(slip.tarif_libur||0).toLocaleString('id-ID')})`} val={rp((slip.l_libur||0)*(slip.tarif_libur||0))} color="#22C97A"/>
+      <Row label={`x Tarif Libur (Rp ${(slip.tarif_libur||0).toLocaleString('id-ID')})`} val={rp((slip.l_libur||0)*(slip.tarif_libur||0))} color="#16A34A"/>
       <Row label="Lembur Biasa (manual)" val={`${slip.lembur_biasa||0} hari`} color="var(--muted)"/>
-      <Row label={`x Tarif Biasa (Rp ${(slip.tarif_biasa||0).toLocaleString('id-ID')})`} val={rp((slip.lembur_biasa||0)*(slip.tarif_biasa||0))} color="#22C97A"/>
-      <div style={{display:'flex',alignItems:'center',padding:'10px 12px',background:'rgba(34,201,122,.08)',borderRadius:8,marginTop:8}}>
+      <Row label={`x Tarif Biasa (Rp ${(slip.tarif_biasa||0).toLocaleString('id-ID')})`} val={rp((slip.lembur_biasa||0)*(slip.tarif_biasa||0))} color="#16A34A"/>
+      <div style={{display:'flex',alignItems:'center',padding:'10px 12px',background:'rgba(22,163,74,.08)',borderRadius:8,marginTop:8}}>
         <div style={{flex:1,fontSize:13,fontWeight:700}}>Total Lembur</div>
-        <div style={{fontSize:15,fontWeight:700,color:'#22C97A'}}>{rp(slip.total_lembur_flat)}</div>
+        <div style={{fontSize:15,fontWeight:700,color:'#16A34A'}}>{rp(slip.total_lembur_flat)}</div>
       </div>
     </div>
   );
@@ -370,10 +370,10 @@ function EmployeeSearchSelect({ employeeList, value, onChange, style }) {
         placeholder="-- Cari Karyawan --"
         onFocus={() => { setQuery(''); setOpen(true); }}
         onChange={e => setQuery(e.target.value)}
-        style={{padding:'7px 11px',borderRadius:8,border:'1px solid var(--border)',background:'var(--card)',color:'var(--text)',fontSize:12.5,fontFamily:"'Outfit',sans-serif",width:'100%',boxSizing:'border-box'}}
+        style={{padding:'7px 11px',borderRadius:8,border:'1px solid var(--border)',background:'var(--card)',color:'var(--text)',fontSize:12.5,fontFamily:"'Inter',sans-serif",width:'100%',boxSizing:'border-box'}}
       />
       {open && (
-        <div style={{position:'absolute',top:'calc(100% + 4px)',left:0,right:0,maxHeight:260,overflowY:'auto',background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:8,boxShadow:'0 12px 32px rgba(0,0,0,.35)',zIndex:50}}>
+        <div style={{position:'absolute',top:'calc(100% + 4px)',left:0,right:0,maxHeight:260,overflowY:'auto',background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:8,boxShadow:'0 12px 32px rgba(15,23,42,.12)',zIndex:50}}>
           {value && (
             <div onClick={() => { onChange(''); setOpen(false); setQuery(''); }}
               style={{padding:'8px 12px',fontSize:12,color:'var(--muted)',cursor:'pointer',borderBottom:'1px solid var(--border)'}}>
@@ -385,9 +385,9 @@ function EmployeeSearchSelect({ employeeList, value, onChange, style }) {
           )}
           {filtered.map(e => (
             <div key={e.id} onClick={() => { onChange(e.id); setOpen(false); setQuery(''); }}
-              style={{padding:'8px 12px',fontSize:12.5,cursor:'pointer',background: String(e.id)===String(value) ? 'rgba(232,160,32,.12)' : 'transparent'}}
-              onMouseEnter={ev=>ev.currentTarget.style.background='rgba(232,160,32,.08)'}
-              onMouseLeave={ev=>ev.currentTarget.style.background= String(e.id)===String(value) ? 'rgba(232,160,32,.12)' : 'transparent'}>
+              style={{padding:'8px 12px',fontSize:12.5,cursor:'pointer',background: String(e.id)===String(value) ? 'rgba(217,119,6,.12)' : 'transparent'}}
+              onMouseEnter={ev=>ev.currentTarget.style.background='rgba(217,119,6,.08)'}
+              onMouseLeave={ev=>ev.currentTarget.style.background= String(e.id)===String(value) ? 'rgba(217,119,6,.12)' : 'transparent'}>
               {e.nama_lengkap} ({e.jabatan})
             </div>
           ))}
@@ -413,7 +413,7 @@ export default function SlipGaji({
   const isDark=false;
   const currentYear = new Date().getFullYear();
   const tahunList = Array.from({length: currentYear - 2024 + 6}, (_, i) => 2024 + i);
-  const inpStyle={padding:'7px 11px',borderRadius:8,border:'1px solid var(--border)',background:'var(--card)',color:'var(--text)',fontSize:12.5,fontFamily:"'Outfit',sans-serif"};
+  const inpStyle={padding:'7px 11px',borderRadius:8,border:'1px solid var(--border)',background:'var(--card)',color:'var(--text)',fontSize:12.5,fontFamily:"'Inter',sans-serif"};
 
   function navigate(t,b,empId){ router.get('/timesheet/slip-gaji',{tahun:t,bulan:b,employee_id:empId||''},{preserveState:false}); }
 
@@ -495,25 +495,25 @@ export default function SlipGaji({
       {slipFinal && (<>
         <div style={{display:'flex',gap:8,marginBottom:12,alignItems:'center',flexWrap:'wrap'}}>
           {slipFinal.tipe_project!=='ho' && (
-            <label style={{display:'flex',alignItems:'center',gap:8,cursor:'pointer',fontSize:12.5,color:'var(--muted2)',fontFamily:"'Outfit',sans-serif",padding:'7px 14px',borderRadius:8,border:'1px solid var(--border)',background:'var(--card)',userSelect:'none'}}>
-              <input type="checkbox" checked={showRincianJam} onChange={e=>setShowRincianJam(e.target.checked)} style={{cursor:'pointer',accentColor:'#E8A020',width:14,height:14}}/>
+            <label style={{display:'flex',alignItems:'center',gap:8,cursor:'pointer',fontSize:12.5,color:'var(--muted2)',fontFamily:"'Inter',sans-serif",padding:'7px 14px',borderRadius:8,border:'1px solid var(--border)',background:'var(--card)',userSelect:'none'}}>
+              <input type="checkbox" checked={showRincianJam} onChange={e=>setShowRincianJam(e.target.checked)} style={{cursor:'pointer',accentColor:'#D97706',width:14,height:14}}/>
               Rincian Jam
             </label>
           )}
           <div style={{flex:1}}/>
-          <button onClick={handleExcel} style={{padding:'8px 20px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#22C97A,#148050)',color:'#fff',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Export Excel</button>
-          <button onClick={handleDownloadPdf} disabled={loadingPdf} style={{padding:'8px 20px',borderRadius:8,border:'none',background:loadingPdf?'#666':'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:loadingPdf?'wait':'pointer',fontFamily:"'Outfit',sans-serif",opacity:loadingPdf?0.7:1}}>
+          <button onClick={handleExcel} style={{padding:'8px 20px',borderRadius:8,border:'none',background:'#16A34A',color:'#fff',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Export Excel</button>
+          <button onClick={handleDownloadPdf} disabled={loadingPdf} style={{padding:'8px 20px',borderRadius:8,border:'none',background:loadingPdf?'#666':'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:loadingPdf?'wait':'pointer',fontFamily:"'Inter',sans-serif",opacity:loadingPdf?0.7:1}}>
             {loadingPdf?'Generating...':'Download PDF'}
           </button>
         </div>
 
         <div className="panel" style={{overflow:'hidden',marginBottom:16}}>
-          <div style={{background:isDark?'#1A1A2E':'#F4A010',padding:'12px 20px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+          <div style={{background:isDark?'#1A1A2E':'#F59E0B',padding:'12px 20px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
             <div>
-              <div style={{fontFamily:'Syne,sans-serif',fontSize:14,fontWeight:700,color:isDark?'#E8A020':'#1A0A00'}}>PT. ANDALAS KARYA MULIA</div>
-              <div style={{fontSize:11,color:isDark?'#A06010':'#3D1F00',marginTop:2}}>SLIP GAJI KARYAWAN - Periode: {bulan_nama} {tahun}</div>
+              <div style={{fontFamily:'Inter,sans-serif',fontSize:14,fontWeight:700,color:isDark?'#D97706':'#1A0A00'}}>PT. ANDALAS KARYA MULIA</div>
+              <div style={{fontSize:11,color:isDark?'#B45309':'#3D1F00',marginTop:2}}>SLIP GAJI KARYAWAN - Periode: {bulan_nama} {tahun}</div>
             </div>
-            <div style={{background:slipFinal.tipe_project==='ho'?'rgba(107,114,128,.2)':slipFinal.kelompok==='flat'?'rgba(58,143,224,.2)':'rgba(34,201,122,.2)',color:slipFinal.tipe_project==='ho'?'var(--muted2)':slipFinal.kelompok==='flat'?'var(--blue)':'#22C97A',padding:'4px 14px',borderRadius:99,fontSize:11,fontWeight:700}}>
+            <div style={{background:slipFinal.tipe_project==='ho'?'rgba(107,114,128,.2)':slipFinal.kelompok==='flat'?'rgba(37,99,235,.2)':'rgba(22,163,74,.2)',color:slipFinal.tipe_project==='ho'?'var(--muted2)':slipFinal.kelompok==='flat'?'var(--blue)':'#16A34A',padding:'4px 14px',borderRadius:99,fontSize:11,fontWeight:700}}>
               {slipFinal.tipe_project==='ho'?'Kantor Pusat (HO)':slipFinal.kelompok==='flat'?'Sistem Flat':'Sistem Per Jam'}
             </div>
           </div>
@@ -536,7 +536,7 @@ export default function SlipGaji({
                 ).map(([k,v],i)=>(
                   <div key={i} style={{display:'flex',justifyContent:'space-between',marginBottom:6,fontSize:12}}>
                     <span style={{color:'var(--muted)'}}>{k}</span>
-                    <span style={{fontWeight:600,color:i===2?'#22C97A':'var(--text)'}}>{v}</span>
+                    <span style={{fontWeight:600,color:i===2?'#16A34A':'var(--text)'}}>{v}</span>
                   </div>
                 ))}
               </div>
@@ -563,11 +563,11 @@ export default function SlipGaji({
                     <RpRow no={1} label="Upah pokok" val={slipFinal.gaji_pokok}/>
                     <RpRow no={2} label="Tunjangan tetap" val={slipFinal.tunj_tetap}/>
                     <RpRow no={3} label="Kompensasi PWT" sub={`(${rp(slipFinal.gaji_pokok+slipFinal.tunj_tetap)}) / 12`} val={slipFinal.kompensasi_pwt}/>
-                    {tttLayar.map((t,i)=>(<RpRow key={t.key} no={4+i} label={t.label} val={t.val} color="#22C97A"/>))}
+                    {tttLayar.map((t,i)=>(<RpRow key={t.key} no={4+i} label={t.label} val={t.val} color="#16A34A"/>))}
                     <RpRow no={4+tttLayar.length}
                       label={slipFinal.kelompok==='flat'?'Total Lembur (Flat)':'Upah lembur'}
                       sub={slipFinal.kelompok==='flat'?`${slipFinal.l_sabtu||0} Sabtu + ${slipFinal.l_libur||0} Libur`:`${slipFinal.jml_jam_lembur||0} jam x Rp ${Math.round(slipFinal.nilai_lembur_per_jam||0).toLocaleString('id-ID')}/jam`}
-                      val={slipFinal.kelompok==='flat'?slipFinal.total_lembur_flat:slipFinal.upah_lembur} color="#22C97A"/>
+                      val={slipFinal.kelompok==='flat'?slipFinal.total_lembur_flat:slipFinal.upah_lembur} color="#16A34A"/>
                   </tbody>
                   <tfoot>
                     <tr style={{borderTop:'2px solid var(--accent)'}}>
@@ -578,26 +578,26 @@ export default function SlipGaji({
                 </table>
               </div>
               <div>
-                <div style={{fontSize:11,fontWeight:700,color:'#E04545',textTransform:'uppercase',letterSpacing:'.07em',marginBottom:10}}>Potongan</div>
+                <div style={{fontSize:11,fontWeight:700,color:'#DC2626',textTransform:'uppercase',letterSpacing:'.07em',marginBottom:10}}>Potongan</div>
                 <table style={{width:'100%',borderCollapse:'collapse'}}>
                   <tbody>
-                    <RpRow no={1} label={`BPJS TK - JHT (${bpjsPct.jht}%)`} sub={`${bpjsPct.jht}% x ${rp(slipFinal.gaji_pokok+slipFinal.tunj_tetap)}`} val={slipFinal.potongan_jht} color="#E04545"/>
-                    <RpRow no={2} label={`BPJS Pensiun (${bpjsPct.pensiun}%)`} sub={`${bpjsPct.pensiun}% x ${rp(slipFinal.gaji_pokok+slipFinal.tunj_tetap)}`} val={slipFinal.potongan_pensiun} color="#E04545"/>
-                    <RpRow no={3} label={`BPJS Kesehatan (${bpjsPct.kes}%)`} sub={`${bpjsPct.kes}% x ${rp(slipFinal.gaji_pokok+slipFinal.tunj_tetap)}`} val={slipFinal.potongan_kes} color="#E04545"/>
-                    {(slipFinal.potongan_alpa||0)>0&&<RpRow no={4} label={`Alpa (${slipFinal.alpa} hari)`} sub={`/ 25 x ${slipFinal.alpa} hari`} val={slipFinal.potongan_alpa} color="#E04545"/>}
-                    {(slipFinal.potongan_insentif||0)>0&&<RpRow no={5} label={`Pot. Insentif (${slipFinal.sub_group||''})`} sub={slipFinal.sub_group==='construction'?`Insentif / 25 × (Izin+Sakit+Cuti)`:`Tunj. Lapangan / 25 × Izin`} val={slipFinal.potongan_insentif} color="#E04545"/>}
-                    {(slipFinal.pot_tabung_oksigen||0)>0&&<RpRow no={6} label="Potongan Tabung Oksigen" val={slipFinal.pot_tabung_oksigen} color="#E04545"/>}
+                    <RpRow no={1} label={`BPJS TK - JHT (${bpjsPct.jht}%)`} sub={`${bpjsPct.jht}% x ${rp(slipFinal.gaji_pokok+slipFinal.tunj_tetap)}`} val={slipFinal.potongan_jht} color="#DC2626"/>
+                    <RpRow no={2} label={`BPJS Pensiun (${bpjsPct.pensiun}%)`} sub={`${bpjsPct.pensiun}% x ${rp(slipFinal.gaji_pokok+slipFinal.tunj_tetap)}`} val={slipFinal.potongan_pensiun} color="#DC2626"/>
+                    <RpRow no={3} label={`BPJS Kesehatan (${bpjsPct.kes}%)`} sub={`${bpjsPct.kes}% x ${rp(slipFinal.gaji_pokok+slipFinal.tunj_tetap)}`} val={slipFinal.potongan_kes} color="#DC2626"/>
+                    {(slipFinal.potongan_alpa||0)>0&&<RpRow no={4} label={`Alpa (${slipFinal.alpa} hari)`} sub={`/ 25 x ${slipFinal.alpa} hari`} val={slipFinal.potongan_alpa} color="#DC2626"/>}
+                    {(slipFinal.potongan_insentif||0)>0&&<RpRow no={5} label={`Pot. Insentif (${slipFinal.sub_group||''})`} sub={slipFinal.sub_group==='construction'?`Insentif / 25 × (Izin+Sakit+Cuti)`:`Tunj. Lapangan / 25 × Izin`} val={slipFinal.potongan_insentif} color="#DC2626"/>}
+                    {(slipFinal.pot_tabung_oksigen||0)>0&&<RpRow no={6} label="Potongan Tabung Oksigen" val={slipFinal.pot_tabung_oksigen} color="#DC2626"/>}
                   </tbody>
                 </table>
                 {slipFinal.tipe_project==='ho' && ((slipFinal.potongan_simulasi||0)+(slipFinal.potongan_custom_sum||0))>0 && (
-                  <div style={{marginTop:8,padding:'8px 12px',borderRadius:8,background:'rgba(232,160,32,.08)',border:'1px solid rgba(232,160,32,.2)',fontSize:11,color:'var(--muted2)'}}>
+                  <div style={{marginTop:8,padding:'8px 12px',borderRadius:8,background:'rgba(217,119,6,.08)',border:'1px solid rgba(217,119,6,.2)',fontSize:11,color:'var(--muted2)'}}>
                     <Info size={12} style={{verticalAlign:-2}}/> Info: potensi potongan cuti/alpa & lainnya (belum dipotong) = {rp((slipFinal.potongan_simulasi||0)+(slipFinal.potongan_custom_sum||0))}
                   </div>
                 )}
-                <div style={{marginTop:16,padding:'14px 16px',borderRadius:10,background:'rgba(34,201,122,.08)',border:'1px solid rgba(34,201,122,.2)'}}>
+                <div style={{marginTop:16,padding:'14px 16px',borderRadius:10,background:'rgba(22,163,74,.08)',border:'1px solid rgba(22,163,74,.2)'}}>
                   <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
                     <div style={{fontSize:13,fontWeight:700}}>Gaji Bersih (Netto)</div>
-                    <div style={{fontFamily:'Syne,sans-serif',fontSize:18,fontWeight:700,color:'#22C97A'}}>{rp(slipFinal.gaji_bersih)}</div>
+                    <div style={{fontFamily:'Inter,sans-serif',fontSize:18,fontWeight:700,color:'#16A34A'}}>{rp(slipFinal.gaji_bersih)}</div>
                   </div>
                 </div>
                 {(slipFinal.pph21||0)>0 && (
@@ -606,9 +606,9 @@ export default function SlipGaji({
                   </div>
                 )}
                 <div className="stat-grid-5" style={{marginTop:12,display:'grid',gridTemplateColumns:'repeat(5,1fr)',gap:5}}>
-                  {[{l:'Hadir',v:slipFinal.h_kerja,bg:'rgba(34,201,122,.1)',c:'#22C97A'},{l:'Izin',v:slipFinal.izin,bg:'rgba(58,143,224,.1)',c:'var(--blue)'},{l:'Sakit',v:slipFinal.sakit,bg:'rgba(232,160,32,.1)',c:'var(--accent)'},{l:'Alpa',v:slipFinal.alpa,bg:'rgba(224,69,69,.1)',c:'#E04545'},{l:'Cuti',v:slipFinal.cuti,bg:'rgba(34,201,122,.08)',c:'#22C97A'}].map((s,i)=>(
+                  {[{l:'Hadir',v:slipFinal.h_kerja,bg:'rgba(22,163,74,.1)',c:'#16A34A'},{l:'Izin',v:slipFinal.izin,bg:'rgba(37,99,235,.1)',c:'var(--blue)'},{l:'Sakit',v:slipFinal.sakit,bg:'rgba(217,119,6,.1)',c:'var(--accent)'},{l:'Alpa',v:slipFinal.alpa,bg:'rgba(220,38,38,.1)',c:'#DC2626'},{l:'Cuti',v:slipFinal.cuti,bg:'rgba(22,163,74,.08)',c:'#16A34A'}].map((s,i)=>(
                     <div key={i} style={{textAlign:'center',padding:'6px 4px',borderRadius:8,background:s.bg,border:`1px solid ${s.c}30`}}>
-                      <div style={{fontFamily:'Syne,sans-serif',fontSize:16,fontWeight:700,color:s.c}}>{s.v}</div>
+                      <div style={{fontFamily:'Inter,sans-serif',fontSize:16,fontWeight:700,color:s.c}}>{s.v}</div>
                       <div style={{fontSize:9,color:'var(--muted)',marginTop:1}}>{s.l}</div>
                     </div>
                   ))}
@@ -633,7 +633,7 @@ export default function SlipGaji({
 
         <div style={{display:'flex',gap:10,justifyContent:'flex-end'}}>
           <a href={`/timesheet/data-gaji?tahun=${tahun}&bulan=${bulan}`}
-            style={{padding:'9px 20px',borderRadius:8,background:'linear-gradient(135deg,#3A8FE0,#1A5FA0)',color:'#fff',fontSize:12.5,fontWeight:700,textDecoration:'none'}}>
+            style={{padding:'9px 20px',borderRadius:8,background:'#2563EB',color:'#fff',fontSize:12.5,fontWeight:700,textDecoration:'none'}}>
             Data Gaji Semua Karyawan
           </a>
         </div>

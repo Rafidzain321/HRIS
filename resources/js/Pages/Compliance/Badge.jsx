@@ -12,10 +12,10 @@ function StatusPill({ status }){
 }
 function DaysLeft({ days }){
   if(days===null||days===undefined) return <span style={{color:'var(--muted)',fontSize:11}}>—</span>;
-  if(days<0) return <span style={{color:'#E04545',fontSize:11,fontWeight:600}}>{Math.abs(days)} hr lalu</span>;
-  if(days===0) return <span style={{color:'#E04545',fontSize:11,fontWeight:600}}>Hari ini!</span>;
-  if(days<=30) return <span style={{color:'#E8A020',fontSize:11,fontWeight:600}}>{days} hr lagi</span>;
-  return <span style={{color:'#22C97A',fontSize:11}}>{days} hr lagi</span>;
+  if(days<0) return <span style={{color:'#DC2626',fontSize:11,fontWeight:600}}>{Math.abs(days)} hr lalu</span>;
+  if(days===0) return <span style={{color:'#DC2626',fontSize:11,fontWeight:600}}>Hari ini!</span>;
+  if(days<=30) return <span style={{color:'#D97706',fontSize:11,fontWeight:600}}>{days} hr lagi</span>;
+  return <span style={{color:'#16A34A',fontSize:11}}>{days} hr lagi</span>;
 }
 
 function EditModal({ employee, tab, onClose }){
@@ -25,13 +25,13 @@ function EditModal({ employee, tab, onClose }){
     exp_kp:       employee.exp_kp      || '',
     rfid:         employee.rfid        || '',
   });
-  const inp = { background:'var(--bg3)',border:'1px solid var(--border)',color:'var(--text)',borderRadius:8,padding:'8px 11px',fontSize:12.5,fontFamily:"'Outfit',sans-serif",outline:'none',width:'100%',boxSizing:'border-box' };
+  const inp = { background:'var(--bg3)',border:'1px solid var(--border)',color:'var(--text)',borderRadius:8,padding:'8px 11px',fontSize:12.5,fontFamily:"'Inter',sans-serif",outline:'none',width:'100%',boxSizing:'border-box' };
   function submit(e){ e.preventDefault(); router.put(`/compliance/badge/${employee.id}`, form, { preserveScroll:true, onSuccess:onClose }); }
   return (
-    <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(0,0,0,.65)',display:'flex',alignItems:'center',justifyContent:'center'}} onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
-      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:16,width:'min(440px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(0,0,0,.5)'}}>
+    <div style={{position:'fixed',inset:0,zIndex:300,background:'rgba(15,23,42,.5)',display:'flex',alignItems:'center',justifyContent:'center'}} onMouseDown={e=>{e.currentTarget.dataset.downOutside=e.target===e.currentTarget;}} onClick={e=>{e.target===e.currentTarget&&e.currentTarget.dataset.downOutside==='true'&&onClose();}}>
+      <div style={{background:'var(--bg2)',border:'1px solid var(--border2)',borderRadius:12,width:'min(440px, calc(100vw - 24px))',boxShadow:'0 24px 80px rgba(15,23,42,.18)'}}>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px',borderBottom:'1px solid var(--border)'}}>
-          <div style={{fontFamily:'Syne,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><CreditCard size={15}/> Edit Badge/KP — {employee.nama_lengkap}</div>
+          <div style={{fontFamily:'Inter,sans-serif',fontSize:15,fontWeight:700,display:'flex',alignItems:'center',gap:8}}><CreditCard size={15}/> Edit Badge/KP — {employee.nama_lengkap}</div>
           <div onClick={onClose} style={{cursor:'pointer',color:'var(--muted)',display:'flex'}}><X size={18}/></div>
         </div>
         <form onSubmit={submit}>
@@ -49,8 +49,8 @@ function EditModal({ employee, tab, onClose }){
             <div><label style={{fontSize:10.5,color:'var(--muted)',marginBottom:4,display:'block'}}>Expired KP</label><input type="date" style={inp} value={form.exp_kp} onChange={e=>setForm(f=>({...f,exp_kp:e.target.value}))}/></div>
           </div>
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',padding:'12px 20px',borderTop:'1px solid var(--border)'}}>
-            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Outfit',sans-serif"}}>Batal</button>
-            <button type="submit" style={{padding:'9px 22px',borderRadius:8,border:'none',background:'linear-gradient(135deg,#E8A020,#A06010)',color:'#0C0F14',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:6}}><Save size={13}/> Simpan</button>
+            <button type="button" onClick={onClose} style={{padding:'9px 18px',borderRadius:8,border:'1px solid var(--border)',background:'var(--bg3)',color:'var(--muted2)',fontSize:12.5,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>Batal</button>
+            <button type="submit" style={{padding:'9px 22px',borderRadius:8,border:'none',background:'#B45309',color:'#FFFFFF',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:6}}><Save size={13}/> Simpan</button>
           </div>
         </form>
       </div>
@@ -82,9 +82,9 @@ export default function BadgePage({ employees={data:[],total:0,links:[],current_
 
       // Highlight efek
       row.style.transition = 'background 0.3s';
-      row.style.background = 'rgba(232,160,32,.35)';
+      row.style.background = 'rgba(217,119,6,.35)';
       setTimeout(() => {
-        row.style.background = 'rgba(232,160,32,.15)';
+        row.style.background = 'rgba(217,119,6,.15)';
         setTimeout(() => { row.style.background = ''; }, 2500);
       }, 600);
 
@@ -107,16 +107,16 @@ export default function BadgePage({ employees={data:[],total:0,links:[],current_
 
   const badgeFilters=[
     {key:'all',label:'Semua',val:stats.badge_total,color:'var(--text)'},
-    {key:'expired',label:'Expired',val:stats.badge_expired,color:'#E04545'},
-    {key:'warning',label:'< 30 hari',val:stats.badge_warning,color:'#E8A020'},
-    {key:'ok',label:'Valid',val:stats.badge_ok,color:'#22C97A'},
+    {key:'expired',label:'Expired',val:stats.badge_expired,color:'#DC2626'},
+    {key:'warning',label:'< 30 hari',val:stats.badge_warning,color:'#D97706'},
+    {key:'ok',label:'Valid',val:stats.badge_ok,color:'#16A34A'},
     {key:'no_data',label:'No Data',val:stats.badge_nodata,color:'var(--muted)'},
   ];
   const kpFilters=[
     {key:'all',label:'Semua',val:stats.badge_total,color:'var(--text)'},
-    {key:'expired',label:'KP Expired',val:stats.kp_expired,color:'#E04545'},
-    {key:'warning',label:'< 30 hari',val:stats.kp_warning,color:'#E8A020'},
-    {key:'ok',label:'KP Valid',val:stats.kp_ok,color:'#22C97A'},
+    {key:'expired',label:'KP Expired',val:stats.kp_expired,color:'#DC2626'},
+    {key:'warning',label:'< 30 hari',val:stats.kp_warning,color:'#D97706'},
+    {key:'ok',label:'KP Valid',val:stats.kp_ok,color:'#16A34A'},
     {key:'no_data',label:'No KP',val:stats.kp_nodata,color:'var(--muted)'},
   ];
   const activeFilters = activeTab==='badge' ? badgeFilters : kpFilters;
@@ -130,8 +130,8 @@ export default function BadgePage({ employees={data:[],total:0,links:[],current_
         {[{key:'badge',label:'Badge Site Access',icon:CreditCard},{key:'kp',label:'Kartu Pengemudi (KP)',icon:ClipboardList}].map(t=>(
           <div key={t.key} onClick={()=>switchTab(t.key)}
             style={{padding:'8px 18px',borderRadius:8,cursor:'pointer',fontSize:13,fontWeight:600,transition:'all .15s',
-              background: activeTab===t.key ? 'linear-gradient(135deg,#E8A020,#A06010)' : 'var(--card)',
-              color: activeTab===t.key ? '#0C0F14' : 'var(--muted)',
+              background: activeTab===t.key ? '#B45309' : 'var(--card)',
+              color: activeTab===t.key ? '#FFFFFF' : 'var(--muted)',
               border: `1px solid ${activeTab===t.key ? 'transparent' : 'var(--border)'}`,
               display:'flex',alignItems:'center',gap:6}}><t.icon size={13}/> {t.label}</div>
         ))}
@@ -141,8 +141,8 @@ export default function BadgePage({ employees={data:[],total:0,links:[],current_
       <div className="stat-grid-5" style={{display:'grid',gridTemplateColumns:'repeat(5,1fr)',gap:12,marginBottom:20}}>
         {activeFilters.map((f,i)=>(
           <div key={i} onClick={()=>doFilter(f.key, searchVal, activeTab)}
-            style={{background:filter===f.key?'rgba(232,160,32,.1)':'var(--card)',border:`1px solid ${filter===f.key?'var(--accent)':'var(--border)'}`,borderRadius:10,padding:'14px 16px',textAlign:'center',cursor:'pointer',transition:'all .15s'}}>
-            <div style={{fontFamily:'Syne,sans-serif',fontSize:26,fontWeight:700,color:f.color}}>{f.val??0}</div>
+            style={{background:filter===f.key?'rgba(217,119,6,.1)':'var(--card)',border:`1px solid ${filter===f.key?'var(--accent)':'var(--border)'}`,borderRadius:10,padding:'14px 16px',textAlign:'center',cursor:'pointer',transition:'all .15s'}}>
+            <div style={{fontFamily:'Inter,sans-serif',fontSize:26,fontWeight:700,color:f.color}}>{f.val??0}</div>
             <div style={{fontSize:10.5,color:'var(--muted)',marginTop:4}}>{f.label}</div>
           </div>
         ))}
@@ -151,7 +151,7 @@ export default function BadgePage({ employees={data:[],total:0,links:[],current_
       <div className="panel">
         <div className="panel-head">
           <div className="panel-title" style={{display:'flex',alignItems:'center',gap:6}}>{activeTab==='badge'?<><CreditCard size={13}/> Data Badge Karyawan</>:<><ClipboardList size={13}/> Data KP Karyawan</>}</div>
-          <a href="/export/badge" style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(58,143,224,.3)',background:'rgba(58,143,224,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,cursor:'pointer',textDecoration:'none',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:5}}><Download size={13}/> Export</a>
+          <a href="/export/badge" style={{padding:'6px 14px',borderRadius:7,border:'1px solid rgba(37,99,235,.3)',background:'rgba(37,99,235,.08)',color:'var(--blue)',fontSize:12,fontWeight:700,cursor:'pointer',textDecoration:'none',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:5}}><Download size={13}/> Export</a>
         </div>
         <div style={{padding:'14px 16px'}}>
           <div style={{position:'relative',marginBottom:14}}>
@@ -176,7 +176,7 @@ export default function BadgePage({ employees={data:[],total:0,links:[],current_
               <tbody>
                 {data.map((e,i)=>(
                   <tr key={i} data-id={e.id}
-                      onMouseEnter={ev=>{Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(232,160,32,.04)');}}
+                      onMouseEnter={ev=>{Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='rgba(217,119,6,.04)');}}
                       onMouseLeave={ev=>{Array.from(ev.currentTarget.cells).forEach(c=>c.style.background='');}}>
                     <td style={{fontFamily:'monospace',fontSize:11.5,color:'var(--accent)'}}>{e.no_ktp || '—'}</td>
                     <td style={{fontWeight:500}}>{e.nama_lengkap}</td>
@@ -194,7 +194,7 @@ export default function BadgePage({ employees={data:[],total:0,links:[],current_
                     </>}
                     {!isViewer && (
                       <td style={{textAlign:'center'}}>
-                        <button onClick={()=>setEditEmp(e)} style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(232,160,32,.12)',color:'var(--accent)',border:'1px solid rgba(232,160,32,.25)',cursor:'pointer',fontFamily:"'Outfit',sans-serif",display:'flex',alignItems:'center',gap:5}}><Pencil size={11}/> Edit</button>
+                        <button onClick={()=>setEditEmp(e)} style={{padding:'3px 10px',borderRadius:6,fontSize:11,fontWeight:600,background:'rgba(217,119,6,.12)',color:'var(--accent)',border:'1px solid rgba(217,119,6,.25)',cursor:'pointer',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:5}}><Pencil size={11}/> Edit</button>
                       </td>
                     )}
                   </tr>
@@ -206,9 +206,9 @@ export default function BadgePage({ employees={data:[],total:0,links:[],current_
           <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginTop:14,flexWrap:'wrap',gap:8}}>
             <div style={{fontSize:11,color:'var(--muted)'}}>Halaman {curPage} dari {lastPage} · {data.length} dari {total} karyawan</div>
             <div style={{display:'flex',gap:4}}>
-              <button disabled={!prevUrl} onClick={()=>prevUrl&&router.get(prevUrl)} style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:prevUrl?'var(--text)':'var(--muted)',cursor:prevUrl?'pointer':'default',fontFamily:"'Outfit',sans-serif"}}><ChevronLeft size={13} style={{verticalAlign:-2}}/> Prev</button>
-              {pageLinks.map((l,i)=>(<button key={i} disabled={!l.url} onClick={()=>l.url&&router.get(l.url)} dangerouslySetInnerHTML={{__html:l.label}} style={{padding:'5px 10px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:l.active?'var(--accent)':'var(--card)',color:l.active?'#0C0F14':l.url?'var(--text)':'var(--muted)',cursor:l.url?'pointer':'default',fontFamily:"'Outfit',sans-serif",fontWeight:l.active?700:400,minWidth:34}}/>))}
-              <button disabled={!nextUrl} onClick={()=>nextUrl&&router.get(nextUrl)} style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:nextUrl?'var(--text)':'var(--muted)',cursor:nextUrl?'pointer':'default',fontFamily:"'Outfit',sans-serif"}}>Next <ChevronRight size={13} style={{verticalAlign:-2}}/></button>
+              <button disabled={!prevUrl} onClick={()=>prevUrl&&router.get(prevUrl)} style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:prevUrl?'var(--text)':'var(--muted)',cursor:prevUrl?'pointer':'default',fontFamily:"'Inter',sans-serif"}}><ChevronLeft size={13} style={{verticalAlign:-2}}/> Prev</button>
+              {pageLinks.map((l,i)=>(<button key={i} disabled={!l.url} onClick={()=>l.url&&router.get(l.url)} dangerouslySetInnerHTML={{__html:l.label}} style={{padding:'5px 10px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:l.active?'var(--accent)':'var(--card)',color:l.active?'#FFFFFF':l.url?'var(--text)':'var(--muted)',cursor:l.url?'pointer':'default',fontFamily:"'Inter',sans-serif",fontWeight:l.active?700:400,minWidth:34}}/>))}
+              <button disabled={!nextUrl} onClick={()=>nextUrl&&router.get(nextUrl)} style={{padding:'5px 12px',borderRadius:6,fontSize:12,border:'1px solid var(--border)',background:'var(--card)',color:nextUrl?'var(--text)':'var(--muted)',cursor:nextUrl?'pointer':'default',fontFamily:"'Inter',sans-serif"}}>Next <ChevronRight size={13} style={{verticalAlign:-2}}/></button>
             </div>
           </div>
         </div>

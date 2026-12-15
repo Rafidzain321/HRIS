@@ -38,13 +38,13 @@ function StackedTooltip({ active, payload, label }) {
             {items.map((item, i) => (
                 <div key={i} style={{display:'flex', alignItems:'center', gap:6, fontSize:11, marginBottom:2}}>
                     <span style={{width:10, height:10, borderRadius:2, background:item.fill, display:'inline-block'}}/>
-                    <span style={{color:'#8A90A8'}}>{item.name}:</span>
+                    <span style={{color:'#94A3B8'}}>{item.name}:</span>
                     <span style={{marginLeft:'auto', fontWeight:600}}>{formatRupiahFull(item.value)}</span>
                 </div>
             ))}
             <div style={{borderTop:'1px solid var(--border)', marginTop:6, paddingTop:4, fontSize:11.5, fontWeight:700, display:'flex', justifyContent:'space-between'}}>
                 <span>Total:</span>
-                <span style={{color:'#E8A020'}}>{formatRupiahFull(total)}</span>
+                <span style={{color:'#D97706'}}>{formatRupiahFull(total)}</span>
             </div>
         </div>
     );
@@ -57,12 +57,12 @@ export function KaryawanPerProjectChart({ data = [] }) {
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border2)" />
                 <XAxis
                     dataKey="project"
-                    tick={{ fontSize: 11, fill: '#8A90A8' }}
+                    tick={{ fontSize: 11, fill: '#94A3B8' }}
                     axisLine={{ stroke: 'var(--border2)' }}
                     tickLine={false}
                 />
                 <YAxis
-                    tick={{ fontSize: 11, fill: '#8A90A8' }}
+                    tick={{ fontSize: 11, fill: '#94A3B8' }}
                     axisLine={{ stroke: 'var(--border2)' }}
                     tickLine={false}
                     allowDecimals={false}
@@ -94,12 +94,12 @@ export function LengthOfServiceChart({ data = [], height = 300 }) {
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border2)" />
                 <XAxis
                     dataKey="label"
-                    tick={{ fontSize: 10.5, fill: '#8A90A8' }}
+                    tick={{ fontSize: 10.5, fill: '#94A3B8' }}
                     axisLine={{ stroke: 'var(--border2)' }}
                     tickLine={false}
                 />
                 <YAxis
-                    tick={{ fontSize: 11, fill: '#8A90A8' }}
+                    tick={{ fontSize: 11, fill: '#94A3B8' }}
                     axisLine={{ stroke: 'var(--border2)' }}
                     tickLine={false}
                     allowDecimals={false}
@@ -111,7 +111,7 @@ export function LengthOfServiceChart({ data = [], height = 300 }) {
                     formatter={(value) => [`${value} karyawan`, 'Total']}
                     labelFormatter={(label) => `Masa kerja: ${label}`}
                 />
-                <Bar dataKey="total" fill="#3A8FE0" radius={[6, 6, 0, 0]} maxBarSize={90} />
+                <Bar dataKey="total" fill="#2563EB" radius={[6, 6, 0, 0]} maxBarSize={90} />
             </BarChart>
         </ResponsiveContainer>
     );
@@ -129,13 +129,13 @@ export function PengeluaranGajiChart({ data = [], projectKeys = [], isMultiProje
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border2)" />
                 <XAxis
                     dataKey="label"
-                    tick={{ fontSize: 10, fill: '#8A90A8' }}
+                    tick={{ fontSize: 10, fill: '#94A3B8' }}
                     axisLine={{ stroke: 'var(--border2)' }}
                     tickLine={false}
                     interval="preserveStartEnd"
                 />
                 <YAxis
-                    tick={{ fontSize: 10, fill: '#8A90A8' }}
+                    tick={{ fontSize: 10, fill: '#94A3B8' }}
                     axisLine={{ stroke: 'var(--border2)' }}
                     tickLine={false}
                     tickFormatter={formatRupiahShort}
@@ -177,7 +177,7 @@ export function PengeluaranGajiChart({ data = [], projectKeys = [], isMultiProje
                         />
                         <Bar
                             dataKey="total"
-                            fill="#E8A020"
+                            fill="#D97706"
                             radius={[6, 6, 0, 0]}
                             maxBarSize={40}
                         />
